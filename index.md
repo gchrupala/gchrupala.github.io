@@ -34,7 +34,7 @@ layout: default
 
 I am an Associate Professor affiliated with the Center for Cognitive
 Science and Artificial Intelligence at Tilburg University, where I lead
-the [Computational Linguistics and Psycholinguistics](https://tcsai.github.io/language-computation/)
+the [Language and Computation](https://tcsai.github.io/language-computation/)
 research unit.
 
 I received my PhD from the School of Computing at Dublin City
@@ -167,7 +167,7 @@ Selected MSc theses
 
 Grzegorz Chrupała is an Associate Professor at the Center for
 Cognitive Science and Artificial Intelligence at Tilburg University,
-where he leads the Computational Linguistics and Psycholinguistics
+where he leads the Language and Computation
 research unit. Previously he did postdoctoral research at the Spoken
 Language Systems group at Saarland University. He received his
 doctoral degree from the School of Computing at Dublin City
