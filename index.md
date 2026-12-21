@@ -50,8 +50,7 @@ In my free time I like
 taking [photos](https://photos.app.goo.gl/sq61bk2Q3TQSLJML8),
 walking [[pl](https://pieszo.chrupala.me/#relacje){:hreflang="pl"}] [[en](https://onfoot.chrupala.me/#travel-reports){:hreflang="en"}]
 and writing [[pl](https://pieszo.chrupala.me/#opowiadania){:hreflang="pl"}] [[en](https://onfoot.chrupala.me/#stories){:hreflang="en"}].
-I also make small [apps](/miscellaneous/#apps).
-See [all of it in one place](/miscellaneous/).
+[More](/miscellaneous/).
 </div>
 
 <div class="research" markdown="1">
