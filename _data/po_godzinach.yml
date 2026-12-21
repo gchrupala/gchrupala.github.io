@@ -1,0 +1,113 @@
+# Content for /po-godzinach/ and /after-hours/ (rendered by _includes/po-godzinach.html).
+# Add new stories and travel reports at the top of their list.
+
+ui:
+  pl:
+    title: Po godzinach
+    intro: Co robię poza pracą naukową.
+    other: /after-hours/
+    writing: Pisanie
+    writing_intro: >-
+      Opowiadania i relacje z pieszych wędrówek. Oryginały są po polsku na
+      <a href="https://pieszo.chrupala.me/">Pieszo</a>, tłumaczenia na angielski na
+      <a href="https://onfoot.chrupala.me/" hreflang="en">On foot</a>.
+    translation: en
+    photos: Zdjęcia
+    apps: Aplikacje
+    apps_intro: >-
+      Małe aplikacje, które działają w przeglądarce. Każdą można zainstalować na
+      telefonie albo komputerze jak zwykłą aplikację.
+    data: Zestawienia
+    home: Strona główna
+    months: [stycznia, lutego, marca, kwietnia, maja, czerwca, lipca, sierpnia, września, października, listopada, grudnia]
+  en:
+    title: After hours
+    intro: What I do outside research.
+    other: /po-godzinach/
+    writing: Writing
+    writing_intro: >-
+      Stories and reports from long walks. The originals are in Polish at
+      <a href="https://pieszo.chrupala.me/" hreflang="pl">Pieszo</a>, the English
+      translations at <a href="https://onfoot.chrupala.me/">On foot</a>.
+    translation: pl
+    photos: Photos
+    apps: Apps
+    apps_intro: >-
+      Small apps that run in the browser. Each can be installed on a phone or
+      computer like an ordinary app.
+    data: Lists
+    home: Home page
+    months: [January, February, March, April, May, June, July, August, September, October, November, December]
+
+writing:
+  - pl: Opowiadania
+    en: Stories
+    items:
+      - pl: Krokodyla skóra
+        en: Crocodile Skin
+        url_pl: https://pieszo.chrupala.me/krokodyla-skora.html
+        url_en: https://onfoot.chrupala.me/crocodile-skin.html
+        date: 2026-10-03
+      - pl: Tajemnica górskiego jeziora
+        en: The Mystery of the Mountain Lake
+        url_pl: https://pieszo.chrupala.me/tajemnica-gorskiego-jeziora.html
+        url_en: https://onfoot.chrupala.me/the-mystery-of-the-mountain-lake.html
+        date: 2026-03-21
+  - pl: Relacje z podróży
+    en: Travel reports
+    items:
+      - pl: Pieszo z Hendaye do Lescun (2)
+        en: Walking from Hendaye to Lescun (2)
+        url_pl: https://pieszo.chrupala.me/pieszo-z-hendaye-do-lescun-2.html
+        url_en: https://onfoot.chrupala.me/walking-from-hendaye-to-lescun-2.html
+        date: 2024-09-23
+      - pl: Pieszo z Hendaye do Lescun (1)
+        en: Walking from Hendaye to Lescun (1)
+        url_pl: https://pieszo.chrupala.me/pieszo-z-hendaye-do-lescun.html
+        url_en: https://onfoot.chrupala.me/walking-from-hendaye-to-lescun.html
+        date: 2024-08-30
+
+photos:
+  - url: https://photos.app.goo.gl/sq61bk2Q3TQSLJML8
+    pl: Album w Zdjęciach Google
+    en: Google Photos album
+
+apps:
+  - name: Doczytania
+    url: /doczytania/
+    pl: >-
+      Linki do przeczytania: zapisywanie z innych aplikacji, porządkowanie i wyszukiwanie.
+      Na publicznej półce są <a href="/doczytania/polka/grzegorz/przeczytane-ksiazki/">książki, które przeczytałem</a>.
+    en: >-
+      A reading list for links: save them from other apps, sort and search them (in Polish only).
+      The public shelf lists <a href="/doczytania/polka/grzegorz/przeczytane-ksiazki/" hreflang="pl">books I have read</a>.
+  - name: Lektor
+    url: /lektor/
+    pl: Czyta na głos artykuły, prace dyplomowe i inne PDF-y, cały tekst albo wybrany rozdział.
+    en: Reads papers, theses and other PDFs aloud, the whole text or the chapter you ask for.
+  - name: Marzenia
+    url: /Marzenia/
+    pl: >-
+      Listy życzeń na Mikołajki, Boże Narodzenie, Nouruz i urodziny: zapisz, czego chcesz,
+      i wyślij link bliskim, żeby zarezerwowali prezent.
+    en: >-
+      Wish lists for St Nicholas Day, Christmas, Nowruz and birthdays: write down what you
+      wish for and send the link to your loved ones so they can reserve a present.
+  - name: Myo
+    url: /myo/
+    pl: >-
+      Dziennik treningu na maszynach: ustawienia, serie, powtórzenia i czas odpoczynku.
+    en: >-
+      A training log for gym machines: settings, sets, reps and rest time.
+  - name: Kocie dni
+    url: /lavidagata/
+    pl: Gra. Adoptuj kota ze schroniska, zabierz go do weterynarza i opiekuj się nim codziennie.
+    en: A game. Adopt a cat from the shelter, take it to the vet and look after it every day.
+
+data:
+  - url_pl: /t%C5%82umaczenia/
+    url_en: /translations/
+    pl: Najczęściej tłumaczone książki według języka oryginału
+    en: Most translated books by original language
+    desc_pl: Do pięciu książek z każdego języka europejskiego, z liczbą języków przekładu i źródłami.
+    desc_en: Up to five books from each European language, with the number of languages they have been translated into and sources.

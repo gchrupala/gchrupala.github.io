@@ -1,0 +1,58 @@
+{%- comment -%}
+  Index of writing, photos, apps and lists. Parameter: lang ("pl" or "en").
+  Data: _data/po_godzinach.yml
+{%- endcomment -%}
+{%- assign L = include.lang -%}
+{%- assign d = site.data.po_godzinach -%}
+{%- assign ui = d.ui[L] -%}
+{%- assign T = ui.translation -%}
+{%- assign ku = 'url_' | append: L -%}
+{%- assign kt = 'url_' | append: T -%}
+{%- assign kd = 'desc_' | append: L -%}
+<style>
+  .lang { color: gray; }
+  .lang a { color: gray; }
+  .idx h2 { margin-top: 2em; }
+  .idx h3 { margin: 1.2em 0 0.3em; font-size: 100%; font-weight: normal; color: gray; }
+  .idx ul { padding-left: 1.2em; }
+  .idx li { margin: 0.3em 0; }
+  .date, .tr { color: gray; }
+</style>
+<p class="lang"><a href="/">{{ ui.home }}</a> · {% if L == 'pl' %}<b>PL</b> | <a href="{{ ui.other }}" hreflang="en" lang="en">EN</a>{% else %}<a href="{{ ui.other }}" hreflang="pl" lang="pl">PL</a> | <b>EN</b>{% endif %}</p>
+<h1>{{ ui.title }}</h1>
+<p>{{ ui.intro }}</p>
+<div class="idx">
+<h2 id="writing">{{ ui.writing }}</h2>
+<p>{{ ui.writing_intro }}</p>
+{%- for g in d.writing %}
+<h3>{{ g[L] }}</h3>
+<ul>
+{%- for it in g.items %}
+  {%- assign m = it.date | date: "%-m" | minus: 1 %}
+  <li><a href="{{ it[ku] }}">{{ it[L] }}</a> <span class="date">{{ it.date | date: "%-d" }} {{ ui.months[m] }} {{ it.date | date: "%Y" }}</span> <span class="tr">[<a href="{{ it[kt] }}" hreflang="{{ T }}">{{ T }}</a>]</span></li>
+{%- endfor %}
+</ul>
+{%- endfor %}
+
+<h2 id="photos">{{ ui.photos }}</h2>
+<ul>
+{%- for p in d.photos %}
+  <li><a href="{{ p.url }}">{{ p[L] }}</a></li>
+{%- endfor %}
+</ul>
+
+<h2 id="apps">{{ ui.apps }}</h2>
+<p>{{ ui.apps_intro }}</p>
+<ul>
+{%- for a in d.apps %}
+  <li><a href="{{ a.url }}">{{ a.name }}</a>. {{ a[L] }}</li>
+{%- endfor %}
+</ul>
+
+<h2 id="lists">{{ ui.data }}</h2>
+<ul>
+{%- for x in d.data %}
+  <li><a href="{{ x[ku] }}">{{ x[L] }}</a>. {{ x[kd] }}</li>
+{%- endfor %}
+</ul>
+</div>
