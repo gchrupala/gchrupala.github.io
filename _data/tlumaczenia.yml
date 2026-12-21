@@ -1,0 +1,2307 @@
+# Data for /tłumaczenia/ and /translations/ (rendered by _includes/tlumaczenia.html).
+# Per book: t_ = title, a_ = author, n_ = figure as displayed, sort = number used for ordering,
+# u_ = link for the title, src = source of the figure, rel = religious, kind = series|poem,
+# low = less reliable figure. Books are listed in order; the page shows the first five visible ones.
+families:
+- id: germanic
+  pl: Języki germańskie
+  en: Germanic languages
+  langs:
+  - code: en
+    pl: Angielski
+    en: English
+    books:
+    - t_pl: Wędrówka pielgrzyma
+      t_en: The Pilgrim's Progress
+      a_pl: John Bunyan
+      a_en: John Bunyan
+      n_pl: 200+
+      n_en: 200+
+      sort: 200
+      u_pl: https://pl.wikipedia.org/wiki/W%C4%99dr%C3%B3wka_pielgrzyma
+      u_en: https://en.wikipedia.org/wiki/The_Pilgrim's_Progress
+      src: https://press.princeton.edu/isbn/9780691116563
+      src_name: Princeton University Press (I. Hofmeyr, The Portable Bunyan)
+      src_year: 2004
+      rel: true
+    - t_pl: Alicja w Krainie Czarów
+      t_en: Alice's Adventures in Wonderland
+      a_pl: Lewis Carroll
+      a_en: Lewis Carroll
+      n_pl: '175'
+      n_en: '175'
+      sort: 175
+      u_pl: https://pl.wikipedia.org/wiki/Alicja_w_Krainie_Czar%C3%B3w
+      u_en: https://en.wikipedia.org/wiki/Alice's_Adventures_in_Wonderland
+      src: https://en.wikipedia.org/wiki/Translations_of_Alice%27s_Adventures_in_Wonderland
+      src_name: Wikipedia (Lindseth & Tannenbaum)
+      src_year: 2021
+    - t_pl: Droga do Chrystusa
+      t_en: Steps to Christ
+      a_pl: Ellen G. White
+      a_en: Ellen G. White
+      n_pl: 165+
+      n_en: 165+
+      sort: 165
+      u_pl: https://pl.wikipedia.org/wiki/Droga_do_Chrystusa
+      u_en: https://en.wikipedia.org/wiki/Steps_to_Christ
+      src: https://news.eud.adventist.org/all-news/ellen-g-whites-steps-to-christ-celebrates-125-years-in-publication
+      src_name: EUD News (Adventist Church)
+      src_year: 2017
+      rel: true
+    - t_pl: Życie świadome celu
+      t_en: The Purpose Driven Life
+      a_pl: Rick Warren
+      a_en: Rick Warren
+      n_pl: '137'
+      n_en: '137'
+      sort: 137
+      u_pl: https://en.wikipedia.org/wiki/The_Purpose_Driven_Life
+      u_en: https://en.wikipedia.org/wiki/The_Purpose_Driven_Life
+      src: https://store.pastors.com/products/the-purpose-driven-life-book
+      src_name: Pastors.com (Rick Warren)
+      rel: true
+    - t_pl: Droga do szczęścia
+      t_en: The Way to Happiness
+      a_pl: L. Ron Hubbard
+      a_en: L. Ron Hubbard
+      n_pl: '119'
+      n_en: '119'
+      sort: 119
+      u_pl: https://en.wikipedia.org/wiki/The_Way_to_Happiness
+      u_en: https://en.wikipedia.org/wiki/The_Way_to_Happiness
+      src: https://www.scientology-washingtondc.org/how-we-help/way-to-happiness
+      src_name: Church of Scientology
+      src_year: 2026
+      rel: true
+    - t_pl: Gruffalo
+      t_en: The Gruffalo
+      a_pl: Julia Donaldson
+      a_en: Julia Donaldson
+      n_pl: 107 (z dialektami)
+      n_en: 107 (incl. dialects)
+      sort: 107
+      u_pl: https://en.wikipedia.org/wiki/The_Gruffalo
+      u_en: https://en.wikipedia.org/wiki/The_Gruffalo
+      src: https://thenightly.com.au/from/the-economist/the-economist-how-the-gruffalo-went-global-c-14100683
+      src_name: The Economist
+      src_year: 2024
+    - t_pl: Przypadki Robinsona Crusoe
+      t_en: Robinson Crusoe
+      a_pl: Daniel Defoe
+      a_en: Daniel Defoe
+      n_pl: 100+
+      n_en: 100+
+      sort: 100
+      u_pl: https://pl.wikipedia.org/wiki/Przypadki_Robinsona_Kruzoe
+      u_en: https://en.wikipedia.org/wiki/Robinson_Crusoe
+      src: https://cambridgeblog.org/2018/05/three-hundred-years-of-daniel-defoes-robinson-crusoe/
+      src_name: Cambridge University Press blog (J. Richetti)
+      src_year: 2018
+      low: true
+    - t_pl: Prorok
+      t_en: The Prophet
+      a_pl: Kahlil Gibran
+      a_en: Kahlil Gibran
+      n_pl: ok. 95–98
+      n_en: c. 95–98
+      sort: 95
+      u_pl: https://en.wikipedia.org/wiki/The_Prophet_(book)
+      u_en: https://en.wikipedia.org/wiki/The_Prophet_(book)
+      src: https://www.kahlilgibran.com/latest/176-still-speaking-the-prophet-at-117-languages.html
+      src_name: Kahlil Gibran Collective
+      src_year: 2026
+    - t_pl: Harry Potter
+      t_en: Harry Potter
+      a_pl: J.K. Rowling
+      a_en: J.K. Rowling
+      n_pl: '85'
+      n_en: '85'
+      sort: 85
+      u_pl: https://pl.wikipedia.org/wiki/Harry_Potter_(seria_powie%C5%9Bci)
+      u_en: https://en.wikipedia.org/wiki/Harry_Potter
+      src: https://www.jkrowling.com/about/
+      src_name: jkrowling.com
+      src_year: 2026
+      kind: series
+    - t_pl: Dziennik cwaniaczka
+      t_en: Diary of a Wimpy Kid
+      a_pl: Jeff Kinney
+      a_en: Jeff Kinney
+      n_pl: '75'
+      n_en: '75'
+      sort: 75
+      u_pl: https://pl.wikipedia.org/wiki/Dziennik_cwaniaczka_(seria_ksi%C4%85%C5%BCek)
+      u_en: https://en.wikipedia.org/wiki/Diary_of_a_Wimpy_Kid
+      src: https://wimpykid.com/about/
+      src_name: wimpykid.com
+      src_year: 2026
+      kind: series
+    - t_pl: Dziwne losy Jane Eyre
+      t_en: Jane Eyre
+      a_pl: Charlotte Brontë
+      a_en: Charlotte Brontë
+      n_pl: 60+
+      n_en: 60+
+      sort: 60
+      u_pl: https://pl.wikipedia.org/wiki/Dziwne_losy_Jane_Eyre
+      u_en: https://en.wikipedia.org/wiki/Jane_Eyre
+      src: https://www.english.ox.ac.uk/article/prismatic-jane-eyre-close-reading-a-world-novel-across-languages
+      src_name: University of Oxford (Prismatic Jane Eyre)
+      src_year: 2023
+    note:
+      pl: Pominięto publikacje Świadków Jehowy, które organizacja sama wydaje w kilkuset wersjach językowych (np. „Szczęśliwe życie na zawsze!” w ponad 460 językach).
+      en: 'Publications of Jehovah''s Witnesses are left out: the organisation itself issues them in several hundred language versions (e.g. Enjoy Life Forever! in over 460 languages).'
+  - code: de
+    pl: Niemiecki
+    en: German
+    books:
+    - t_pl: Czy jestem mała?
+      t_en: Am I Small?
+      a_pl: Philipp Winterberg
+      a_en: Philipp Winterberg
+      n_pl: 200+ (z dialektami)
+      n_en: 200+ (incl. dialects)
+      sort: 200
+      u_pl: https://de.wikipedia.org/wiki/Bin_ich_klein%3F
+      u_en: https://de.wikipedia.org/wiki/Bin_ich_klein%3F
+      src: https://blog.dnb.de/uebersetzen-eine-frage-des-zeitgeistes/
+      src_name: Deutsche Nationalbibliothek
+      src_year: 2021
+    - t_pl: Manifest komunistyczny
+      t_en: The Communist Manifesto
+      a_pl: Karl Marx, Friedrich Engels
+      a_en: Karl Marx, Friedrich Engels
+      n_pl: 200+
+      n_en: 200+
+      sort: 200
+      u_pl: https://pl.wikipedia.org/wiki/Manifest_komunistyczny
+      u_en: https://en.wikipedia.org/wiki/The_Communist_Manifesto
+      src: https://uepo.de/2023/05/02/ausstellung-im-wuppertaler-engels-haus-mit-uebersetzungen-des-kommunistischen-manifests/
+      src_name: Übersetzer-Portal (uepo.de)
+      src_year: 2023
+      low: true
+    - t_pl: Baśnie braci Grimm
+      t_en: Grimms' Fairy Tales
+      n_pl: 160–170
+      n_en: 160–170
+      sort: 160
+      u_pl: https://pl.wikipedia.org/wiki/Ba%C5%9Bnie_braci_Grimm
+      u_en: https://en.wikipedia.org/wiki/Grimms'_Fairy_Tales
+      src: https://www.deutschland.de/de/topic/kultur/grimms-maerchen-deutschland-bedeutung-weltweit
+      src_name: deutschland.de
+      src_year: 2025
+    - t_pl: Mały katechizm
+      t_en: Luther's Small Catechism
+      a_pl: Marcin Luter
+      a_en: Martin Luther
+      n_pl: 150+
+      n_en: 150+
+      sort: 150
+      u_pl: https://pl.wikipedia.org/wiki/Ma%C5%82y_katechizm_Marcina_Lutra
+      u_en: https://en.wikipedia.org/wiki/Luther's_Small_Catechism
+      src: https://lhfmissions.org/about/
+      src_name: Lutheran Heritage Foundation
+      src_year: 2026
+      rel: true
+    - t_pl: Kapitał
+      t_en: Das Kapital
+      a_pl: Karl Marx
+      a_en: Karl Marx
+      n_pl: '72'
+      n_en: '72'
+      sort: 72
+      u_pl: https://pl.wikipedia.org/wiki/Kapita%C5%82:_krytyka_ekonomii_politycznej
+      u_en: https://en.wikipedia.org/wiki/Das_Kapital
+      src: https://www.thenation.com/article/society/karl-marx-capital-new-translation/
+      src_name: The Nation
+      src_year: 2025
+    - t_pl: Emil i detektywi
+      t_en: Emil and the Detectives
+      a_pl: Erich Kästner
+      a_en: Erich Kästner
+      n_pl: 59 (2013)
+      n_en: 59 (2013)
+      sort: 59
+      u_pl: https://pl.wikipedia.org/wiki/Emil_i_detektywi
+      u_en: https://en.wikipedia.org/wiki/Emil_and_the_Detectives
+      src: https://www.theguardian.com/books/2013/may/02/emil-and-the-detectives-michael-rosen
+      src_name: The Guardian
+      src_year: 2013
+    note:
+      pl: „Czy jestem mała?” to dwujęzyczna książka obrazkowa wydawana w modelu druku na żądanie; liczba obejmuje dialekty i języki martwe.
+      en: Am I Small? is a bilingual picture book published print-on-demand; the figure includes dialects and dead languages.
+  - code: da
+    pl: Duński
+    en: Danish
+    books:
+    - t_pl: Baśnie
+      t_en: Fairy Tales
+      a_pl: Hans Christian Andersen
+      a_en: Hans Christian Andersen
+      n_pl: 125–159
+      n_en: 125–159
+      sort: 125
+      u_pl: https://pl.wikipedia.org/wiki/Ba%C5%9Bnie_Andersena
+      u_en: https://en.wikipedia.org/wiki/Hans_Christian_Andersen_bibliography
+      src: https://da.wikipedia.org/wiki/Liste_af_litteratur_sorteret_p%C3%A5_oversatte_sprog
+      src_name: Wikipedia DA (H.C. Andersen Museum)
+      src_year: 2016
+    - t_pl: Bojaźń i drżenie
+      t_en: Fear and Trembling
+      a_pl: Søren Kierkegaard
+      a_en: Søren Kierkegaard
+      n_pl: '20'
+      n_en: '20'
+      sort: 20
+      u_pl: https://pl.wikipedia.org/wiki/Boja%C5%BA%C5%84_i_dr%C5%BCenie
+      u_en: https://en.wikipedia.org/wiki/Fear_and_Trembling
+      src: https://bookertalk.com/most-popular-danish-authors/?amp=1
+      src_name: BookerTalk
+      low: true
+    - t_pl: Smilla w labiryntach śniegu
+      t_en: Smilla's Sense of Snow
+      a_pl: Peter Høeg
+      a_en: Peter Høeg
+      n_pl: '17'
+      n_en: '17'
+      sort: 17
+      u_pl: https://en.wikipedia.org/wiki/Miss_Smilla's_Feeling_for_Snow
+      u_en: https://en.wikipedia.org/wiki/Miss_Smilla's_Feeling_for_Snow
+      src: https://www.encyclopedia.com/arts/educational-magazines/smillas-sense-snow
+      src_name: Encyclopedia.com
+      low: true
+    - t_pl: Otto er et næsehorn
+      t_en: Otto Is a Rhino
+      a_pl: Ole Lund Kirkegaard
+      a_en: Ole Lund Kirkegaard
+      n_pl: '15'
+      n_en: '15'
+      sort: 15
+      u_pl: https://openlibrary.org/works/OL5415032W
+      u_en: https://openlibrary.org/works/OL5415032W
+      src: https://bookertalk.com/most-popular-danish-authors/?amp=1
+      src_name: BookerTalk
+      low: true
+  - code: sv
+    pl: Szwedzki
+    en: Swedish
+    books:
+    - t_pl: Pippi Pończoszanka
+      t_en: Pippi Longstocking
+      a_pl: Astrid Lindgren
+      a_en: Astrid Lindgren
+      n_pl: '80'
+      n_en: '80'
+      sort: 80
+      u_pl: https://pl.wikipedia.org/wiki/Pippi_Po%C5%84czoszanka_(posta%C4%87)
+      u_en: https://en.wikipedia.org/wiki/Pippi_Longstocking
+      src: https://www.astridlindgren.com/en/characters/pippi-longstocking
+      src_name: astridlindgren.com
+      src_year: 2025
+    - t_pl: Cudowna podróż
+      t_en: The Wonderful Adventures of Nils
+      a_pl: Selma Lagerlöf
+      a_en: Selma Lagerlöf
+      n_pl: '60'
+      n_en: '60'
+      sort: 60
+      u_pl: https://pl.wikipedia.org/wiki/Cudowna_podr%C3%B3%C5%BC_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/The_Wonderful_Adventures_of_Nils
+      src: https://www.dagen.se/livsstil/geografiboken-som-blev-en-varldssucce/3720285
+      src_name: Dagen
+      src_year: 2006
+    - t_pl: Pettson i Findus
+      t_en: Pettson and Findus
+      a_pl: Sven Nordqvist
+      a_en: Sven Nordqvist
+      n_pl: 47+ (2015)
+      n_en: 47+ (2015)
+      sort: 47
+      u_pl: https://en.wikipedia.org/wiki/Pettson_and_Findus
+      u_en: https://en.wikipedia.org/wiki/Pettson_and_Findus
+      src: https://sv.wikipedia.org/wiki/Pettson_och_Findus
+      src_name: Wikipedia SV (Förlaget Opal)
+      src_year: 2015
+      kind: series
+      low: true
+    - t_pl: Bracia Lwie Serce
+      t_en: The Brothers Lionheart
+      a_pl: Astrid Lindgren
+      a_en: Astrid Lindgren
+      n_pl: 46 (2015)
+      n_en: 46 (2015)
+      sort: 46
+      u_pl: https://pl.wikipedia.org/wiki/Bracia_Lwie_Serce
+      u_en: https://en.wikipedia.org/wiki/The_Brothers_Lionheart
+      src: https://www.astridlindgren.com/en/astrid-worldwide
+      src_name: astridlindgren.com
+      src_year: 2015
+    - t_pl: Mężczyźni, którzy nienawidzą kobiet
+      t_en: The Girl with the Dragon Tattoo
+      a_pl: Stieg Larsson
+      a_en: Stieg Larsson
+      n_pl: 44 (2010)
+      n_en: 44 (2010)
+      sort: 44
+      u_pl: https://pl.wikipedia.org/wiki/M%C4%99%C5%BCczy%C5%BAni,_kt%C3%B3rzy_nienawidz%C4%85_kobiet
+      u_en: https://en.wikipedia.org/wiki/The_Girl_with_the_Dragon_Tattoo
+      src: https://en.wikipedia.org/wiki/The_Girl_with_the_Dragon_Tattoo
+      src_name: Wikipedia
+      src_year: 2010
+      low: true
+    - t_pl: Ronja, córka zbójnika
+      t_en: Ronja, the Robber's Daughter
+      a_pl: Astrid Lindgren
+      a_en: Astrid Lindgren
+      n_pl: 39 (2015)
+      n_en: 39 (2015)
+      sort: 39
+      u_pl: https://pl.wikipedia.org/wiki/Ronja,_c%C3%B3rka_zb%C3%B3jnika
+      u_en: https://en.wikipedia.org/wiki/Ronja,_the_Robber's_Daughter
+      src: https://www.astridlindgren.com/en/astrid-worldwide
+      src_name: astridlindgren.com
+      src_year: 2015
+  - code: nl
+    pl: Niderlandzki
+    en: Dutch
+    books:
+    - t_pl: Dziennik
+      t_en: The Diary of a Young Girl
+      a_pl: Anne Frank
+      a_en: Anne Frank
+      n_pl: 75+
+      n_en: 75+
+      sort: 75
+      u_pl: https://pl.wikipedia.org/wiki/Dziennik_Anne_Frank
+      u_en: https://en.wikipedia.org/wiki/The_Diary_of_a_Young_Girl
+      src: https://www.annefrank.org/en/anne-frank/diary/
+      src_name: Anne Frank House
+      src_year: 2026
+    - t_pl: Miffy
+      t_en: Miffy
+      a_pl: Dick Bruna
+      a_en: Dick Bruna
+      n_pl: 50+
+      n_en: 50+
+      sort: 50
+      u_pl: https://pl.wikipedia.org/wiki/Miffy
+      u_en: https://en.wikipedia.org/wiki/Miffy
+      src: https://www.vrt.be/vrtnws/nl/2025/06/21/nijntje-70/
+      src_name: VRT NWS
+      src_year: 2025
+      kind: series
+    - t_pl: Kolacja
+      t_en: The Dinner
+      a_pl: Herman Koch
+      a_en: Herman Koch
+      n_pl: '42'
+      n_en: '42'
+      sort: 42
+      u_pl: https://en.wikipedia.org/wiki/The_Dinner_(novel)
+      u_en: https://en.wikipedia.org/wiki/The_Dinner_(novel)
+      src: https://www.letterenfonds.nl/en/authors/herman-koch
+      src_name: Nederlands Letterenfonds
+    - t_pl: Maks Havelaar
+      t_en: Max Havelaar
+      a_pl: Multatuli
+      a_en: Multatuli
+      n_pl: 34–40
+      n_en: 34–40
+      sort: 34
+      u_pl: https://pl.wikipedia.org/wiki/Maks_Havelaar
+      u_en: https://en.wikipedia.org/wiki/Max_Havelaar
+      src: https://www.thejakartapost.com/news/2014/09/24/the-multatuli-house-tthe-book-killed-colonialism.html
+      src_name: The Jakarta Post
+      src_year: 2014
+      low: true
+    - t_pl: List do króla
+      t_en: The Letter for the King
+      a_pl: Tonke Dragt
+      a_en: Tonke Dragt
+      n_pl: '34'
+      n_en: '34'
+      sort: 34
+      u_pl: https://pl.wikipedia.org/wiki/List_do_kr%C3%B3la
+      u_en: https://en.wikipedia.org/wiki/The_Letter_for_the_King
+      src: https://www.vrt.be/vrtnws/nl/2024/07/13/jeugdboekenschrijfster-tonke-dragt-overleden/
+      src_name: VRT NWS
+      src_year: 2024
+    - t_pl: De aanslag
+      t_en: The Assault
+      a_pl: Harry Mulisch
+      a_en: Harry Mulisch
+      n_pl: 28 (2004)
+      n_en: 28 (2004)
+      sort: 28
+      u_pl: https://nl.wikipedia.org/wiki/De_aanslag_(roman)
+      u_en: https://nl.wikipedia.org/wiki/De_aanslag_(roman)
+      src: https://onzetaal.nl/schatkamer/lezen/varia/taalrecords/het-vaakst-vertaalde-boek
+      src_name: Onze Taal
+      src_year: 2004
+      low: true
+  - code: 'no'
+    pl: Norweski
+    en: Norwegian
+    books:
+    - t_pl: Wyprawa Kon-Tiki
+      t_en: The Kon-Tiki Expedition
+      a_pl: Thor Heyerdahl
+      a_en: Thor Heyerdahl
+      n_pl: 70+
+      n_en: 70+
+      sort: 70
+      u_pl: https://en.wikipedia.org/wiki/The_Kon-Tiki_Expedition
+      u_en: https://en.wikipedia.org/wiki/The_Kon-Tiki_Expedition
+      src: https://www.kon-tiki.no/en/about-thor-heyerdahl
+      src_name: Kon-Tiki Museum
+    - t_pl: Świat Zofii
+      t_en: Sophie's World
+      a_pl: Jostein Gaarder
+      a_en: Jostein Gaarder
+      n_pl: 64–65
+      n_en: 64–65
+      sort: 64
+      u_pl: https://pl.wikipedia.org/wiki/%C5%9Awiat_Zofii
+      u_en: https://en.wikipedia.org/wiki/Sophie's_World
+      src: https://www.nrk.no/kultur/xl/sofies-vei-ut-i-verden-1.12975402
+      src_name: NRK
+      src_year: 2016
+    - t_pl: Dom lalki
+      t_en: A Doll's House
+      a_pl: Henrik Ibsen
+      a_en: Henrik Ibsen
+      n_pl: '56'
+      n_en: '56'
+      sort: 56
+      u_pl: https://pl.wikipedia.org/wiki/Dom_lalki_(dramat)
+      u_en: https://en.wikipedia.org/wiki/A_Doll's_House
+      src: https://en.wikipedia.org/wiki/List_of_literary_works_by_number_of_translations
+      src_name: 'Wikipedia: List of literary works by number of translations'
+      src_year: 2026
+      low: true
+    - t_pl: Kradnąc konie
+      t_en: Out Stealing Horses
+      a_pl: Per Petterson
+      a_en: Per Petterson
+      n_pl: '50'
+      n_en: '50'
+      sort: 50
+      u_pl: https://en.wikipedia.org/wiki/Out_Stealing_Horses
+      u_en: https://en.wikipedia.org/wiki/Out_Stealing_Horses
+      src: https://en.wikipedia.org/wiki/List_of_literary_works_by_number_of_translations
+      src_name: 'Wikipedia: List of literary works by number of translations'
+      src_year: 2026
+    - t_pl: Głód
+      t_en: Hunger
+      a_pl: Knut Hamsun
+      a_en: Knut Hamsun
+      n_pl: '45'
+      n_en: '45'
+      sort: 45
+      u_pl: https://pl.wikipedia.org/wiki/G%C5%82%C3%B3d_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/Hunger_(Hamsun_novel)
+      src: https://www.bokselskap.no/boker/sult/tillegg2
+      src_name: Bokselskap
+  - code: is
+    pl: Islandzki
+    en: Icelandic
+    para:
+      pl: 'Halldór Laxness: jego książki ukazały się w ponad 40 językach. Brak wiarygodnych danych dla pojedynczej książki.'
+      en: 'Halldór Laxness: his books have appeared in over 40 languages. No reliable figures for a single book.'
+      src: https://www.gljufrasteinn.is/en/halldor_laxness_en/translations/
+      src_name: Gljúfrasteinn – Laxness Museum
+- id: romance
+  pl: Języki romańskie
+  en: Romance languages
+  langs:
+  - code: fr
+    pl: Francuski
+    en: French
+    books:
+    - t_pl: Mały Książę
+      t_en: The Little Prince
+      a_pl: Antoine de Saint-Exupéry
+      a_en: Antoine de Saint-Exupéry
+      n_pl: 690 (z dialektami)
+      n_en: 690 (incl. dialects)
+      sort: 690
+      u_pl: https://pl.wikipedia.org/wiki/Ma%C5%82y_Ksi%C4%85%C5%BC%C4%99
+      u_en: https://en.wikipedia.org/wiki/The_Little_Prince
+      src: https://www.petit-prince-collection.com/lang/collection.php?lang=en
+      src_name: Petit Prince Collection (J.-M. Probst)
+      src_year: 2026
+    - t_pl: Asteriks
+      t_en: Asterix
+      a_pl: René Goscinny, Albert Uderzo
+      a_en: René Goscinny, Albert Uderzo
+      n_pl: 120 (z dialektami)
+      n_en: 120 (incl. dialects)
+      sort: 120
+      u_pl: https://pl.wikipedia.org/wiki/Asteriks
+      u_en: https://en.wikipedia.org/wiki/Asterix
+      src: https://www.rtbf.be/article/bd-asterix-va-etre-traduit-pour-la-premiere-fois-en-ukrainien-11496597
+      src_name: RTBF / AFP
+      src_year: 2025
+      kind: series
+    - t_pl: Przygody Tintina
+      t_en: The Adventures of Tintin
+      a_pl: Hergé
+      a_en: Hergé
+      n_pl: 110+
+      n_en: 110+
+      sort: 110
+      u_pl: https://pl.wikipedia.org/wiki/Przygody_Tintina_(komiks)
+      u_en: https://en.wikipedia.org/wiki/The_Adventures_of_Tintin
+      src: https://www.tintin.com/en/essentials
+      src_name: tintin.com
+      kind: series
+    - t_pl: Obcy
+      t_en: The Stranger
+      a_pl: Albert Camus
+      a_en: Albert Camus
+      n_pl: '68'
+      n_en: '68'
+      sort: 68
+      u_pl: https://pl.wikipedia.org/wiki/Obcy_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/The_Stranger_(Camus_novel)
+      src: https://fr.wikipedia.org/wiki/L%27%C3%89tranger
+      src_name: Wikipédia (L'Obs)
+      src_year: 2017
+    - t_pl: W osiemdziesiąt dni dookoła świata
+      t_en: Around the World in Eighty Days
+      a_pl: Juliusz Verne
+      a_en: Jules Verne
+      n_pl: 61 (2005)
+      n_en: 61 (2005)
+      sort: 61
+      u_pl: https://pl.wikipedia.org/wiki/W_osiemdziesi%C4%85t_dni_dooko%C5%82a_%C5%9Bwiata
+      u_en: https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days
+      src: https://fr.wikipedia.org/wiki/Vingt_Mille_Lieues_sous_les_mers
+      src_name: Wikipédia (Revue Jules Verne)
+      src_year: 2005
+    - t_pl: Dwadzieścia tysięcy mil podmorskiej żeglugi
+      t_en: Twenty Thousand Leagues Under the Seas
+      a_pl: Juliusz Verne
+      a_en: Jules Verne
+      n_pl: 57 (2005)
+      n_en: 57 (2005)
+      sort: 57
+      u_pl: https://pl.wikipedia.org/wiki/Dwadzie%C5%9Bcia_tysi%C4%99cy_mil_podmorskiej_%C5%BCeglugi
+      u_en: https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas
+      src: https://fr.wikipedia.org/wiki/Vingt_Mille_Lieues_sous_les_mers
+      src_name: Wikipédia (Revue Jules Verne)
+      src_year: 2005
+    - t_pl: Elegancja jeża
+      t_en: The Elegance of the Hedgehog
+      a_pl: Muriel Barbery
+      a_en: Muriel Barbery
+      n_pl: '34'
+      n_en: '34'
+      sort: 34
+      u_pl: https://en.wikipedia.org/wiki/The_Elegance_of_the_Hedgehog
+      u_en: https://en.wikipedia.org/wiki/The_Elegance_of_the_Hedgehog
+      src: https://fr.wikipedia.org/wiki/L%27%C3%89l%C3%A9gance_du_h%C3%A9risson
+      src_name: Wikipédia
+      low: true
+  - code: it
+    pl: Włoski
+    en: Italian
+    books:
+    - t_pl: Pinokio
+      t_en: The Adventures of Pinocchio
+      a_pl: Carlo Collodi
+      a_en: Carlo Collodi
+      n_pl: 240–260
+      n_en: 240–260
+      sort: 240
+      u_pl: https://pl.wikipedia.org/wiki/Pinokio_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/The_Adventures_of_Pinocchio
+      src: https://www.giovanninoguareschi.com/Qual%20%C3%A8%20il%20libro%20italiano%20pi%C3%B9%20tradotto%20al%20mondo.pdf
+      src_name: N. Veneziani, Maremagnum
+      src_year: 2021
+    - t_pl: Boska komedia
+      t_en: The Divine Comedy
+      a_pl: Dante Alighieri
+      a_en: Dante Alighieri
+      n_pl: 52–72
+      n_en: 52–72
+      sort: 52
+      u_pl: https://pl.wikipedia.org/wiki/Boska_komedia
+      u_en: https://en.wikipedia.org/wiki/Divine_Comedy
+      src: https://repository.upenn.edu/bibdant/vol5/iss1/8
+      src_name: Bibliotheca Dantesca (Blakesley)
+      src_year: 2022
+    - t_pl: Geronimo Stilton
+      t_en: Geronimo Stilton
+      a_pl: Elisabetta Dami
+      a_en: Elisabetta Dami
+      n_pl: 52–54
+      n_en: 52–54
+      sort: 52
+      u_pl: https://pl.wikipedia.org/wiki/Geronimo_Stilton
+      u_en: https://en.wikipedia.org/wiki/Geronimo_Stilton
+      src: https://www.ilpost.it/2025/12/19/storia-del-successo-internazionale-di-geronimo-stilton/
+      src_name: Il Post
+      src_year: 2025
+      kind: series
+    - t_pl: Siedem krótkich wykładów z fizyki
+      t_en: Seven Brief Lessons on Physics
+      a_pl: Carlo Rovelli
+      a_en: Carlo Rovelli
+      n_pl: '52'
+      n_en: '52'
+      sort: 52
+      u_pl: https://en.wikipedia.org/wiki/Seven_Brief_Lessons_on_Physics
+      u_en: https://en.wikipedia.org/wiki/Seven_Brief_Lessons_on_Physics
+      src: https://en.wikipedia.org/wiki/Seven_Brief_Lessons_on_Physics
+      src_name: Wikipedia (Le Monde)
+      src_year: 2021
+    - t_pl: Imię róży
+      t_en: The Name of the Rose
+      a_pl: Umberto Eco
+      a_en: Umberto Eco
+      n_pl: '47'
+      n_en: '47'
+      sort: 47
+      u_pl: https://pl.wikipedia.org/wiki/Imi%C4%99_r%C3%B3%C5%BCy
+      u_en: https://en.wikipedia.org/wiki/The_Name_of_the_Rose
+      src: https://www.eroicafenice.com/salotto-culturale/scrittori-italiani-piu-venduti-nel-mondo-da-dante-a-eco/
+      src_name: Eroica Fenice
+    - t_pl: Va' dove ti porta il cuore
+      t_en: Follow Your Heart
+      a_pl: Susanna Tamaro
+      a_en: Susanna Tamaro
+      n_pl: '44'
+      n_en: '44'
+      sort: 44
+      u_pl: https://en.wikipedia.org/wiki/Follow_Your_Heart_(novel)
+      u_en: https://en.wikipedia.org/wiki/Follow_Your_Heart_(novel)
+      src: https://en.wikipedia.org/wiki/Follow_Your_Heart_(novel)
+      src_name: Wikipedia (The Independent)
+      src_year: 2011
+  - code: es
+    pl: Hiszpański
+    en: Spanish
+    books:
+    - t_pl: Don Kichot
+      t_en: Don Quixote
+      a_pl: Miguel de Cervantes
+      a_en: Miguel de Cervantes
+      n_pl: 140+
+      n_en: 140+
+      sort: 140
+      u_pl: https://pl.wikipedia.org/wiki/Don_Kichot_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/Don_Quixote
+      src: https://en.wikipedia.org/wiki/List_of_literary_works_by_number_of_translations
+      src_name: 'Wikipedia: List of literary works by number of translations'
+      src_year: 2026
+    - t_pl: Cień wiatru
+      t_en: The Shadow of the Wind
+      a_pl: Carlos Ruiz Zafón
+      a_en: Carlos Ruiz Zafón
+      n_pl: 50+
+      n_en: 50+
+      sort: 50
+      u_pl: https://pl.wikipedia.org/wiki/Cie%C5%84_wiatru
+      u_en: https://en.wikipedia.org/wiki/The_Shadow_of_the_Wind
+      src: https://www.eldiario.es/1_ca431c
+      src_name: elDiario.es (Planeta)
+      src_year: 2026
+    - t_pl: Srebroń i ja
+      t_en: Platero and I
+      a_pl: Juan Ramón Jiménez
+      a_en: Juan Ramón Jiménez
+      n_pl: '49'
+      n_en: '49'
+      sort: 49
+      u_pl: https://pl.wikipedia.org/wiki/Srebro%C5%84_i_ja
+      u_en: https://en.wikipedia.org/wiki/Platero_and_I
+      src: https://www.abc.com.py/edicion-impresa/suplementos/abc-revista/tributo-a-platero-1317852.html
+      src_name: ABC Color
+      src_year: 2014
+      low: true
+    - t_pl: Sto lat samotności
+      t_en: One Hundred Years of Solitude
+      a_pl: Gabriel García Márquez
+      a_en: Gabriel García Márquez
+      n_pl: '47'
+      n_en: '47'
+      sort: 47
+      u_pl: https://pl.wikipedia.org/wiki/Sto_lat_samotno%C5%9Bci
+      u_en: https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude
+      src: https://noticias.caracoltv.com/entretenimiento/cien-anos-de-soledad-ha-sido-traducida-a-47-lenguas
+      src_name: Caracol TV
+      src_year: 2017
+    - t_pl: Droga
+      t_en: The Way
+      a_pl: Josemaría Escrivá
+      a_en: Josemaría Escrivá
+      n_pl: 43–51
+      n_en: 43–51
+      sort: 43
+      u_pl: https://pl.wikipedia.org/wiki/Droga_(Escrivy)
+      u_en: https://en.wikipedia.org/wiki/The_Way_(Escriv%C3%A1_book)
+      src: https://opusdei.org/es/article/70-anos-de-la-primera-edicion-de-camino/
+      src_name: Opus Dei
+      src_year: 2009
+      rel: true
+    - t_pl: Nieskończoność w trzcinie
+      t_en: 'Papyrus: The Invention of Books in the Ancient World'
+      a_pl: Irene Vallejo
+      a_en: Irene Vallejo
+      n_pl: 40 (2023)
+      n_en: 40 (2023)
+      sort: 40
+      u_pl: https://openlibrary.org/works/OL20770492W
+      u_en: https://openlibrary.org/works/OL20770492W
+      src: https://www.elespectador.com/el-magazin-cultural/irene-vallejo-el-libro-ayuda-a-contrarrestar-el-poder-de-las-pantallas/
+      src_name: El Espectador (EFE)
+      src_year: 2023
+  - code: pt
+    pl: Portugalski
+    en: Portuguese
+    books:
+    - t_pl: Alchemik
+      t_en: The Alchemist
+      a_pl: Paulo Coelho
+      a_en: Paulo Coelho
+      n_pl: 80–89
+      n_en: 80–89
+      sort: 80
+      u_pl: https://pl.wikipedia.org/wiki/Alchemik_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/The_Alchemist_(novel)
+      src: https://www.companhiadasletras.com.br/9788584395767-o-alquimista--edicao-de-luxo-/p
+      src_name: Companhia das Letras
+      src_year: 2026
+    - t_pl: O Meu Pé de Laranja Lima
+      t_en: My Sweet Orange Tree
+      a_pl: José Mauro de Vasconcelos
+      a_en: José Mauro de Vasconcelos
+      n_pl: '52'
+      n_en: '52'
+      sort: 52
+      u_pl: https://en.wikipedia.org/wiki/Meu_P%C3%A9_de_Laranja_Lima
+      u_en: https://en.wikipedia.org/wiki/Meu_P%C3%A9_de_Laranja_Lima
+      src: https://www.agazeta.com.br/hz/cultura/livro-brasileiro-o-meu-pe-de-laranja-lima-tambem-leva-os-chineses-as-lagrimas-0624
+      src_name: A Gazeta (Folha)
+      src_year: 2024
+  - code: ca
+    pl: Kataloński
+    en: Catalan
+    books:
+    - t_pl: Plac Diamentu
+      t_en: The Time of the Doves
+      a_pl: Mercè Rodoreda
+      a_en: Mercè Rodoreda
+      n_pl: '37'
+      n_en: '37'
+      sort: 37
+      u_pl: https://en.wikipedia.org/wiki/The_Time_of_the_Doves
+      u_en: https://en.wikipedia.org/wiki/The_Time_of_the_Doves
+      src: https://ca.wikipedia.org/wiki/Llista_dels_llibres_originals_en_catal%C3%A0_m%C3%A9s_tradu%C3%AFts
+      src_name: Viquipèdia (Institut Ramon Llull)
+      src_year: 2026
+    - t_pl: Zimna skóra
+      t_en: Cold Skin
+      a_pl: Albert Sánchez Piñol
+      a_en: Albert Sánchez Piñol
+      n_pl: 33–37
+      n_en: 33–37
+      sort: 33
+      u_pl: https://en.wikipedia.org/wiki/Cold_Skin_(novel)
+      u_en: https://en.wikipedia.org/wiki/Cold_Skin_(novel)
+      src: https://ca.wikipedia.org/wiki/Llista_dels_llibres_originals_en_catal%C3%A0_m%C3%A9s_tradu%C3%AFts
+      src_name: Viquipèdia (Institut Ramon Llull)
+      src_year: 2026
+    - t_pl: Kolorowy potwór
+      t_en: The Colour Monster
+      a_pl: Anna Llenas
+      a_en: Anna Llenas
+      n_pl: 31 (wydana jednocześnie po hiszpańsku)
+      n_en: 31 (published simultaneously in Spanish)
+      sort: 31
+      u_pl: https://openlibrary.org/works/OL17081542W
+      u_en: https://openlibrary.org/works/OL17081542W
+      src: https://ca.wikipedia.org/wiki/Llista_dels_llibres_originals_en_catal%C3%A0_m%C3%A9s_tradu%C3%AFts
+      src_name: Viquipèdia (Institut Ramon Llull)
+      src_year: 2026
+    - t_pl: De quin color és un petó?
+      t_en: What Colour Is a Kiss?
+      a_pl: Rocio Bonilla
+      a_en: Rocio Bonilla
+      n_pl: 27–29 (wydana jednocześnie po hiszpańsku)
+      n_en: 27–29 (published simultaneously in Spanish)
+      sort: 27
+      u_pl: https://openlibrary.org/works/OL28183900W
+      u_en: https://openlibrary.org/works/OL28183900W
+      src: https://ca.wikipedia.org/wiki/Llista_dels_llibres_originals_en_catal%C3%A0_m%C3%A9s_tradu%C3%AFts
+      src_name: Viquipèdia (Institut Ramon Llull)
+      src_year: 2026
+    - t_pl: Wyznaję
+      t_en: Confessions
+      a_pl: Jaume Cabré
+      a_en: Jaume Cabré
+      n_pl: '27'
+      n_en: '27'
+      sort: 27
+      u_pl: https://ca.wikipedia.org/wiki/Jo_confesso
+      u_en: https://ca.wikipedia.org/wiki/Jo_confesso
+      src: https://ca.wikipedia.org/wiki/Llista_dels_llibres_originals_en_catal%C3%A0_m%C3%A9s_tradu%C3%AFts
+      src_name: Viquipèdia (Institut Ramon Llull)
+      src_year: 2026
+  - code: gl
+    pl: Galicyjski
+    en: Galician
+    books:
+    - t_pl: O lapis do carpinteiro
+      t_en: The Carpenter's Pencil
+      a_pl: Manuel Rivas
+      a_en: Manuel Rivas
+      n_pl: '22'
+      n_en: '22'
+      sort: 22
+      u_pl: https://en.wikipedia.org/wiki/The_Carpenter's_Pencil
+      u_en: https://en.wikipedia.org/wiki/The_Carpenter's_Pencil
+      src: https://gl.wikipedia.org/wiki/O_lapis_do_carpinteiro
+      src_name: Galipedia (BiTraGa)
+      src_year: 2021
+  - code: ro
+    pl: Rumuński
+    en: Romanian
+    para:
+      pl: 'Poezja Mihaia Eminescu: ponad 60 języków. Brak danych dla pojedynczej książki.'
+      en: 'Mihai Eminescu''s poetry: over 60 languages. No figures for a single book.'
+      src: https://www.diacronia.ro/indexing/details/A6791/pdf
+      src_name: Diacronia
+- id: slavic
+  pl: Języki słowiańskie
+  en: Slavic languages
+  langs:
+  - code: uk
+    pl: Ukraiński
+    en: Ukrainian
+    books:
+    - t_pl: Testament
+      t_en: Testament
+      a_pl: Taras Szewczenko
+      a_en: Taras Shevchenko
+      n_pl: ~150
+      n_en: ~150
+      sort: 150
+      u_pl: https://pl.wikipedia.org/wiki/Testament_(wiersz_Tarasa_Szewczenki)
+      u_en: https://en.wikipedia.org/wiki/Testament_(Shevchenko)
+      src: https://archive.ukrweekly.com/wp-content/uploads/The_Ukrainian_Weekly_1998-19.pdf
+      src_name: The Ukrainian Weekly
+      src_year: 1998
+      kind: poem
+    - t_pl: Toreadory z Wasiukiwky
+      t_en: Toreadors from Vasyukivka
+      a_pl: Wsewołod Nestajko
+      a_en: Vsevolod Nestaiko
+      n_pl: 20+
+      n_en: 20+
+      sort: 20
+      u_pl: https://uk.wikipedia.org/wiki/%D0%A2%D0%BE%D1%80%D0%B5%D0%B0%D0%B4%D0%BE%D1%80%D0%B8_%D0%B7_%D0%92%D0%B0%D1%81%D1%8E%D0%BA%D1%96%D0%B2%D0%BA%D0%B8
+      u_en: https://uk.wikipedia.org/wiki/%D0%A2%D0%BE%D1%80%D0%B5%D0%B0%D0%B4%D0%BE%D1%80%D0%B8_%D0%B7_%D0%92%D0%B0%D1%81%D1%8E%D0%BA%D1%96%D0%B2%D0%BA%D0%B8
+      src: https://uk.wikipedia.org/wiki/%D0%A2%D0%BE%D1%80%D0%B5%D0%B0%D0%B4%D0%BE%D1%80%D0%B8_%D0%B7_%D0%92%D0%B0%D1%81%D1%8E%D0%BA%D1%96%D0%B2%D0%BA%D0%B8
+      src_name: Вікіпедія UK
+      low: true
+    - t_pl: Badania terenowe nad ukraińskim seksem
+      t_en: Fieldwork in Ukrainian Sex
+      a_pl: Oksana Zabużko
+      a_en: Oksana Zabuzhko
+      n_pl: '14'
+      n_en: '14'
+      sort: 14
+      u_pl: https://pl.wikipedia.org/wiki/Badania_terenowe_nad_ukrai%C5%84skim_seksem
+      u_en: https://en.wikipedia.org/wiki/Fieldwork_in_Ukrainian_Sex
+      src: https://uk.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BB%D1%8C%D0%BE%D0%B2%D1%96_%D0%B4%D0%BE%D1%81%D0%BB%D1%96%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F_%D0%B7_%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D1%81%D0%B5%D0%BA%D1%81%D1%83
+      src_name: Вікіпедія UK
+  - code: be
+    pl: Białoruski
+    en: Belarusian
+    books:
+    - t_pl: A chto tam idzie?
+      t_en: And Who Goes There?
+      a_pl: Janka Kupała
+      a_en: Yanka Kupala
+      n_pl: 101 (2018)
+      n_en: 101 (2018)
+      sort: 101
+      u_pl: https://be.wikipedia.org/wiki/%D0%90_%D1%85%D1%82%D0%BE_%D1%82%D0%B0%D0%BC_%D1%96%D0%B4%D0%B7%D0%B5%3F
+      u_en: https://be.wikipedia.org/wiki/%D0%90_%D1%85%D1%82%D0%BE_%D1%82%D0%B0%D0%BC_%D1%96%D0%B4%D0%B7%D0%B5%3F
+      src: https://be.wikipedia.org/wiki/%D0%90_%D1%85%D1%82%D0%BE_%D1%82%D0%B0%D0%BC_%D1%96%D0%B4%D0%B7%D0%B5%3F
+      src_name: Вікіпедыя BE
+      src_year: 2018
+      kind: poem
+  - code: ru
+    pl: Rosyjski
+    en: Russian
+    books:
+    - t_pl: Jak hartowała się stal
+      t_en: How the Steel Was Tempered
+      a_pl: Nikołaj Ostrowski
+      a_en: Nikolai Ostrovsky
+      n_pl: 75+ (1991)
+      n_en: 75+ (1991)
+      sort: 75
+      u_pl: https://pl.wikipedia.org/wiki/Jak_hartowa%C5%82a_si%C4%99_stal_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/How_the_Steel_Was_Tempered
+      src: https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BA_%D0%B7%D0%B0%D0%BA%D0%B0%D0%BB%D1%8F%D0%BB%D0%B0%D1%81%D1%8C_%D1%81%D1%82%D0%B0%D0%BB%D1%8C
+      src_name: Википедия RU (Ostrovsky Museum)
+      src_year: 1991
+      low: true
+    - t_pl: Timur i jego drużyna
+      t_en: Timur and His Squad
+      a_pl: Arkadij Gajdar
+      a_en: Arkady Gaidar
+      n_pl: 75 (1986)
+      n_en: 75 (1986)
+      sort: 75
+      u_pl: https://pl.wikipedia.org/wiki/Timur_i_jego_dru%C5%BCyna
+      u_en: https://en.wikipedia.org/wiki/Timur_and_His_Squad
+      src: https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BC%D1%83%D1%80_%D0%B8_%D0%B5%D0%B3%D0%BE_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0
+      src_name: Википедия RU (Книгоиздание СССР)
+      src_year: 1986
+    - t_pl: Bajki
+      t_en: Fables
+      a_pl: Iwan Kryłow
+      a_en: Ivan Krylov
+      n_pl: 53+ (1941)
+      n_en: 53+ (1941)
+      sort: 53
+      u_pl: https://pl.wikipedia.org/wiki/Iwan_Kry%C5%82ow
+      u_en: https://en.wikipedia.org/wiki/Ivan_Krylov
+      src: https://dissovet.msu.ru/download/adefac10-0af6-11ee-872a-005056b96f20
+      src_name: Moscow State University dissertation (Pei Jiang)
+      src_year: 1941
+    - t_pl: Anna Karenina
+      t_en: Anna Karenina
+      a_pl: Lew Tołstoj
+      a_en: Leo Tolstoy
+      n_pl: '41'
+      n_en: '41'
+      sort: 41
+      u_pl: https://pl.wikipedia.org/wiki/Anna_Karenina
+      u_en: https://en.wikipedia.org/wiki/Anna_Karenina
+      src: https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%BD%D0%B0_%D0%9A%D0%B0%D1%80%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0
+      src_name: Википедия RU
+      low: true
+    - t_pl: Eugeniusz Oniegin
+      t_en: Eugene Onegin
+      a_pl: Aleksander Puszkin
+      a_en: Alexander Pushkin
+      n_pl: 39+
+      n_en: 39+
+      sort: 39
+      u_pl: https://pl.wikipedia.org/wiki/Eugeniusz_Oniegin_(poemat)
+      u_en: https://en.wikipedia.org/wiki/Eugene_Onegin
+      src: https://ru.wikipedia.org/wiki/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9_%D0%9E%D0%BD%D0%B5%D0%B3%D0%B8%D0%BD
+      src_name: Википедия RU
+      low: true
+    note:
+      pl: 'Liczby dla książek radzieckich pochodzą z danych sowieckich i obejmują języki ZSRR. Ta lista jest na pewno niepełna: nie znalazłem porównywalnych liczb np. dla Dostojewskiego czy „Mistrza i Małgorzaty”.'
+      en: 'Figures for Soviet books come from Soviet data and include languages of the USSR. This list is certainly incomplete: I found no comparable figures for, e.g., Dostoevsky or The Master and Margarita.'
+  - code: cs
+    pl: Czeski
+    en: Czech
+    books:
+    - t_pl: Przygody dobrego wojaka Szwejka
+      t_en: The Good Soldier Švejk
+      a_pl: Jaroslav Hašek
+      a_en: Jaroslav Hašek
+      n_pl: 58 (2013)
+      n_en: 58 (2013)
+      sort: 58
+      u_pl: https://pl.wikipedia.org/wiki/Przygody_dobrego_wojaka_Szwejka
+      u_en: https://en.wikipedia.org/wiki/The_Good_Soldier_%C5%A0vejk
+      src: https://ct24.ceskatelevize.cz/clanek/regiony/hasek-je-na-roztrhani-ma-vlastni-pomnik-z-osmi-kusu-304099
+      src_name: ČT24
+      src_year: 2013
+    - t_pl: Nieznośna lekkość bytu
+      t_en: The Unbearable Lightness of Being
+      a_pl: Milan Kundera
+      a_en: Milan Kundera
+      n_pl: 44–47
+      n_en: 44–47
+      sort: 44
+      u_pl: https://pl.wikipedia.org/wiki/Niezno%C5%9Bna_lekko%C5%9B%C4%87_bytu
+      u_en: https://en.wikipedia.org/wiki/The_Unbearable_Lightness_of_Being
+      src: https://kundera.knihovny.cz/en/dilo/nesnesitelna-lehkost-byti
+      src_name: Milan Kundera Library
+    - t_pl: Europeana
+      t_en: Europeana
+      a_pl: Patrik Ouředník
+      a_en: Patrik Ouředník
+      n_pl: '37'
+      n_en: '37'
+      sort: 37
+      u_pl: https://cs.wikipedia.org/wiki/Europeana._Stru%C4%8Dn%C3%A9_d%C4%9Bjiny_dvac%C3%A1t%C3%A9ho_v%C4%9Bku
+      u_en: https://cs.wikipedia.org/wiki/Europeana._Stru%C4%8Dn%C3%A9_d%C4%9Bjiny_dvac%C3%A1t%C3%A9ho_v%C4%9Bku
+      src: https://www.kudyznudy.cz/aktuality/cesko-mezi-radky-europeana-nejprekladanejsi-ceska
+      src_name: Kudy z nudy
+      src_year: 2022
+    - t_pl: Babunia
+      t_en: The Grandmother
+      a_pl: Božena Němcová
+      a_en: Božena Němcová
+      n_pl: '31'
+      n_en: '31'
+      sort: 31
+      u_pl: https://pl.wikipedia.org/wiki/Babunia
+      u_en: https://en.wikipedia.org/wiki/The_Grandmother_(novella)
+      src: https://www.muzeumbn.cz/bozena-nemcova/babicka-1/preklady-babicky-do-cizich-jazyku/
+      src_name: Božena Němcová Museum
+    - t_pl: R.U.R.
+      t_en: R.U.R.
+      a_pl: Karel Čapek
+      a_en: Karel Čapek
+      n_pl: 30+ (1923)
+      n_en: 30+ (1923)
+      sort: 30
+      u_pl: https://pl.wikipedia.org/wiki/R.U.R.
+      u_en: https://en.wikipedia.org/wiki/R.U.R.
+      src: https://en.wikipedia.org/wiki/R.U.R.
+      src_name: Wikipedia
+      src_year: 1923
+      low: true
+  - code: pl
+    pl: Polski
+    en: Polish
+    books:
+    - t_pl: Quo vadis
+      t_en: Quo Vadis
+      a_pl: Henryk Sienkiewicz
+      a_en: Henryk Sienkiewicz
+      n_pl: 57–59
+      n_en: 57–59
+      sort: 57
+      u_pl: https://pl.wikipedia.org/wiki/Quo_vadis
+      u_en: https://en.wikipedia.org/wiki/Quo_Vadis_(novel)
+      src: https://ksiegarnia.bn.org.pl/pdf/Quo%20Vadis.pdf
+      src_name: Biblioteka Narodowa
+      src_year: 2016
+    - t_pl: Solaris
+      t_en: Solaris
+      a_pl: Stanisław Lem
+      a_en: Stanisław Lem
+      n_pl: '42'
+      n_en: '42'
+      sort: 42
+      u_pl: https://pl.wikipedia.org/wiki/Solaris_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/Solaris_(novel)
+      src: https://en.wikipedia.org/wiki/List_of_literary_works_by_number_of_translations
+      src_name: 'Wikipedia: List of literary works by number of translations'
+      src_year: 2026
+    - t_pl: Wiedźmin
+      t_en: The Witcher
+      a_pl: Andrzej Sapkowski
+      a_en: Andrzej Sapkowski
+      n_pl: 37 (2020)
+      n_en: 37 (2020)
+      sort: 37
+      u_pl: https://pl.wikipedia.org/wiki/Wied%C5%BAmin
+      u_en: https://en.wikipedia.org/wiki/The_Witcher
+      src: https://en.wikipedia.org/wiki/The_Witcher
+      src_name: Wikipedia
+      src_year: 2020
+      kind: series
+    - t_pl: Pan Tadeusz
+      t_en: Pan Tadeusz
+      a_pl: Adam Mickiewicz
+      a_en: Adam Mickiewicz
+      n_pl: 34+
+      n_en: 34+
+      sort: 34
+      u_pl: https://pl.wikipedia.org/wiki/Pan_Tadeusz
+      u_en: https://en.wikipedia.org/wiki/Pan_Tadeusz
+      src: https://pl.wikipedia.org/wiki/Pan_Tadeusz
+      src_name: Wikipedia PL
+    - t_pl: Cesarz
+      t_en: The Emperor
+      a_pl: Ryszard Kapuściński
+      a_en: Ryszard Kapuściński
+      n_pl: 30+
+      n_en: 30+
+      sort: 30
+      u_pl: https://pl.wikipedia.org/wiki/Cesarz_(ksi%C4%85%C5%BCka)
+      u_en: https://en.wikipedia.org/wiki/The_Emperor_(book)
+      src: https://ejournals.eu/en/journal_article_files/full_text/018ecedf-8144-72e2-a58c-5ae0e95329c5/download
+      src_name: Konteksty Kultury
+      src_year: 2021
+      low: true
+    - t_pl: Lalka
+      t_en: The Doll
+      a_pl: Bolesław Prus
+      a_en: Bolesław Prus
+      n_pl: '28'
+      n_en: '28'
+      sort: 28
+      u_pl: https://pl.wikipedia.org/wiki/Lalka_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/The_Doll_(Prus_novel)
+      src: https://en.wikipedia.org/wiki/The_Doll_(Prus_novel)
+      src_name: Wikipedia
+  - code: sr
+    pl: Serbski / serbsko-chorwacki
+    en: Serbian / Serbo-Croatian
+    books:
+    - t_pl: Most na Drinie
+      t_en: The Bridge on the Drina
+      a_pl: Ivo Andrić
+      a_en: Ivo Andrić
+      n_pl: '47'
+      n_en: '47'
+      sort: 47
+      u_pl: https://pl.wikipedia.org/wiki/Most_na_Drinie
+      u_en: https://en.wikipedia.org/wiki/The_Bridge_on_the_Drina
+      src: https://en.wikipedia.org/wiki/List_of_literary_works_by_number_of_translations
+      src_name: 'Wikipedia: List of literary works by number of translations'
+      src_year: 2026
+    - t_pl: Słownik chazarski
+      t_en: Dictionary of the Khazars
+      a_pl: Milorad Pavić
+      a_en: Milorad Pavić
+      n_pl: '39'
+      n_en: '39'
+      sort: 39
+      u_pl: https://pl.wikipedia.org/wiki/S%C5%82ownik_chazarski
+      u_en: https://en.wikipedia.org/wiki/Dictionary_of_the_Khazars
+      src: https://en.wikipedia.org/wiki/List_of_literary_works_by_number_of_translations
+      src_name: 'Wikipedia: List of literary works by number of translations'
+      src_year: 2026
+  - code: bg
+    pl: Bułgarski
+    en: Bulgarian
+    books:
+    - t_pl: Pod jarzmem
+      t_en: Under the Yoke
+      a_pl: Iwan Wazow
+      a_en: Ivan Vazov
+      n_pl: 30+
+      n_en: 30+
+      sort: 30
+      u_pl: https://pl.wikipedia.org/wiki/Pod_jarzmem
+      u_en: https://en.wikipedia.org/wiki/Under_the_Yoke
+      src: https://en.wikipedia.org/wiki/Under_the_Yoke
+      src_name: Wikipedia
+      low: true
+    - t_pl: Estestwen roman
+      t_en: Natural Novel
+      a_pl: Georgi Gospodinow
+      a_en: Georgi Gospodinov
+      n_pl: 21–23
+      n_en: 21–23
+      sort: 21
+      u_pl: https://bg.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8_%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%B8%D0%BD%D0%BE%D0%B2
+      u_en: https://bg.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8_%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%B8%D0%BD%D0%BE%D0%B2
+      src: https://bg.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8_%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%B8%D0%BD%D0%BE%D0%B2
+      src_name: Уикипедия BG
+  - code: mk
+    pl: Macedoński
+    en: Macedonian
+    books:
+    - t_pl: Sestrata na Zigmund Frojd
+      t_en: Freud's Sister
+      a_pl: Goce Smilevski
+      a_en: Goce Smilevski
+      n_pl: 21–30
+      n_en: 21–30
+      sort: 21
+      u_pl: https://en.wikipedia.org/wiki/Freud's_Sister
+      u_en: https://en.wikipedia.org/wiki/Freud's_Sister
+      src: https://www.euprizeliterature.eu/winners/goce-smilevski
+      src_name: EU Prize for Literature
+      low: true
+  - code: sl
+    pl: Słoweński
+    en: Slovene
+    books:
+    - t_pl: Alamut
+      t_en: Alamut
+      a_pl: Vladimir Bartol
+      a_en: Vladimir Bartol
+      n_pl: 20+
+      n_en: 20+
+      sort: 20
+      u_pl: https://pl.wikipedia.org/wiki/Alamut_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/Alamut_(Bartol_novel)
+      src: https://sl.wikipedia.org/wiki/Alamut_(Bartol)
+      src_name: Wikipedija SL
+      src_year: 2014
+    - t_pl: Nekropola
+      t_en: Necropolis
+      a_pl: Boris Pahor
+      a_en: Boris Pahor
+      n_pl: '18'
+      n_en: '18'
+      sort: 18
+      u_pl: https://sl.wikipedia.org/wiki/Boris_Pahor
+      u_en: https://sl.wikipedia.org/wiki/Boris_Pahor
+      src: https://sl.wikipedia.org/wiki/Boris_Pahor
+      src_name: Wikipedija SL
+    - t_pl: Čarovnikov vajenec
+      t_en: The Sorcerer's Apprentice
+      a_pl: Evald Flisar
+      a_en: Evald Flisar
+      n_pl: '14'
+      n_en: '14'
+      sort: 14
+      u_pl: https://sl.wikipedia.org/wiki/Evald_Flisar
+      u_en: https://sl.wikipedia.org/wiki/Evald_Flisar
+      src: https://www.evaldflisar.com/Stran/PrevedenaDela
+      src_name: evaldflisar.com
+    - t_pl: Opazovalec
+      t_en: The Observer
+      a_pl: Evald Flisar
+      a_en: Evald Flisar
+      n_pl: '14'
+      n_en: '14'
+      sort: 14
+      u_pl: https://sl.wikipedia.org/wiki/Evald_Flisar
+      u_en: https://sl.wikipedia.org/wiki/Evald_Flisar
+      src: https://www.evaldflisar.com/Stran/PrevedenaDela
+      src_name: evaldflisar.com
+  - code: sk
+    pl: Słowacki
+    en: Slovak
+    para:
+      pl: 'Kristína Royová: jej książki razem ukazały się w 36 językach. Brak danych dla pojedynczej książki.'
+      en: 'Kristína Royová: her books together have appeared in 36 languages. No figures for a single book.'
+      src: https://www.rbinternational.com/en/raiffeisen/blog/events-lifestyle/slovak-literature.html
+      src_name: Raiffeisen Bank International
+      src_year: 2023
+  - code: hr
+    pl: Chorwacki
+    en: Croatian
+    para:
+      pl: 'Ivana Brlić-Mažuranić: jej książki razem ukazały się w ponad 40 językach. Brak danych dla pojedynczej książki.'
+      en: 'Ivana Brlić-Mažuranić: her books together have appeared in over 40 languages. No figures for a single book.'
+      src: https://hr.wikipedia.org/wiki/Ivana_Brli%C4%87-Ma%C5%BEurani%C4%87
+      src_name: Wikipedija HR
+- id: baltic
+  pl: Języki bałtyckie
+  en: Baltic languages
+  langs:
+  - code: lv
+    pl: Łotewski
+    en: Latvian
+    books:
+    - t_pl: Mātes piens
+      t_en: Soviet Milk
+      a_pl: Nora Ikstena
+      a_en: Nora Ikstena
+      n_pl: 26–30
+      n_en: 26–30
+      sort: 26
+      u_pl: https://openlibrary.org/works/OL22300603W
+      u_en: https://openlibrary.org/works/OL22300603W
+      src: https://www.everand.com/book/1054051487/Soviet-Milk
+      src_name: Everand (Peirene Press)
+      low: true
+  - code: lt
+    pl: Litewski
+    en: Lithuanian
+    books:
+    - t_pl: Pory roku
+      t_en: The Seasons
+      a_pl: Kristijonas Donelaitis
+      a_en: Kristijonas Donelaitis
+      n_pl: 12–23
+      n_en: 12–23
+      sort: 12
+      u_pl: https://pl.wikipedia.org/wiki/Pory_roku_(poemat_Krystyna_Donelaitisa)
+      u_en: https://en.wikipedia.org/wiki/The_Seasons_(poem)
+      src: https://www.kf.vu.lt/dokumentai/Mokslo%20renginiai/Programa-su-virseliu.pdf
+      src_name: Vilnius University
+      src_year: 2014
+    - t_pl: Mano vardas – Marytė
+      t_en: In the Shadow of Wolves
+      a_pl: Alvydas Šlepikas
+      a_en: Alvydas Šlepikas
+      n_pl: 12+
+      n_en: 12+
+      sort: 12
+      u_pl: https://openlibrary.org/works/OL22331326W
+      u_en: https://openlibrary.org/works/OL22331326W
+      src: https://english.lithuanianculture.lt/?p=7149
+      src_name: Lithuanian Culture Institute
+      src_year: 2024
+    - t_pl: Borek Oniksztyński
+      t_en: The Forest of Anykščiai
+      a_pl: Antanas Baranauskas
+      a_en: Antanas Baranauskas
+      n_pl: '12'
+      n_en: '12'
+      sort: 12
+      u_pl: https://pl.wikipedia.org/wiki/Borek_Onikszty%C5%84ski
+      u_en: https://en.wikipedia.org/wiki/The_Forest_of_Anyk%C5%A1%C4%8Diai
+      src: https://english.lithuanianculture.lt/?p=9541
+      src_name: Lithuanian Culture Institute
+      src_year: 2019
+- id: uralic
+  pl: Języki ugrofińskie
+  en: Finno-Ugric languages
+  langs:
+  - code: fi
+    pl: Fiński
+    en: Finnish
+    books:
+    - t_pl: Kalevala
+      t_en: Kalevala
+      a_pl: Elias Lönnrot
+      a_en: Elias Lönnrot
+      n_pl: 56–62
+      n_en: 56–62
+      sort: 56
+      u_pl: https://pl.wikipedia.org/wiki/Kalevala
+      u_en: https://en.wikipedia.org/wiki/Kalevala
+      src: https://kalevalaseura.fi/en/post/kalevala-around-the-world
+      src_name: Kalevala Society
+      src_year: 2024
+    - t_pl: Egipcjanin Sinuhe
+      t_en: The Egyptian
+      a_pl: Mika Waltari
+      a_en: Mika Waltari
+      n_pl: 40–41
+      n_en: 40–41
+      sort: 40
+      u_pl: https://pl.wikipedia.org/wiki/Egipcjanin_Sinuhe
+      u_en: https://en.wikipedia.org/wiki/The_Egyptian
+      src: https://www.statista.com/statistics/676349/most-translated-books-in-finland/
+      src_name: Statista / FILI
+      src_year: 2023
+    - t_pl: Oczyszczenie
+      t_en: Purge
+      a_pl: Sofi Oksanen
+      a_en: Sofi Oksanen
+      n_pl: '39'
+      n_en: '39'
+      sort: 39
+      u_pl: https://pl.wikipedia.org/wiki/Oczyszczenie_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/Purge_(novel)
+      src: https://www.statista.com/statistics/676349/most-translated-books-in-finland/
+      src_name: Statista / FILI
+      src_year: 2023
+    - t_pl: Siedmiu braci
+      t_en: Seven Brothers
+      a_pl: Aleksis Kivi
+      a_en: Aleksis Kivi
+      n_pl: '35'
+      n_en: '35'
+      sort: 35
+      u_pl: https://pl.wikipedia.org/wiki/Siedmiu_braci
+      u_en: https://en.wikipedia.org/wiki/Seitsem%C3%A4n_veljest%C3%A4
+      src: https://www.statista.com/statistics/676349/most-translated-books-in-finland/
+      src_name: Statista / FILI
+      src_year: 2023
+    - t_pl: Uskollinen lukija
+      t_en: The Witch Hunter
+      a_pl: Max Seeck
+      a_en: Max Seeck
+      n_pl: '32'
+      n_en: '32'
+      sort: 32
+      u_pl: https://fi.wikipedia.org/wiki/Max_Seeck
+      u_en: https://fi.wikipedia.org/wiki/Max_Seeck
+      src: https://www.statista.com/statistics/676349/most-translated-books-in-finland/
+      src_name: Statista / FILI
+      src_year: 2023
+  - code: hu
+    pl: Węgierski
+    en: Hungarian
+    books:
+    - t_pl: Tragedia człowieka
+      t_en: The Tragedy of Man
+      a_pl: Imre Madách
+      a_en: Imre Madách
+      n_pl: 40–48
+      n_en: 40–48
+      sort: 40
+      u_pl: https://pl.wikipedia.org/wiki/Tragedia_cz%C5%82owieka
+      u_en: https://en.wikipedia.org/wiki/The_Tragedy_of_Man
+      src: https://oszk.hu/printpdf/6291
+      src_name: National Széchényi Library (OSZK)
+      src_year: 2023
+    - t_pl: Chłopcy z Placu Broni
+      t_en: The Paul Street Boys
+      a_pl: Ferenc Molnár
+      a_en: Ferenc Molnár
+      n_pl: 38+
+      n_en: 38+
+      sort: 38
+      u_pl: https://pl.wikipedia.org/wiki/Ch%C5%82opcy_z_Placu_Broni
+      u_en: https://en.wikipedia.org/wiki/The_Paul_Street_Boys
+      src: https://real.mtak.hu/211011/1/tan_SasvariAnna.pdf
+      src_name: A. Sasvári, Névtani Értesítő
+      src_year: 2024
+    - t_pl: Szatańskie tango
+      t_en: Satantango
+      a_pl: László Krasznahorkai
+      a_en: László Krasznahorkai
+      n_pl: 22+ (do 2020)
+      n_en: 22+ (to 2020)
+      sort: 22
+      u_pl: https://pl.wikipedia.org/wiki/Szata%C5%84skie_tango_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/Satantango_(novel)
+      src: https://translationpatterns.substack.com/p/laszlo-krasznahorkai-world-author
+      src_name: Translation Patterns
+      src_year: 2020
+      low: true
+    - t_pl: Gwiazdy Egeru
+      t_en: Eclipse of the Crescent Moon
+      a_pl: Géza Gárdonyi
+      a_en: Géza Gárdonyi
+      n_pl: ~20
+      n_en: ~20
+      sort: 20
+      u_pl: https://en.wikipedia.org/wiki/Eclipse_of_the_Crescent_Moon
+      u_en: https://en.wikipedia.org/wiki/Eclipse_of_the_Crescent_Moon
+      src: https://hu.wikipedia.org/wiki/Egri_csillagok
+      src_name: Wikipédia HU
+      low: true
+  - code: et
+    pl: Estoński
+    en: Estonian
+    books:
+    - t_pl: Jäine raamat
+      t_en: The Ice Book
+      a_pl: Juhan Smuul
+      a_en: Juhan Smuul
+      n_pl: '25'
+      n_en: '25'
+      sort: 25
+      u_pl: https://et.wikipedia.org/wiki/Juhan_Smuul
+      u_en: https://et.wikipedia.org/wiki/Juhan_Smuul
+      src: https://www.estlit.ee/
+      src_name: Estonian Literature Centre
+      src_year: 2026
+    - t_pl: Szaleniec cara
+      t_en: The Czar's Madman
+      a_pl: Jaan Kross
+      a_en: Jaan Kross
+      n_pl: '24'
+      n_en: '24'
+      sort: 24
+      u_pl: https://en.wikipedia.org/wiki/The_Czar's_Madman
+      u_en: https://en.wikipedia.org/wiki/The_Czar's_Madman
+      src: https://www.estlit.ee/
+      src_name: Estonian Literature Centre
+      src_year: 2026
+    - t_pl: Mees, kes teadis ussisõnu
+      t_en: The Man Who Spoke Snakish
+      a_pl: Andrus Kivirähk
+      a_en: Andrus Kivirähk
+      n_pl: 22–23
+      n_en: 22–23
+      sort: 22
+      u_pl: https://en.wikipedia.org/wiki/The_Man_Who_Spoke_Snakish
+      u_en: https://en.wikipedia.org/wiki/The_Man_Who_Spoke_Snakish
+      src: https://www.estlit.ee/
+      src_name: Estonian Literature Centre
+      src_year: 2026
+    - t_pl: Piiririik
+      t_en: Border State
+      a_pl: Emil Tode
+      a_en: Emil Tode
+      n_pl: '21'
+      n_en: '21'
+      sort: 21
+      u_pl: https://et.wikipedia.org/wiki/Piiririik
+      u_en: https://et.wikipedia.org/wiki/Piiririik
+      src: https://www.estlit.ee/
+      src_name: Estonian Literature Centre
+      src_year: 2026
+    - t_pl: Kalevipoeg
+      t_en: Kalevipoeg
+      a_pl: Friedrich Reinhold Kreutzwald
+      a_en: Friedrich Reinhold Kreutzwald
+      n_pl: 14–19
+      n_en: 14–19
+      sort: 14
+      u_pl: https://pl.wikipedia.org/wiki/Kalevipoeg
+      u_en: https://en.wikipedia.org/wiki/Kalevipoeg
+      src: https://www.estlit.ee/
+      src_name: Estonian Literature Centre
+      src_year: 2026
+- id: celtic
+  pl: Języki celtyckie
+  en: Celtic languages
+  langs:
+  - code: cy
+    pl: Walijski
+    en: Welsh
+    books:
+    - t_pl: Un Nos Ola Leuad
+      t_en: One Moonlit Night
+      a_pl: Caradog Prichard
+      a_en: Caradog Prichard
+      n_pl: 9+
+      n_en: 9+
+      sort: 9
+      u_pl: https://en.wikipedia.org/wiki/Un_Nos_Ola_Leuad
+      u_en: https://en.wikipedia.org/wiki/Un_Nos_Ola_Leuad
+      src: https://cy.wikipedia.org/wiki/Un_Nos_Ola_Leuad
+      src_name: Wicipedia
+      low: true
+- id: other
+  pl: Inne języki
+  en: Other languages
+  langs:
+  - code: el
+    pl: Nowogrecki
+    en: Modern Greek
+    books:
+    - t_pl: Grek Zorba
+      t_en: Zorba the Greek
+      a_pl: Nikos Kazantzakis
+      a_en: Nikos Kazantzakis
+      n_pl: 36–40
+      n_en: 36–40
+      sort: 36
+      u_pl: https://pl.wikipedia.org/wiki/Grek_Zorba
+      u_en: https://en.wikipedia.org/wiki/Zorba_the_Greek
+      src: https://web.archive.org/web/20260112211909/https://www.kazantzakispublications.org/files/Translations.pdf
+      src_name: Kazantzakis Publications
+      src_year: 2012
+    - t_pl: Chrystus ukrzyżowany po raz wtóry
+      t_en: Christ Recrucified
+      a_pl: Nikos Kazantzakis
+      a_en: Nikos Kazantzakis
+      n_pl: 33–34
+      n_en: 33–34
+      sort: 33
+      u_pl: https://en.wikipedia.org/wiki/Christ_Recrucified
+      u_en: https://en.wikipedia.org/wiki/Christ_Recrucified
+      src: https://web.archive.org/web/20260112211909/https://www.kazantzakispublications.org/files/Translations.pdf
+      src_name: Kazantzakis Publications
+      src_year: 2012
+    - t_pl: Z
+      t_en: Z
+      a_pl: Wasilis Wasilikos
+      a_en: Vassilis Vassilikos
+      n_pl: '32'
+      n_en: '32'
+      sort: 32
+      u_pl: https://el.wikipedia.org/wiki/%CE%96_(%CE%BC%CF%85%CE%B8%CE%B9%CF%83%CF%84%CF%8C%CF%81%CE%B7%CE%BC%CE%B1)
+      u_en: https://el.wikipedia.org/wiki/%CE%96_(%CE%BC%CF%85%CE%B8%CE%B9%CF%83%CF%84%CF%8C%CF%81%CE%B7%CE%BC%CE%B1)
+      src: https://en.wikipedia.org/wiki/Vassilis_Vassilikos
+      src_name: Wikipedia (The National Herald)
+      src_year: 2023
+    - t_pl: Kapitan Michalis
+      t_en: Freedom or Death
+      a_pl: Nikos Kazantzakis
+      a_en: Nikos Kazantzakis
+      n_pl: '31'
+      n_en: '31'
+      sort: 31
+      u_pl: https://en.wikipedia.org/wiki/Captain_Michalis
+      u_en: https://en.wikipedia.org/wiki/Captain_Michalis
+      src: https://web.archive.org/web/20260112211909/https://www.kazantzakispublications.org/files/Translations.pdf
+      src_name: Kazantzakis Publications
+      src_year: 2012
+    - t_pl: Ostatnie kuszenie Chrystusa
+      t_en: The Last Temptation of Christ
+      a_pl: Nikos Kazantzakis
+      a_en: Nikos Kazantzakis
+      n_pl: '28'
+      n_en: '28'
+      sort: 28
+      u_pl: https://pl.wikipedia.org/wiki/Ostatnie_kuszenie_Chrystusa_(powie%C5%9B%C4%87)
+      u_en: https://en.wikipedia.org/wiki/The_Last_Temptation_of_Christ_(novel)
+      src: https://web.archive.org/web/20260112211909/https://www.kazantzakispublications.org/files/Translations.pdf
+      src_name: Kazantzakis Publications
+      src_year: 2012
+  - code: eu
+    pl: Baskijski
+    en: Basque
+    books:
+    - t_pl: Obabakoak
+      t_en: Obabakoak
+      a_pl: Bernardo Atxaga
+      a_en: Bernardo Atxaga
+      n_pl: 27–30
+      n_en: 27–30
+      sort: 27
+      u_pl: https://en.wikipedia.org/wiki/Obabakoak
+      u_en: https://en.wikipedia.org/wiki/Obabakoak
+      src: https://www.atxaga.eus/es/obra/obabakoak
+      src_name: atxaga.eus
+      src_year: 2026
+    - t_pl: Soinujolearen semea
+      t_en: The Accordionist's Son
+      a_pl: Bernardo Atxaga
+      a_en: Bernardo Atxaga
+      n_pl: '17'
+      n_en: '17'
+      sort: 17
+      u_pl: https://openlibrary.org/works/OL23962669W
+      u_en: https://openlibrary.org/works/OL23962669W
+      src: https://www.atxaga.eus/
+      src_name: atxaga.eus
+      src_year: 2026
+    - t_pl: Gizona bere bakardadean
+      t_en: The Lone Man
+      a_pl: Bernardo Atxaga
+      a_en: Bernardo Atxaga
+      n_pl: '17'
+      n_en: '17'
+      sort: 17
+      u_pl: https://eu.wikipedia.org/wiki/Gizona_bere_bakardadean
+      u_en: https://eu.wikipedia.org/wiki/Gizona_bere_bakardadean
+      src: https://www.atxaga.eus/
+      src_name: atxaga.eus
+      src_year: 2026
+    - t_pl: Behi euskaldun baten memoriak
+      t_en: Memories of a Basque Cow
+      a_pl: Bernardo Atxaga
+      a_en: Bernardo Atxaga
+      n_pl: '16'
+      n_en: '16'
+      sort: 16
+      u_pl: https://openlibrary.org/works/OL34831128W
+      u_en: https://openlibrary.org/works/OL34831128W
+      src: https://www.atxaga.eus/
+      src_name: atxaga.eus
+      src_year: 2026
+    - t_pl: Zazpi etxe Frantzian
+      t_en: Seven Houses in France
+      a_pl: Bernardo Atxaga
+      a_en: Bernardo Atxaga
+      n_pl: '11'
+      n_en: '11'
+      sort: 11
+      u_pl: https://openlibrary.org/works/OL18565635W
+      u_en: https://openlibrary.org/works/OL18565635W
+      src: https://www.atxaga.eus/
+      src_name: atxaga.eus
+      src_year: 2026
+  - code: sq
+    pl: Albański
+    en: Albanian
+    books:
+    - t_pl: Generał martwej armii
+      t_en: The General of the Dead Army
+      a_pl: Ismail Kadare
+      a_en: Ismail Kadare
+      n_pl: 20+ (1977)
+      n_en: 20+ (1977)
+      sort: 20
+      u_pl: https://pl.wikipedia.org/wiki/Genera%C5%82_martwej_armii
+      u_en: https://en.wikipedia.org/wiki/The_General_of_the_Dead_Army_(novel)
+      src: https://en.wikipedia.org/wiki/Ismail_Kadare
+      src_name: Wikipedia (New Albania)
+      src_year: 1977
+    note:
+      pl: Często podawana liczba 45 to wszystkie książki Kadarego razem, nie ta jedna.
+      en: The often quoted figure of 45 is for all of Kadare's books together, not this one.
+- id: classical
+  pl: Języki klasyczne
+  en: Classical languages
+  langs:
+  - code: grc
+    pl: Grecki starożytny
+    en: Ancient Greek
+    books:
+    - t_pl: Nowy Testament
+      t_en: The New Testament
+      n_pl: 2691 (w całości)
+      n_en: 2,691 (complete)
+      sort: 2691
+      u_pl: https://pl.wikipedia.org/wiki/Nowy_Testament
+      u_en: https://en.wikipedia.org/wiki/New_Testament
+      src: https://wycliffe.org.uk/statistics/
+      src_name: Wycliffe Bible Translators UK
+      src_year: 2026
+      rel: true
+  - code: la
+    pl: Łaciński
+    en: Latin
+    books:
+    - t_pl: O naśladowaniu Chrystusa
+      t_en: The Imitation of Christ
+      a_pl: Tomasz à Kempis
+      a_en: Thomas à Kempis
+      n_pl: '95'
+      n_en: '95'
+      sort: 95
+      u_pl: https://pl.wikipedia.org/wiki/O_na%C5%9Bladowaniu_Chrystusa
+      u_en: https://en.wikipedia.org/wiki/The_Imitation_of_Christ
+      src: https://en.wikipedia.org/wiki/List_of_literary_works_by_number_of_translations
+      src_name: 'Wikipedia: List of literary works by number of translations'
+      src_year: 2026
+      rel: true
+      low: true
+sources:
+- url: https://www.agazeta.com.br/hz/cultura/livro-brasileiro-o-meu-pe-de-laranja-lima-tambem-leva-os-chineses-as-lagrimas-0624
+  name: A Gazeta (Folha)
+  year: 2024
+  for_pl: „O Meu Pé de Laranja Lima”
+  for_en: “My Sweet Orange Tree”
+- url: https://real.mtak.hu/211011/1/tan_SasvariAnna.pdf
+  name: A. Sasvári, Névtani Értesítő
+  year: 2024
+  arch: https://web.archive.org/web/20251105172329/https://real.mtak.hu/211011/1/tan_SasvariAnna.pdf
+  for_pl: „Chłopcy z Placu Broni”
+  for_en: “The Paul Street Boys”
+- url: https://www.abc.com.py/edicion-impresa/suplementos/abc-revista/tributo-a-platero-1317852.html
+  name: ABC Color
+  year: 2014
+  arch: https://web.archive.org/web/20150802152924/http://www.abc.com.py/edicion-impresa/suplementos/abc-revista/tributo-a-platero-1317852.html
+  for_pl: „Srebroń i ja”
+  for_en: “Platero and I”
+- url: https://www.annefrank.org/en/anne-frank/diary/
+  name: Anne Frank House
+  year: 2026
+  arch: https://web.archive.org/web/20261030050148/https://www.annefrank.org/en/anne-frank/diary/
+  for_pl: „Dziennik”
+  for_en: “The Diary of a Young Girl”
+- url: https://www.astridlindgren.com/en/characters/pippi-longstocking
+  name: astridlindgren.com
+  year: 2025
+  arch: https://web.archive.org/web/20231003171127/https://www.astridlindgren.com/en/characters/pippi-longstocking
+  for_pl: „Pippi Pończoszanka”
+  for_en: “Pippi Longstocking”
+- url: https://www.astridlindgren.com/en/astrid-worldwide
+  name: astridlindgren.com
+  year: 2015
+  arch: https://web.archive.org/web/20230609145350/https://www.astridlindgren.com/en/astrid-worldwide
+  for_pl: „Bracia Lwie Serce”, „Ronja, córka zbójnika”
+  for_en: “The Brothers Lionheart”, “Ronja, the Robber's Daughter”
+- url: https://www.atxaga.eus/es/obra/obabakoak
+  name: atxaga.eus
+  year: 2026
+  for_pl: „Obabakoak”
+  for_en: “Obabakoak”
+- url: https://www.atxaga.eus/
+  name: atxaga.eus
+  year: 2026
+  arch: https://web.archive.org/web/20261011002115/https://atxaga.eus/
+  for_pl: „Soinujolearen semea”, „Gizona bere bakardadean”, „Behi euskaldun baten memoriak”, „Zazpi etxe Frantzian”
+  for_en: “The Accordionist's Son”, “The Lone Man”, “Memories of a Basque Cow”, “Seven Houses in France”
+- url: https://ksiegarnia.bn.org.pl/pdf/Quo%20Vadis.pdf
+  name: Biblioteka Narodowa
+  year: 2016
+  arch: https://web.archive.org/web/20250718142124/https://ksiegarnia.bn.org.pl/pdf/Quo%20Vadis.pdf
+  for_pl: „Quo vadis”
+  for_en: “Quo Vadis”
+- url: https://repository.upenn.edu/bibdant/vol5/iss1/8
+  name: Bibliotheca Dantesca (Blakesley)
+  year: 2022
+  arch: https://web.archive.org/web/20230401171530/https://repository.upenn.edu/bibdant/vol5/iss1/8/
+  for_pl: „Boska komedia”
+  for_en: “The Divine Comedy”
+- url: https://www.bokselskap.no/boker/sult/tillegg2
+  name: Bokselskap
+  arch: https://web.archive.org/web/20261212212738/https://www.bokselskap.no/boker/sult/tillegg2
+  for_pl: „Głód”
+  for_en: “Hunger”
+- url: https://bookertalk.com/most-popular-danish-authors/?amp=1
+  name: BookerTalk
+  for_pl: „Bojaźń i drżenie”, „Otto er et næsehorn”
+  for_en: “Fear and Trembling”, “Otto Is a Rhino”
+- url: https://www.muzeumbn.cz/bozena-nemcova/babicka-1/preklady-babicky-do-cizich-jazyku/
+  name: Božena Němcová Museum
+  arch: https://web.archive.org/web/20260714002400/https://www.muzeumbn.cz/bozena-nemcova/babicka-1/preklady-babicky-do-cizich-jazyku/
+  for_pl: „Babunia”
+  for_en: “The Grandmother”
+- url: https://cambridgeblog.org/2018/05/three-hundred-years-of-daniel-defoes-robinson-crusoe/
+  name: Cambridge University Press blog (J. Richetti)
+  year: 2018
+  arch: https://web.archive.org/web/20260721222053/https://cambridgeblog.org/2018/05/three-hundred-years-of-daniel-defoes-robinson-crusoe/
+  for_pl: „Przypadki Robinsona Crusoe”
+  for_en: “Robinson Crusoe”
+- url: https://noticias.caracoltv.com/entretenimiento/cien-anos-de-soledad-ha-sido-traducida-a-47-lenguas
+  name: Caracol TV
+  year: 2017
+  arch: https://web.archive.org/web/20230426002734/https://noticias.caracoltv.com/entretenimiento/cien-anos-de-soledad-ha-sido-traducida-a-47-lenguas
+  for_pl: „Sto lat samotności”
+  for_en: “One Hundred Years of Solitude”
+- url: https://www.scientology-washingtondc.org/how-we-help/way-to-happiness
+  name: Church of Scientology
+  year: 2026
+  arch: https://web.archive.org/web/20260810231035/https://www.scientology-washingtondc.org/how-we-help/way-to-happiness/
+  for_pl: „Droga do szczęścia”
+  for_en: “The Way to Happiness”
+- url: https://www.companhiadasletras.com.br/9788584395767-o-alquimista--edicao-de-luxo-/p
+  name: Companhia das Letras
+  year: 2026
+  for_pl: „Alchemik”
+  for_en: “The Alchemist”
+- url: https://www.dagen.se/livsstil/geografiboken-som-blev-en-varldssucce/3720285
+  name: Dagen
+  year: 2006
+  arch: https://web.archive.org/web/20260106145348/https://www.dagen.se/livsstil/geografiboken-som-blev-en-varldssucce/3720285
+  for_pl: „Cudowna podróż”
+  for_en: “The Wonderful Adventures of Nils”
+- url: https://blog.dnb.de/uebersetzen-eine-frage-des-zeitgeistes/
+  name: Deutsche Nationalbibliothek
+  year: 2021
+  arch: https://web.archive.org/web/20261128084728/https://blog.dnb.de/uebersetzen-eine-frage-des-zeitgeistes/
+  for_pl: „Czy jestem mała?”
+  for_en: “Am I Small?”
+- url: https://www.deutschland.de/de/topic/kultur/grimms-maerchen-deutschland-bedeutung-weltweit
+  name: deutschland.de
+  year: 2025
+  arch: https://web.archive.org/web/20260813055620/https://www.deutschland.de/de/topic/kultur/grimms-maerchen-deutschland-bedeutung-weltweit
+  for_pl: „Baśnie braci Grimm”
+  for_en: “Grimms' Fairy Tales”
+- url: https://www.diacronia.ro/indexing/details/A6791/pdf
+  name: Diacronia
+  for_pl: rumuński
+  for_en: Romanian
+- url: https://www.elespectador.com/el-magazin-cultural/irene-vallejo-el-libro-ayuda-a-contrarrestar-el-poder-de-las-pantallas/
+  name: El Espectador (EFE)
+  year: 2023
+  arch: https://web.archive.org/web/20260113212550/https://www.elespectador.com/el-magazin-cultural/irene-vallejo-el-libro-ayuda-a-contrarrestar-el-poder-de-las-pantallas/
+  for_pl: „Nieskończoność w trzcinie”
+  for_en: '“Papyrus: The Invention of Books in the Ancient World”'
+- url: https://www.eldiario.es/1_ca431c
+  name: elDiario.es (Planeta)
+  year: 2026
+  for_pl: „Cień wiatru”
+  for_en: “The Shadow of the Wind”
+- url: https://www.encyclopedia.com/arts/educational-magazines/smillas-sense-snow
+  name: Encyclopedia.com
+  arch: https://web.archive.org/web/20250207190202/https://www.encyclopedia.com/arts/educational-magazines/smillas-sense-snow
+  for_pl: „Smilla w labiryntach śniegu”
+  for_en: “Smilla's Sense of Snow”
+- url: https://www.eroicafenice.com/salotto-culturale/scrittori-italiani-piu-venduti-nel-mondo-da-dante-a-eco/
+  name: Eroica Fenice
+  arch: https://web.archive.org/web/20260714103825/https://www.eroicafenice.com/salotto-culturale/scrittori-italiani-piu-venduti-nel-mondo-da-dante-a-eco/
+  for_pl: „Imię róży”
+  for_en: “The Name of the Rose”
+- url: https://www.estlit.ee/
+  name: Estonian Literature Centre
+  year: 2026
+  arch: https://web.archive.org/web/20261103175202/https://estlit.ee/
+  for_pl: „Jäine raamat”, „Szaleniec cara”, „Mees, kes teadis ussisõnu”, „Piiririik”, „Kalevipoeg”
+  for_en: “The Ice Book”, “The Czar's Madman”, “The Man Who Spoke Snakish”, “Border State”, “Kalevipoeg”
+- url: https://www.euprizeliterature.eu/winners/goce-smilevski
+  name: EU Prize for Literature
+  for_pl: „Sestrata na Zigmund Frojd”
+  for_en: “Freud's Sister”
+- url: https://news.eud.adventist.org/all-news/ellen-g-whites-steps-to-christ-celebrates-125-years-in-publication
+  name: EUD News (Adventist Church)
+  year: 2017
+  for_pl: „Droga do Chrystusa”
+  for_en: “Steps to Christ”
+- url: https://www.evaldflisar.com/Stran/PrevedenaDela
+  name: evaldflisar.com
+  arch: https://web.archive.org/web/20260208231422/https://www.evaldflisar.com/Stran/PrevedenaDela
+  for_pl: „Čarovnikov vajenec”, „Opazovalec”
+  for_en: “The Sorcerer's Apprentice”, “The Observer”
+- url: https://www.everand.com/book/1054051487/Soviet-Milk
+  name: Everand (Peirene Press)
+  arch: https://web.archive.org/web/20261208132816/https://www.everand.com/book/1054051487/Soviet-Milk
+  for_pl: „Mātes piens”
+  for_en: “Soviet Milk”
+- url: https://gl.wikipedia.org/wiki/O_lapis_do_carpinteiro
+  name: Galipedia (BiTraGa)
+  year: 2021
+  arch: https://web.archive.org/web/20260203205639/https://gl.wikipedia.org/wiki/O_lapis_do_carpinteiro
+  for_pl: „O lapis do carpinteiro”
+  for_en: “The Carpenter's Pencil”
+- url: https://www.gljufrasteinn.is/en/halldor_laxness_en/translations/
+  name: Gljúfrasteinn – Laxness Museum
+  arch: https://web.archive.org/web/20260307113047/https://www.gljufrasteinn.is/en/halldor_laxness_en/translations/
+  for_pl: islandzki
+  for_en: Icelandic
+- url: https://www.ilpost.it/2025/12/19/storia-del-successo-internazionale-di-geronimo-stilton/
+  name: Il Post
+  year: 2025
+  arch: https://web.archive.org/web/20260320205258/https://www.ilpost.it/2025/12/19/storia-del-successo-internazionale-di-geronimo-stilton/
+  for_pl: „Geronimo Stilton”
+  for_en: “Geronimo Stilton”
+- url: https://www.jkrowling.com/about/
+  name: jkrowling.com
+  year: 2026
+  arch: https://web.archive.org/web/20261210205208/https://www.jkrowling.com/about/
+  for_pl: „Harry Potter”
+  for_en: “Harry Potter”
+- url: https://www.kahlilgibran.com/latest/176-still-speaking-the-prophet-at-117-languages.html
+  name: Kahlil Gibran Collective
+  year: 2026
+  arch: https://web.archive.org/web/20260717172203/https://www.kahlilgibran.com/latest/176-still-speaking-the-prophet-at-117-languages.html
+  for_pl: „Prorok”
+  for_en: “The Prophet”
+- url: https://kalevalaseura.fi/en/post/kalevala-around-the-world
+  name: Kalevala Society
+  year: 2024
+  arch: https://web.archive.org/web/20250815094906/https://kalevalaseura.fi/en/post/kalevala-around-the-world/
+  for_pl: „Kalevala”
+  for_en: “Kalevala”
+- url: https://web.archive.org/web/20260112211909/https://www.kazantzakispublications.org/files/Translations.pdf
+  name: Kazantzakis Publications
+  year: 2012
+  for_pl: „Grek Zorba”, „Chrystus ukrzyżowany po raz wtóry”, „Kapitan Michalis”, „Ostatnie kuszenie Chrystusa”
+  for_en: “Zorba the Greek”, “Christ Recrucified”, “Freedom or Death”, “The Last Temptation of Christ”
+- url: https://www.kon-tiki.no/en/about-thor-heyerdahl
+  name: Kon-Tiki Museum
+  arch: https://web.archive.org/web/20261210111833/https://www.kon-tiki.no/en/about-thor-heyerdahl
+  for_pl: „Wyprawa Kon-Tiki”
+  for_en: “The Kon-Tiki Expedition”
+- url: https://ejournals.eu/en/journal_article_files/full_text/018ecedf-8144-72e2-a58c-5ae0e95329c5/download
+  name: Konteksty Kultury
+  year: 2021
+  for_pl: „Cesarz”
+  for_en: “The Emperor”
+- url: https://www.kudyznudy.cz/aktuality/cesko-mezi-radky-europeana-nejprekladanejsi-ceska
+  name: Kudy z nudy
+  year: 2022
+  arch: https://web.archive.org/web/20260224153308/https://www.kudyznudy.cz/aktuality/cesko-mezi-radky-europeana-nejprekladanejsi-ceska
+  for_pl: „Europeana”
+  for_en: “Europeana”
+- url: https://english.lithuanianculture.lt/?p=7149
+  name: Lithuanian Culture Institute
+  year: 2024
+  for_pl: „Mano vardas – Marytė”
+  for_en: “In the Shadow of Wolves”
+- url: https://english.lithuanianculture.lt/?p=9541
+  name: Lithuanian Culture Institute
+  year: 2019
+  for_pl: „Borek Oniksztyński”
+  for_en: “The Forest of Anykščiai”
+- url: https://lhfmissions.org/about/
+  name: Lutheran Heritage Foundation
+  year: 2026
+  arch: https://web.archive.org/web/20261107132524/https://lhfmissions.org/about/
+  for_pl: „Mały katechizm”
+  for_en: “Luther's Small Catechism”
+- url: https://kundera.knihovny.cz/en/dilo/nesnesitelna-lehkost-byti
+  name: Milan Kundera Library
+  for_pl: „Nieznośna lekkość bytu”
+  for_en: “The Unbearable Lightness of Being”
+- url: https://dissovet.msu.ru/download/adefac10-0af6-11ee-872a-005056b96f20
+  name: Moscow State University dissertation (Pei Jiang)
+  year: 1941
+  arch: https://web.archive.org/web/20240331132121/https://dissovet.msu.ru/download/adefac10-0af6-11ee-872a-005056b96f20
+  for_pl: „Bajki”
+  for_en: “Fables”
+- url: https://www.giovanninoguareschi.com/Qual%20%C3%A8%20il%20libro%20italiano%20pi%C3%B9%20tradotto%20al%20mondo.pdf
+  name: N. Veneziani, Maremagnum
+  year: 2021
+  arch: https://web.archive.org/web/20210518223233/https://www.giovanninoguareschi.com/Qual%20%C3%A8%20il%20libro%20italiano%20pi%C3%B9%20tradotto%20al%20mondo.pdf
+  for_pl: „Pinokio”
+  for_en: “The Adventures of Pinocchio”
+- url: https://oszk.hu/printpdf/6291
+  name: National Széchényi Library (OSZK)
+  year: 2023
+  for_pl: „Tragedia człowieka”
+  for_en: “The Tragedy of Man”
+- url: https://www.letterenfonds.nl/en/authors/herman-koch
+  name: Nederlands Letterenfonds
+  arch: https://web.archive.org/web/20261011201405/https://www.letterenfonds.nl/en/authors/herman-koch
+  for_pl: „Kolacja”
+  for_en: “The Dinner”
+- url: https://www.nrk.no/kultur/xl/sofies-vei-ut-i-verden-1.12975402
+  name: NRK
+  year: 2016
+  arch: https://web.archive.org/web/20240701111544/https://www.nrk.no/kultur/xl/sofies-vei-ut-i-verden-1.12975402
+  for_pl: „Świat Zofii”
+  for_en: “Sophie's World”
+- url: https://onzetaal.nl/schatkamer/lezen/varia/taalrecords/het-vaakst-vertaalde-boek
+  name: Onze Taal
+  year: 2004
+  arch: https://web.archive.org/web/20260211152252/https://onzetaal.nl/schatkamer/lezen/varia/taalrecords/het-vaakst-vertaalde-boek
+  for_pl: „De aanslag”
+  for_en: “The Assault”
+- url: https://opusdei.org/es/article/70-anos-de-la-primera-edicion-de-camino/
+  name: Opus Dei
+  year: 2009
+  arch: https://web.archive.org/web/20250424001618/https://opusdei.org/es/article/70-anos-de-la-primera-edicion-de-camino/
+  for_pl: „Droga”
+  for_en: “The Way”
+- url: https://store.pastors.com/products/the-purpose-driven-life-book
+  name: Pastors.com (Rick Warren)
+  arch: https://web.archive.org/web/20260926041505/https://store.pastors.com/products/the-purpose-driven-life-book
+  for_pl: „Życie świadome celu”
+  for_en: “The Purpose Driven Life”
+- url: https://www.petit-prince-collection.com/lang/collection.php?lang=en
+  name: Petit Prince Collection (J.-M. Probst)
+  year: 2026
+  arch: https://web.archive.org/web/20260810140253/https://petit-prince-collection.com/lang/collection.php?lang=en
+  for_pl: „Mały Książę”
+  for_en: “The Little Prince”
+- url: https://press.princeton.edu/isbn/9780691116563
+  name: Princeton University Press (I. Hofmeyr, The Portable Bunyan)
+  year: 2004
+  for_pl: „Wędrówka pielgrzyma”
+  for_en: “The Pilgrim's Progress”
+- url: https://www.rbinternational.com/en/raiffeisen/blog/events-lifestyle/slovak-literature.html
+  name: Raiffeisen Bank International
+  year: 2023
+  arch: https://web.archive.org/web/20260311224353/https://www.rbinternational.com/en/raiffeisen/blog/events-lifestyle/slovak-literature.html
+  for_pl: słowacki
+  for_en: Slovak
+- url: https://www.rtbf.be/article/bd-asterix-va-etre-traduit-pour-la-premiere-fois-en-ukrainien-11496597
+  name: RTBF / AFP
+  year: 2025
+  arch: https://web.archive.org/web/20250211091856/https://www.rtbf.be/article/bd-asterix-va-etre-traduit-pour-la-premiere-fois-en-ukrainien-11496597
+  for_pl: „Asteriks”
+  for_en: “Asterix”
+- url: https://www.statista.com/statistics/676349/most-translated-books-in-finland/
+  name: Statista / FILI
+  year: 2023
+  arch: https://web.archive.org/web/20261012053658/https://www.statista.com/statistics/676349/most-translated-books-in-finland/
+  for_pl: „Egipcjanin Sinuhe”, „Oczyszczenie”, „Siedmiu braci”, „Uskollinen lukija”
+  for_en: “The Egyptian”, “Purge”, “Seven Brothers”, “The Witch Hunter”
+- url: https://thenightly.com.au/from/the-economist/the-economist-how-the-gruffalo-went-global-c-14100683
+  name: The Economist
+  year: 2024
+  arch: https://web.archive.org/web/20241128073357/https://thenightly.com.au/from/the-economist/the-economist-how-the-gruffalo-went-global-c-14100683
+  for_pl: „Gruffalo”
+  for_en: “The Gruffalo”
+- url: https://www.theguardian.com/books/2013/may/02/emil-and-the-detectives-michael-rosen
+  name: The Guardian
+  year: 2013
+  for_pl: „Emil i detektywi”
+  for_en: “Emil and the Detectives”
+- url: https://www.thejakartapost.com/news/2014/09/24/the-multatuli-house-tthe-book-killed-colonialism.html
+  name: The Jakarta Post
+  year: 2014
+  arch: https://web.archive.org/web/20210211061903/https://www.thejakartapost.com/news/2014/09/24/the-multatuli-house-tthe-book-killed-colonialism.html
+  for_pl: „Maks Havelaar”
+  for_en: “Max Havelaar”
+- url: https://www.thenation.com/article/society/karl-marx-capital-new-translation/
+  name: The Nation
+  year: 2025
+  arch: https://web.archive.org/web/20260817232540/https://www.thenation.com/article/society/karl-marx-capital-new-translation/
+  for_pl: „Kapitał”
+  for_en: “Das Kapital”
+- url: https://archive.ukrweekly.com/wp-content/uploads/The_Ukrainian_Weekly_1998-19.pdf
+  name: The Ukrainian Weekly
+  year: 1998
+  arch: https://web.archive.org/web/20250322224831/https://archive.ukrweekly.com/wp-content/uploads/The_Ukrainian_Weekly_1998-19.pdf
+  for_pl: „Testament”
+  for_en: “Testament”
+- url: https://www.tintin.com/en/essentials
+  name: tintin.com
+  arch: https://web.archive.org/web/20261211083829/https://www.tintin.com/en/essentials
+  for_pl: „Przygody Tintina”
+  for_en: “The Adventures of Tintin”
+- url: https://translationpatterns.substack.com/p/laszlo-krasznahorkai-world-author
+  name: Translation Patterns
+  year: 2020
+  arch: https://web.archive.org/web/20260124235154/https://translationpatterns.substack.com/p/laszlo-krasznahorkai-world-author
+  for_pl: „Szatańskie tango”
+  for_en: “Satantango”
+- url: https://www.english.ox.ac.uk/article/prismatic-jane-eyre-close-reading-a-world-novel-across-languages
+  name: University of Oxford (Prismatic Jane Eyre)
+  year: 2023
+  arch: https://web.archive.org/web/20260519065746/https://www.english.ox.ac.uk/article/prismatic-jane-eyre-close-reading-a-world-novel-across-languages
+  for_pl: „Dziwne losy Jane Eyre”
+  for_en: “Jane Eyre”
+- url: https://www.kf.vu.lt/dokumentai/Mokslo%20renginiai/Programa-su-virseliu.pdf
+  name: Vilnius University
+  year: 2014
+  for_pl: „Pory roku”
+  for_en: “The Seasons”
+- url: https://ca.wikipedia.org/wiki/Llista_dels_llibres_originals_en_catal%C3%A0_m%C3%A9s_tradu%C3%AFts
+  name: Viquipèdia (Institut Ramon Llull)
+  year: 2026
+  arch: https://web.archive.org/web/20250813175956/https://ca.wikipedia.org/wiki/Llista_dels_llibres_originals_en_catal%C3%A0_m%C3%A9s_tradu%C3%AFts
+  for_pl: „Plac Diamentu”, „Zimna skóra”, „Kolorowy potwór”, „De quin color és un petó?”, „Wyznaję”
+  for_en: “The Time of the Doves”, “Cold Skin”, “The Colour Monster”, “What Colour Is a Kiss?”, “Confessions”
+- url: https://www.vrt.be/vrtnws/nl/2025/06/21/nijntje-70/
+  name: VRT NWS
+  year: 2025
+  arch: https://web.archive.org/web/20260130040713/https://www.vrt.be/vrtnws/nl/2025/06/21/nijntje-70/
+  for_pl: „Miffy”
+  for_en: “Miffy”
+- url: https://www.vrt.be/vrtnws/nl/2024/07/13/jeugdboekenschrijfster-tonke-dragt-overleden/
+  name: VRT NWS
+  year: 2024
+  arch: https://web.archive.org/web/20261110114619/https://www.vrt.be/vrtnws/nl/2024/07/13/jeugdboekenschrijfster-tonke-dragt-overleden/
+  for_pl: „List do króla”
+  for_en: “The Letter for the King”
+- url: https://cy.wikipedia.org/wiki/Un_Nos_Ola_Leuad
+  name: Wicipedia
+  arch: https://web.archive.org/web/20251207195346/https://cy.wikipedia.org/wiki/Un_Nos_Ola_Leuad
+  for_pl: „Un Nos Ola Leuad”
+  for_en: “One Moonlit Night”
+- url: https://en.wikipedia.org/wiki/The_Girl_with_the_Dragon_Tattoo
+  name: Wikipedia
+  year: 2010
+  arch: https://web.archive.org/web/20261219190016/https://en.wikipedia.org/wiki/The_Girl_with_the_Dragon_Tattoo
+  for_pl: „Mężczyźni, którzy nienawidzą kobiet”
+  for_en: “The Girl with the Dragon Tattoo”
+- url: https://en.wikipedia.org/wiki/The_Witcher
+  name: Wikipedia
+  year: 2020
+  arch: https://web.archive.org/web/20261219221239/https://en.wikipedia.org/wiki/The_Witcher
+  for_pl: „Wiedźmin”
+  for_en: “The Witcher”
+- url: https://en.wikipedia.org/wiki/The_Doll_(Prus_novel)
+  name: Wikipedia
+  arch: https://web.archive.org/web/20261119170521/https://en.wikipedia.org/wiki/The_Doll_(Prus_novel)
+  for_pl: „Lalka”
+  for_en: “The Doll”
+- url: https://en.wikipedia.org/wiki/R.U.R.
+  name: Wikipedia
+  year: 1923
+  arch: https://web.archive.org/web/20261217165219/https://en.wikipedia.org/wiki/R.U.R.
+  for_pl: „R.U.R.”
+  for_en: “R.U.R.”
+- url: https://en.wikipedia.org/wiki/Under_the_Yoke
+  name: Wikipedia
+  arch: https://web.archive.org/web/20260601151915/https://en.wikipedia.org/wiki/Under_the_Yoke
+  for_pl: „Pod jarzmem”
+  for_en: “Under the Yoke”
+- url: https://en.wikipedia.org/wiki/Seven_Brief_Lessons_on_Physics
+  name: Wikipedia (Le Monde)
+  year: 2021
+  arch: https://web.archive.org/web/20251028075814/https://en.wikipedia.org/wiki/Seven_Brief_Lessons_on_Physics
+  for_pl: „Siedem krótkich wykładów z fizyki”
+  for_en: “Seven Brief Lessons on Physics”
+- url: https://en.wikipedia.org/wiki/Translations_of_Alice%27s_Adventures_in_Wonderland
+  name: Wikipedia (Lindseth & Tannenbaum)
+  year: 2021
+  arch: https://web.archive.org/web/20261104172100/https://en.wikipedia.org/wiki/Translations_of_Alice's_Adventures_in_Wonderland
+  for_pl: „Alicja w Krainie Czarów”
+  for_en: “Alice's Adventures in Wonderland”
+- url: https://en.wikipedia.org/wiki/Ismail_Kadare
+  name: Wikipedia (New Albania)
+  year: 1977
+  arch: https://web.archive.org/web/20261128073752/https://en.wikipedia.org/wiki/Ismail_Kadare
+  for_pl: „Generał martwej armii”
+  for_en: “The General of the Dead Army”
+- url: https://en.wikipedia.org/wiki/Follow_Your_Heart_(novel)
+  name: Wikipedia (The Independent)
+  year: 2011
+  arch: https://web.archive.org/web/20260221081604/https://en.wikipedia.org/wiki/Follow_Your_Heart_(novel)
+  for_pl: „Va' dove ti porta il cuore”
+  for_en: “Follow Your Heart”
+- url: https://en.wikipedia.org/wiki/Vassilis_Vassilikos
+  name: Wikipedia (The National Herald)
+  year: 2023
+  arch: https://web.archive.org/web/20261021031131/https://en.wikipedia.org/wiki/Vassilis_Vassilikos
+  for_pl: „Z”
+  for_en: “Z”
+- url: https://da.wikipedia.org/wiki/Liste_af_litteratur_sorteret_p%C3%A5_oversatte_sprog
+  name: Wikipedia DA (H.C. Andersen Museum)
+  year: 2016
+  arch: https://web.archive.org/web/20251119202826/https://da.wikipedia.org/wiki/Liste_af_litteratur_sorteret_p%C3%A5_oversatte_sprog
+  for_pl: „Baśnie”
+  for_en: “Fairy Tales”
+- url: https://pl.wikipedia.org/wiki/Pan_Tadeusz
+  name: Wikipedia PL
+  arch: https://web.archive.org/web/20261110045950/https://pl.wikipedia.org/wiki/Pan_Tadeusz
+  for_pl: „Pan Tadeusz”
+  for_en: “Pan Tadeusz”
+- url: https://sv.wikipedia.org/wiki/Pettson_och_Findus
+  name: Wikipedia SV (Förlaget Opal)
+  year: 2015
+  arch: https://web.archive.org/web/20261113182440/https://sv.wikipedia.org/wiki/Pettson_och_Findus
+  for_pl: „Pettson i Findus”
+  for_en: “Pettson and Findus”
+- url: https://en.wikipedia.org/wiki/List_of_literary_works_by_number_of_translations
+  name: 'Wikipedia: List of literary works by number of translations'
+  year: 2026
+  arch: https://web.archive.org/web/20261019214950/https://en.wikipedia.org/wiki/List_of_literary_works_by_number_of_translations
+  for_pl: „Dom lalki”, „Kradnąc konie”, „Don Kichot”, „Solaris”, „Most na Drinie”, „Słownik chazarski”, „O naśladowaniu Chrystusa”
+  for_en: “A Doll's House”, “Out Stealing Horses”, “Don Quixote”, “Solaris”, “The Bridge on the Drina”, “Dictionary of the Khazars”, “The Imitation of Christ”
+- url: https://hr.wikipedia.org/wiki/Ivana_Brli%C4%87-Ma%C5%BEurani%C4%87
+  name: Wikipedija HR
+  for_pl: chorwacki
+  for_en: Croatian
+- url: https://sl.wikipedia.org/wiki/Alamut_(Bartol)
+  name: Wikipedija SL
+  year: 2014
+  arch: https://web.archive.org/web/20261104132612/https://sl.wikipedia.org/wiki/Alamut_(Bartol)
+  for_pl: „Alamut”
+  for_en: “Alamut”
+- url: https://sl.wikipedia.org/wiki/Boris_Pahor
+  name: Wikipedija SL
+  arch: https://web.archive.org/web/20261016095120/https://sl.wikipedia.org/wiki/Boris_Pahor
+  for_pl: „Nekropola”
+  for_en: “Necropolis”
+- url: https://fr.wikipedia.org/wiki/L%27%C3%89l%C3%A9gance_du_h%C3%A9risson
+  name: Wikipédia
+  arch: https://web.archive.org/web/20260717204559/https://fr.wikipedia.org/wiki/L%27%C3%89l%C3%A9gance_du_h%C3%A9risson
+  for_pl: „Elegancja jeża”
+  for_en: “The Elegance of the Hedgehog”
+- url: https://fr.wikipedia.org/wiki/L%27%C3%89tranger
+  name: Wikipédia (L'Obs)
+  year: 2017
+  arch: https://web.archive.org/web/20261204071644/https://fr.wikipedia.org/wiki/L%27%C3%89tranger
+  for_pl: „Obcy”
+  for_en: “The Stranger”
+- url: https://fr.wikipedia.org/wiki/Vingt_Mille_Lieues_sous_les_mers
+  name: Wikipédia (Revue Jules Verne)
+  year: 2005
+  arch: https://web.archive.org/web/20261026124108/https://fr.wikipedia.org/wiki/Vingt_Mille_Lieues_sous_les_mers
+  for_pl: „W osiemdziesiąt dni dookoła świata”, „Dwadzieścia tysięcy mil podmorskiej żeglugi”
+  for_en: “Around the World in Eighty Days”, “Twenty Thousand Leagues Under the Seas”
+- url: https://hu.wikipedia.org/wiki/Egri_csillagok
+  name: Wikipédia HU
+  arch: https://web.archive.org/web/20260824074809/https://hu.wikipedia.org/wiki/Egri_csillagok
+  for_pl: „Gwiazdy Egeru”
+  for_en: “Eclipse of the Crescent Moon”
+- url: https://wimpykid.com/about/
+  name: wimpykid.com
+  year: 2026
+  arch: https://web.archive.org/web/20261107030220/https://wimpykid.com/about/
+  for_pl: „Dziennik cwaniaczka”
+  for_en: “Diary of a Wimpy Kid”
+- url: https://wycliffe.org.uk/statistics/
+  name: Wycliffe Bible Translators UK
+  year: 2026
+  arch: https://web.archive.org/web/20261209113413/https://wycliffe.org.uk/statistics/
+  for_pl: „Nowy Testament”
+  for_en: “The New Testament”
+- url: https://uepo.de/2023/05/02/ausstellung-im-wuppertaler-engels-haus-mit-uebersetzungen-des-kommunistischen-manifests/
+  name: Übersetzer-Portal (uepo.de)
+  year: 2023
+  arch: https://web.archive.org/web/20260817051317/https://uepo.de/2023/05/02/ausstellung-im-wuppertaler-engels-haus-mit-uebersetzungen-des-kommunistischen-manifests/
+  for_pl: „Manifest komunistyczny”
+  for_en: “The Communist Manifesto”
+- url: https://ct24.ceskatelevize.cz/clanek/regiony/hasek-je-na-roztrhani-ma-vlastni-pomnik-z-osmi-kusu-304099
+  name: ČT24
+  year: 2013
+  arch: https://web.archive.org/web/20260716020450/https://ct24.ceskatelevize.cz/clanek/regiony/hasek-je-na-roztrhani-ma-vlastni-pomnik-z-osmi-kusu-304099
+  for_pl: „Przygody dobrego wojaka Szwejka”
+  for_en: “The Good Soldier Švejk”
+- url: https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%BD%D0%B0_%D0%9A%D0%B0%D1%80%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0
+  name: Википедия RU
+  arch: https://web.archive.org/web/20261207053834/https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%BD%D0%B0_%D0%9A%D0%B0%D1%80%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0
+  for_pl: „Anna Karenina”
+  for_en: “Anna Karenina”
+- url: https://ru.wikipedia.org/wiki/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9_%D0%9E%D0%BD%D0%B5%D0%B3%D0%B8%D0%BD
+  name: Википедия RU
+  arch: https://web.archive.org/web/20261129184715/https://ru.wikipedia.org/wiki/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9_%D0%9E%D0%BD%D0%B5%D0%B3%D0%B8%D0%BD
+  for_pl: „Eugeniusz Oniegin”
+  for_en: “Eugene Onegin”
+- url: https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BA_%D0%B7%D0%B0%D0%BA%D0%B0%D0%BB%D1%8F%D0%BB%D0%B0%D1%81%D1%8C_%D1%81%D1%82%D0%B0%D0%BB%D1%8C
+  name: Википедия RU (Ostrovsky Museum)
+  year: 1991
+  arch: https://web.archive.org/web/20261206224032/https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BA_%D0%B7%D0%B0%D0%BA%D0%B0%D0%BB%D1%8F%D0%BB%D0%B0%D1%81%D1%8C_%D1%81%D1%82%D0%B0%D0%BB%D1%8C
+  for_pl: „Jak hartowała się stal”
+  for_en: “How the Steel Was Tempered”
+- url: https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BC%D1%83%D1%80_%D0%B8_%D0%B5%D0%B3%D0%BE_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0
+  name: Википедия RU (Книгоиздание СССР)
+  year: 1986
+  arch: https://web.archive.org/web/20260121130544/https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BC%D1%83%D1%80_%D0%B8_%D0%B5%D0%B3%D0%BE_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0
+  for_pl: „Timur i jego drużyna”
+  for_en: “Timur and His Squad”
+- url: https://be.wikipedia.org/wiki/%D0%90_%D1%85%D1%82%D0%BE_%D1%82%D0%B0%D0%BC_%D1%96%D0%B4%D0%B7%D0%B5%3F
+  name: Вікіпедыя BE
+  year: 2018
+  arch: https://web.archive.org/web/20251215235417/https://be.wikipedia.org/wiki/%D0%90_%D1%85%D1%82%D0%BE_%D1%82%D0%B0%D0%BC_%D1%96%D0%B4%D0%B7%D0%B5%3F
+  for_pl: „A chto tam idzie?”
+  for_en: “And Who Goes There?”
+- url: https://uk.wikipedia.org/wiki/%D0%A2%D0%BE%D1%80%D0%B5%D0%B0%D0%B4%D0%BE%D1%80%D0%B8_%D0%B7_%D0%92%D0%B0%D1%81%D1%8E%D0%BA%D1%96%D0%B2%D0%BA%D0%B8
+  name: Вікіпедія UK
+  arch: https://web.archive.org/web/20251228034407/https://uk.wikipedia.org/wiki/%D0%A2%D0%BE%D1%80%D0%B5%D0%B0%D0%B4%D0%BE%D1%80%D0%B8_%D0%B7_%D0%92%D0%B0%D1%81%D1%8E%D0%BA%D1%96%D0%B2%D0%BA%D0%B8
+  for_pl: „Toreadory z Wasiukiwky”
+  for_en: “Toreadors from Vasyukivka”
+- url: https://uk.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BB%D1%8C%D0%BE%D0%B2%D1%96_%D0%B4%D0%BE%D1%81%D0%BB%D1%96%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F_%D0%B7_%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D1%81%D0%B5%D0%BA%D1%81%D1%83
+  name: Вікіпедія UK
+  arch: https://web.archive.org/web/20260610090625/https://uk.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BB%D1%8C%D0%BE%D0%B2%D1%96_%D0%B4%D0%BE%D1%81%D0%BB%D1%96%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F_%D0%B7_%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D1%81%D0%B5%D0%BA%D1%81%D1%83
+  for_pl: „Badania terenowe nad ukraińskim seksem”
+  for_en: “Fieldwork in Ukrainian Sex”
+- url: https://bg.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8_%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%B8%D0%BD%D0%BE%D0%B2
+  name: Уикипедия BG
+  arch: https://web.archive.org/web/20261026162916/https://bg.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8_%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%B8%D0%BD%D0%BE%D0%B2
+  for_pl: „Estestwen roman”
+  for_en: “Natural Novel”

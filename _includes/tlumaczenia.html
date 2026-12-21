@@ -1,0 +1,160 @@
+{%- comment -%}
+  Page "Most translated books by original language".
+  Parameters: lang ("pl" or "en"), intro (HTML shown under the controls).
+  Data: _data/tlumaczenia.yml (books), _data/tlumaczenia_ui.yml (interface strings).
+{%- endcomment -%}
+{%- assign L = include.lang -%}
+{%- assign ui = site.data.tlumaczenia_ui[L] -%}
+{%- assign data = site.data.tlumaczenia -%}
+{%- assign kt = 't_' | append: L -%}
+{%- assign ka = 'a_' | append: L -%}
+{%- assign kn = 'n_' | append: L -%}
+{%- assign ku = 'u_' | append: L -%}
+<style>
+  .controls { margin: 1.5em 0; display: flex; flex-wrap: wrap; gap: 0.8em; }
+  .controls > * { padding: 0.4em 0.9em; border: 1px dashed gray; border-radius: 5px; }
+  .controls label { cursor: pointer; }
+  .controls .lang a { color: gray; }
+  ol.books li.over,
+  body.norel ol.books li.rel,
+  body.noseries ol.books li.series,
+  body.nopoem ol.books li.poem { display: none; }
+  a.src { color: inherit; text-decoration: underline dotted gray; }
+  .tag, .note, .low { color: gray; }
+  .tag, .low { font-size: 85%; }
+  .low { cursor: help; }
+  .empty { display: none; color: gray; font-style: italic; }
+  .toc p { margin: 0.3em 0; }
+  h3 { margin-top: 2em; }
+  #summary-table { border-collapse: collapse; width: 100%; }
+  #summary-table th { text-align: left; font-weight: normal; color: gray; }
+  #summary-table th, #summary-table td { padding: 0.25em 0.5em 0.25em 0; vertical-align: top; border-bottom: 1px solid #eee; }
+  #summary-table td:last-child { white-space: nowrap; }
+  details summary { cursor: pointer; }
+  ol.sources { font-size: 90%; }
+</style>
+<h1>{{ ui.h1 }}</h1>
+<div class="controls">
+  <span class="lang">{% if L == 'pl' %}<b>PL</b> | <a href="/translations/" hreflang="en" lang="en">EN</a>{% else %}<a href="/t%C5%82umaczenia/" hreflang="pl" lang="pl">PL</a> | <b>EN</b>{% endif %}</span>
+  <label><input type="checkbox" id="norel"> {{ ui.hide_rel }}</label>
+  <label><input type="checkbox" id="noseries"> {{ ui.hide_series }}</label>
+  <label><input type="checkbox" id="nopoem"> {{ ui.hide_poems }}</label>
+</div>
+{{ include.intro }}
+<p class="note">{{ ui.fix }}</p>
+
+<nav class="toc">
+  <p><a href="#summary">{{ ui.summary_h }}</a></p>
+{%- for f in data.families %}
+  <p><a href="#{{ f.id }}">{{ f[L] }}</a>:
+  {%- for l in f.langs %} <a href="#{{ l.code }}">{% if L == 'pl' %}{{ l.pl | downcase }}{% else %}{{ l.en }}{% endif %}</a>{% unless forloop.last %} ·{% endunless %}{% endfor %}</p>
+{%- endfor %}
+  <p><a href="#sources">{{ ui.sources_h }}</a></p>
+</nav>
+
+<h2 id="summary">{{ ui.summary_h }}</h2>
+<p class="note">{{ ui.summary_note }}</p>
+<table id="summary-table">
+  <thead><tr><th>{{ ui.th_lang }}</th><th>{{ ui.th_book }}</th><th>{{ ui.th_n }}</th></tr></thead>
+  <tbody></tbody>
+</table>
+<noscript><p class="note">{{ ui.noscript }}</p></noscript>
+{% for f in data.families %}
+<h2 id="{{ f.id }}">{{ f[L] }}</h2>
+{%- for l in f.langs %}
+<h3 id="{{ l.code }}">{{ l[L] }}</h3>
+{%- if l.books %}
+<ol class="books">
+{%- for b in l.books %}
+  {%- capture cls %}{% if b.rel %} rel{% endif %}{% if b.kind %} {{ b.kind }}{% endif %}{% endcapture %}
+  <li{% if cls != '' %} class="{{ cls | strip }}"{% endif %} data-n="{{ b.sort }}"><a href="{{ b[ku] | escape }}">{{ ui.q_open }}{{ b[kt] | escape }}{{ ui.q_close }}{% if b[ka] %}, {{ b[ka] | escape }}{% endif %}</a>: <a class="src" href="{{ b.src | escape }}" title="{{ ui.source }}: {{ b.src_name | escape }}{% if b.src_year %}, {{ b.src_year }}{% endif %}">{{ b[kn] | escape }}</a>
+    {%- if b.low %} <span class="low" title="{{ ui.low }}">?</span>{% endif %}
+    {%- if b.rel %} <span class="tag">{{ ui.tag_rel }}</span>{% endif %}
+    {%- if b.kind == 'series' %} <span class="tag">{{ ui.tag_series }}</span>{% endif %}
+    {%- if b.kind == 'poem' %} <span class="tag">{{ ui.tag_poem }}</span>{% endif %}</li>
+{%- endfor %}
+</ol>
+<p class="empty">{{ ui.empty }}</p>
+{%- endif %}
+{%- if l.para %}
+<p><a class="src" href="{{ l.para.src | escape }}" title="{{ ui.source }}: {{ l.para.src_name | escape }}{% if l.para.src_year %}, {{ l.para.src_year }}{% endif %}">{{ l.para[L] | escape }}</a></p>
+{%- endif %}
+{%- if l.note %}
+<p class="note">{{ l.note[L] | escape }}</p>
+{%- endif %}
+{%- endfor %}
+{% endfor %}
+<h2 id="sources">{{ ui.sources_h }}</h2>
+<p class="note">{{ ui.sources_note }}</p>
+<details>
+  <summary>{{ ui.sources_show }} ({{ data.sources | size }})</summary>
+  <ol class="sources">
+{%- for s in data.sources %}
+    {%- assign kf = 'for_' | append: L %}
+    <li><a href="{{ s.url | escape }}">{{ s.name | escape }}</a>{% if s.year %}, {{ s.year }}{% endif %}{% if s.arch %} (<a href="{{ s.arch | escape }}">{{ ui.archived }}</a>){% endif %} <span class="note">– {{ s[kf] | escape }}</span></li>
+{%- endfor %}
+  </ol>
+</details>
+<p class="aside">{{ ui.fix }}</p>
+
+<script>
+(function () {
+{%- if L == 'pl' %}
+  if (new URLSearchParams(location.search).get('lang') === 'en') { location.replace('/translations/' + location.hash); return; }
+{%- endif %}
+  var boxes = { norel: 'rel', noseries: 'series', nopoem: 'poem' };
+  var tbody = document.querySelector('#summary-table tbody');
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function apply() {
+    var hidden = [];
+    Object.keys(boxes).forEach(function (id) {
+      var on = document.getElementById(id).checked;
+      document.body.classList.toggle(id, on);
+      store(id, on ? '1' : '0');
+      if (on) hidden.push(boxes[id]);
+    });
+    var rows = [];
+    document.querySelectorAll('ol.books').forEach(function (ol) {
+      var shown = 0, first = null;
+      ol.querySelectorAll('li').forEach(function (li) {
+        li.classList.remove('over');
+        if (hidden.some(function (c) { return li.classList.contains(c); })) return;
+        shown++;
+        if (shown === 1) first = li;
+        if (shown > 5) li.classList.add('over');
+      });
+      ol.nextElementSibling.style.display = shown ? 'none' : 'block';
+      if (first) rows.push({ h: ol.previousElementSibling, li: first });
+    });
+    rows.sort(function (a, b) { return b.li.getAttribute('data-n') - a.li.getAttribute('data-n'); });
+    tbody.innerHTML = '';
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      var tdL = document.createElement('td'), tdB = document.createElement('td'), tdN = document.createElement('td');
+      var a = document.createElement('a');
+      a.href = '#' + r.h.id;
+      a.textContent = r.h.textContent;
+      tdL.appendChild(a);
+      Array.prototype.forEach.call(r.li.children, function (el) {
+        var c = el.cloneNode(true);
+        if (el.classList.contains('src') || el.classList.contains('low')) {
+          if (tdN.firstChild) tdN.appendChild(document.createTextNode(' '));
+          tdN.appendChild(c);
+        } else {
+          if (tdB.firstChild) tdB.appendChild(document.createTextNode(' '));
+          tdB.appendChild(c);
+        }
+      });
+      tr.appendChild(tdL); tr.appendChild(tdB); tr.appendChild(tdN);
+      tbody.appendChild(tr);
+    });
+  }
+  Object.keys(boxes).forEach(function (id) {
+    var box = document.getElementById(id);
+    box.checked = load(id) === '1';
+    box.addEventListener('change', apply);
+  });
+  apply();
+})();
+</script>

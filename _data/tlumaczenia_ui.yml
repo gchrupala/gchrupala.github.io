@@ -1,0 +1,55 @@
+# Interface strings for _includes/tlumaczenia.html
+pl:
+  h1: Najczęściej tłumaczone książki według języka oryginału
+  hide_rel: Ukryj książki religijne
+  hide_series: Ukryj serie
+  hide_poems: Ukryj pojedyncze wiersze
+  q_open: "„"
+  q_close: "”"
+  source: Źródło
+  low: "Liczba mniej pewna: słabe, stare albo pośrednie źródło"
+  tag_rel: (religijna)
+  tag_series: (seria)
+  tag_poem: (wiersz)
+  empty: Po ukryciu wybranych pozycji brak danych dla tego języka.
+  summary_h: Najczęściej tłumaczona książka w każdym języku
+  summary_note: Pierwsza widoczna pozycja z każdej listy poniżej (z uwzględnieniem filtrów), od największej liczby języków.
+  th_lang: Język oryginału
+  th_book: Książka
+  th_n: Liczba języków
+  noscript: Tabela wymaga JavaScriptu; te same dane są w listach poniżej.
+  sources_h: Źródła
+  sources_note: Wszystkie źródła liczb z tej strony, z kopiami w Internet Archive tam, gdzie istnieją.
+  sources_show: Pokaż listę źródeł
+  archived: kopia w archive.org
+  fix: >-
+    Widzisz błąd albo znasz lepsze źródło?
+    <a href="https://github.com/gchrupala/gchrupala.github.io/issues/new?title=T%C5%82umaczenia%3A%20">Zgłoś poprawkę na GitHubie</a>
+    albo napisz: <a href="mailto:grzegorz@chrupala.me">grzegorz@chrupala.me</a>.
+en:
+  h1: Most translated books by original language
+  hide_rel: Hide religious books
+  hide_series: Hide series
+  hide_poems: Hide single poems
+  q_open: "“"
+  q_close: "”"
+  source: Source
+  low: "Less certain figure: weak, old or indirect source"
+  tag_rel: (religious)
+  tag_series: (series)
+  tag_poem: (poem)
+  empty: No data left for this language with the selected filters.
+  summary_h: The most translated book in each language
+  summary_note: The first visible entry from each list below (with the filters applied), from the most languages down.
+  th_lang: Original language
+  th_book: Book
+  th_n: Languages
+  noscript: The table needs JavaScript; the same data is in the lists below.
+  sources_h: Sources
+  sources_note: All sources for the figures on this page, with Internet Archive copies where they exist.
+  sources_show: Show the list of sources
+  archived: archived copy
+  fix: >-
+    Spotted a mistake or know a better source?
+    <a href="https://github.com/gchrupala/gchrupala.github.io/issues/new?title=Translations%3A%20">Report a correction on GitHub</a>
+    or write to <a href="mailto:grzegorz@chrupala.me">grzegorz@chrupala.me</a>.

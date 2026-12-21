@@ -1,4 +1,5 @@
 # Jekyll settings for GitHub Pages
+url: https://grzegorz.chrupala.me
 markdown: kramdown
 kramdown:
   input: GFM

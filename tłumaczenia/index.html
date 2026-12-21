@@ -1,0 +1,16 @@
+---
+layout: default
+lang: pl
+title: Najczęściej tłumaczone książki według języka
+description: Do pięciu najczęściej tłumaczonych książek z każdego języka europejskiego, z liczbą języków przekładu i źródłami.
+alternates:
+  - lang: pl
+    url: /t%C5%82umaczenia/
+  - lang: en
+    url: /translations/
+---
+{% capture intro %}
+<p>Dla każdego języka europejskiego: do pięciu książek przetłumaczonych na najwięcej języków. Tytuł prowadzi do Wikipedii (albo do Open Library, jeśli artykułu nie ma), a liczba po tytule to liczba języków przekładu i prowadzi do źródła (nazwa i rok źródła pokazują się po najechaniu na liczbę). Znak „?” oznacza liczbę mniej pewną. Tam, gdzie jest mniej niż pięć pozycji, nie znalazłem wiarygodnych danych o kolejnych książkach. Po ukryciu serii, wierszy albo książek religijnych listy uzupełniają się kolejnymi pozycjami, jeśli je mam.</p>
+<p class="aside">Liczby są przybliżone. Źródła liczą różnie: czasem wliczają przekłady fragmentów, dialekty albo warianty języka, a dane pochodzą z różnych lat. Zakres oznacza rozbieżność między źródłami, rok w nawiasie to stan danych. Liczby od wydawców i autorów bywają zawyżone. Odrzucałem liczby, które dotyczą całej twórczości autora, liczby wydań albo krajów zamiast języków. Biblii jako całości nie uwzględniłem, bo Stary Testament powstał po hebrajsku i aramejsku; Nowy Testament jest przy grece starożytnej. Jako religijne oznaczono teksty wyznaniowe, literaturę chrześcijańską (m.in. „Wędrówkę pielgrzyma”) i broszurę scjentologiczną. Stan na grudzień 2026.</p>
+{% endcapture %}
+{% include tlumaczenia.html lang="pl" intro=intro %}
