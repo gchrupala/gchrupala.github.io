@@ -1,9 +1,9 @@
 {%- comment -%}
   Index of writing, photos, apps and lists. Parameter: lang ("pl" or "en").
-  Data: _data/po_godzinach.yml
+  Data: _data/misc.yml
 {%- endcomment -%}
 {%- assign L = include.lang -%}
-{%- assign d = site.data.po_godzinach -%}
+{%- assign d = site.data.misc -%}
 {%- assign ui = d.ui[L] -%}
 {%- assign T = ui.translation -%}
 {%- assign ku = 'url_' | append: L -%}

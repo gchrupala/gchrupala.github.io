@@ -1,11 +1,11 @@
-# Content for /po-godzinach/ and /after-hours/ (rendered by _includes/po-godzinach.html).
+# Content for /różności/ and /miscellaneous/ (rendered by _includes/misc.html).
 # Add new stories and travel reports at the top of their list.
 
 ui:
   pl:
-    title: Po godzinach
+    title: Różności
     intro: Co robię poza pracą naukową.
-    other: /after-hours/
+    other: /miscellaneous/
     writing: Pisanie
     writing_intro: >-
       Opowiadania i relacje z pieszych wędrówek. Oryginały są po polsku na
@@ -21,9 +21,9 @@ ui:
     home: Strona główna
     months: [stycznia, lutego, marca, kwietnia, maja, czerwca, lipca, sierpnia, września, października, listopada, grudnia]
   en:
-    title: After hours
+    title: Miscellaneous
     intro: What I do outside research.
-    other: /po-godzinach/
+    other: /r%C3%B3%C5%BCno%C5%9Bci/
     writing: Writing
     writing_intro: >-
       Stories and reports from long walks. The originals are in Polish at
@@ -81,28 +81,28 @@ apps:
     en: >-
       A reading list for links: save them from other apps, sort and search them (in Polish only).
       The public shelf lists <a href="/doczytania/polka/grzegorz/przeczytane-ksiazki/" hreflang="pl">books I have read</a>.
-  - name: Lektor
-    url: /lektor/
-    pl: Czyta na głos artykuły, prace dyplomowe i inne PDF-y, cały tekst albo wybrany rozdział.
-    en: Reads papers, theses and other PDFs aloud, the whole text or the chapter you ask for.
-  - name: Marzenia
-    url: /Marzenia/
+  - name: Przepisy
+    url: /przepisy/
     pl: >-
-      Listy życzeń na Mikołajki, Boże Narodzenie, Nouruz i urodziny: zapisz, czego chcesz,
-      i wyślij link bliskim, żeby zarezerwowali prezent.
+      Przepisy z sieci: zapisywanie z innych aplikacji, wyciąg przepisu (porcje, składniki, kroki)
+      i wyszukiwanie.
     en: >-
-      Wish lists for St Nicholas Day, Christmas, Nowruz and birthdays: write down what you
-      wish for and send the link to your loved ones so they can reserve a present.
+      Recipes from the web: save them from other apps, extract the recipe (servings, ingredients,
+      steps) and search them.
   - name: Myo
     url: /myo/
     pl: >-
       Dziennik treningu na maszynach: ustawienia, serie, powtórzenia i czas odpoczynku.
     en: >-
       A training log for gym machines: settings, sets, reps and rest time.
-  - name: Kocie dni
-    url: /lavidagata/
-    pl: Gra. Adoptuj kota ze schroniska, zabierz go do weterynarza i opiekuj się nim codziennie.
-    en: A game. Adopt a cat from the shelter, take it to the vet and look after it every day.
+  - name: Perski
+    url: /perski/
+    pl: >-
+      Nauka perskiego (potocznego, teherańskiego) z fiszkami: wyrażenia i zdania na poziomach A1–B2,
+      czytanie pisma perskiego i tłumaczenie, z powtórkami planowanymi przez FSRS.
+    en: >-
+      Flashcards for learning colloquial Tehran Persian: phrases and sentences at levels A1–B2,
+      reading Persian script and translating, with reviews scheduled by FSRS (in Polish only).
 
 data:
   - url_pl: /t%C5%82umaczenia/
