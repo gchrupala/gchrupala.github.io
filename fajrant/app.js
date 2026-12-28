@@ -1,0 +1,415 @@
+/** The screens. The state is `inputs`; every control registers an updater, run after each change. */
+
+import { chart, isZoomed, WHOLE } from "./chart.js";
+import HELP from "./help.js";
+import * as m from "./model.js";
+
+const $ = (selector) => document.querySelector(selector);
+
+/** An element: `h("p", { class: "quiet" }, "text", child)`. */
+function h(tag, attributes = {}, ...children) {
+  const element = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) {
+    if (name.startsWith("on")) element.addEventListener(name.slice(2), value);
+    else if (value !== false && value != null) element.setAttribute(name, value === true ? "" : value);
+  }
+  element.append(...children.filter((c) => c != null));
+  return element;
+}
+
+const ICONS = {
+  about: ["0 -960 960 960", "M478,-240q21,0 35.5,-14.500q14.500,-14.500 14.500,-35.500q0,-21 -14.500,-35.500q-14.500,-14.500 -35.500,-14.500q-21,0 -35.500,14.500q-14.500,14.500 -14.500,35.500q0,21 14.500,35.500q14.500,14.500 35.500,14.500zM442,-394h74q0,-33 7.500,-52q7.500,-19 42.500,-52q26,-26 41,-49.500q15,-23.500 15,-56.500q0,-56 -41,-86q-41,-30 -97,-30q-57,0 -92.500,30q-35.500,30 -49.500,72l66,26q5,-18 22.500,-39q17.500,-21 53.500,-21q32,0 48,17.500q16,17.500 16,38.500q0,20 -12,37.500q-12,17.500 -30,32.500q-44,39 -54,59q-10,20 -10,73zM480,-80q-83,0 -156,-31.500q-73,-31.500 -127,-85.500q-54,-54 -85.500,-127q-31.500,-73 -31.500,-156q0,-83 31.500,-156q31.500,-73 85.500,-127q54,-54 127,-85.500q73,-31.500 156,-31.500q83,0 156,31.500q73,31.500 127,85.500q54,54 85.500,127q31.500,73 31.500,156q0,83 -31.500,156q-31.500,73 -85.500,127q-54,54 -127,85.500q-73,31.500 -156,31.500zM480,-160q134,0 227,-93q93,-93 93,-227q0,-134 -93,-227q-93,-93 -227,-93q-134,0 -227,93q-93,93 -93,227q0,134 93,227q93,93 227,93z"],
+  back: ["0 0 24 24", "M20,11H7.83l5.59,-5.59L12,4l-8,8l8,8l1.41,-1.41L7.83,13H20V11z"],
+  gear: ["0 0 24 24", "M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z"],
+};
+
+function icon(name) {
+  const [box, path] = ICONS[name];
+  const make = (tag, attributes) => {
+    const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    return element;
+  };
+  const svg = make("svg", { viewBox: box, "aria-hidden": "true" });
+  svg.append(make("path", { d: path }));
+  return svg;
+}
+
+// --- State ------------------------------------------------------------------
+
+/** Kept in this browser only. A browser that refuses storage still works, until it is closed. */
+const store = {
+  get(key) {
+    try { return JSON.parse(localStorage.getItem(`fajrant.${key}`)); } catch { return null; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(`fajrant.${key}`, JSON.stringify(value)); } catch { /* private mode */ }
+  },
+};
+
+let inputs = m.withDefaults(store.get("changes"));
+let monthly = store.get("monthly") === true;
+let result = null; // the last summary shown
+let selected = null; // a picked age, as an index
+let view = WHOLE;
+const updaters = [];
+
+function setInputs(next) {
+  inputs = next;
+  store.set("changes", m.changesFrom(inputs));
+  calculate();
+  update();
+}
+const set = (key, value) => setInputs(m.withSetting(inputs, key, value));
+const update = () => updaters.forEach((f) => f());
+
+// --- The engine: a rough result at once, the full one when it is ready -------
+
+let wanted = 0, shown = 0, exactShown = 0;
+
+function runner(paths, wait, done) {
+  const worker = new Worker(new URL("worker.js", import.meta.url), { type: "module" });
+  let busy = false, next = null, timer;
+  const go = () => {
+    if (busy || !next) return;
+    [busy, worker.job] = [true, next];
+    worker.postMessage(next);
+    next = null;
+  };
+  worker.onmessage = ({ data }) => { busy = false; done(data); go(); };
+  worker.onerror = () => { busy = false; done({ id: wanted, summary: { error: "The engine could not start. Try reloading the page." } }); };
+  return (id, engineInputs) => {
+    next = { id, inputs: { ...engineInputs, n_paths: paths } };
+    clearTimeout(timer);
+    timer = setTimeout(go, wait);
+  };
+}
+
+function show(id, summary) {
+  shown = id;
+  if (summary.error) $("#results .error").textContent = summary.error;
+  else result = summary;
+  document.querySelectorAll(".error").forEach((e) => { e.hidden = !summary.error; e.textContent = summary.error ?? ""; });
+  update();
+}
+const rough = runner(250, 0, ({ id, summary }) => { if (id > shown) show(id, summary); });
+const full = runner(inputs.n_paths, 120, ({ id, summary }) => {
+  if (id < shown) return; // a newer rough result is on the screen
+  exactShown = id;
+  show(id, summary);
+});
+
+function calculate() {
+  const engineInputs = m.toEngine(inputs);
+  wanted++;
+  rough(wanted, engineInputs);
+  full(wanted, engineInputs);
+}
+
+// --- Controls ----------------------------------------------------------------
+
+const aboutButton = (topic) =>
+  h("button", { class: "about", type: "button", "aria-label": `About: ${topic}`, onclick: () => go({ help: topic }) }, icon("about"));
+
+const label = (text, id) =>
+  h("span", { class: "label" }, h("label", { for: id }, text), HELP[text] ? aboutButton(text) : null);
+
+let ids = 0;
+
+/** A slider over fixed values. A stored value in between is shown as it is until the slider moves. */
+function slider(text, { options, value, format, change, hint }) {
+  const id = `c${ids++}`;
+  const output = h("output", { for: id });
+  const small = hint && h("small");
+  const input = h("input", { type: "range", id, min: 0, step: 1, oninput: () => change(options()[input.valueAsNumber]) });
+  const element = h("div", {}, h("div", { class: "row" }, label(text, id), output), input, small);
+  updaters.push(() => {
+    const all = options(), now = value();
+    element.hidden = all.length < 2;
+    if (element.hidden) return;
+    const at = all.reduce((best, x, i) => (Math.abs(x - now) < Math.abs(all[best] - now) ? i : best), 0);
+    input.max = all.length - 1;
+    input.value = at;
+    input.style.setProperty("--at", `${(100 * at) / (all.length - 1)}%`);
+    output.textContent = format(now);
+    input.setAttribute("aria-valuetext", output.textContent);
+    if (small) small.textContent = hint();
+  });
+  return element;
+}
+
+const simple = (key, text, options, format, hint) =>
+  slider(text, { options: () => options, value: () => inputs[key], format, change: (x) => set(key, x), hint });
+
+function switcher(text, get, change) {
+  const id = `c${ids++}`;
+  const input = h("input", { type: "checkbox", role: "switch", class: "switch", id, onchange: () => change(input.checked) });
+  updaters.push(() => { input.checked = get(); });
+  return h("div", { class: "row" }, label(text, id), input);
+}
+
+/** A number to type. `factor` turns the stored value into the one typed (100 for percentages). */
+function amount(key, text, hint, { format = m.exact, factor = 1, max = 1e8 } = {}) {
+  const id = `c${ids++}`;
+  const small = h("small", { id: `${id}h` }, hint);
+  const field = h("div", { class: "field" });
+  const input = h("input", {
+    id, type: "text", inputmode: "decimal", autocomplete: "off", enterkeyhint: "done", "aria-describedby": `${id}h`,
+    onfocus: () => { input.value = m.number(inputs[key] * factor); input.select(); },
+    oninput: () => {
+      const typed = m.parse(input.value);
+      const valid = typed !== null && typed <= max;
+      field.classList.toggle("bad", !valid);
+      input.setAttribute("aria-invalid", !valid);
+      if (valid) set(key, typed / factor);
+      // Repeats the number as it was understood, which shows a zero too many.
+      small.textContent = valid ? `${format(inputs[key])}. ${hint}` : `Not a possible number: ${format(inputs[key])} is kept.`;
+    },
+    onblur: () => { field.classList.remove("bad"); input.removeAttribute("aria-invalid"); small.textContent = hint; input.value = format(inputs[key]); },
+    onkeydown: (e) => { if (e.key === "Enter") input.blur(); },
+  });
+  field.append(input);
+  updaters.push(() => { if (document.activeElement !== input) input.value = format(inputs[key]); });
+  return h("div", {}, h("div", { class: "row" }, label(text, id), field), small);
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** A month and a year; `from` and `to` are years from now. */
+function monthField(key, text, from, to) {
+  const id = `c${ids++}`;
+  const month = h("select", { id, onchange: () => read() }, ...MONTHS.map((name, i) => h("option", { value: i + 1 }, name)));
+  const year = h("input", { type: "text", inputmode: "numeric", maxlength: 4, autocomplete: "off", enterkeyhint: "done", "aria-label": `${text}, year`,
+    onfocus: () => year.select(), oninput: () => read(), onblur: () => { bad(false); fill(); },
+    onkeydown: (e) => { if (e.key === "Enter") year.blur(); } });
+  const field = h("div", { class: "field" }, year);
+  const small = h("small", { hidden: true });
+  const show = (d) => `${MONTHS[d.month - 1]} ${d.year}`;
+  const now = m.thisMonth();
+  const limit = (years) => ({ year: now.year + years, month: now.month });
+  const bad = (is) => { field.classList.toggle("bad", is); small.hidden = !is; };
+  const fill = () => { const d = m.parseMonth(inputs[key]); month.value = d.month; year.value = d.year; };
+  function read() {
+    const d = { year: /^\d{4}$/.test(year.value) ? Number(year.value) : NaN, month: Number(month.value) };
+    const valid = m.yearsBetween(limit(from), d) >= 0 && m.yearsBetween(d, limit(to)) >= 0;
+    bad(!valid);
+    small.textContent = `From ${show(limit(from))} to ${show(limit(to))}; ${show(m.parseMonth(inputs[key]))} is kept.`;
+    if (valid) set(key, m.formatMonth(d));
+  }
+  updaters.push(() => { if (![month, year].includes(document.activeElement)) fill(); });
+  return h("div", {}, h("div", { class: "row" }, label(text, id), h("div", { class: "month" }, h("div", { class: "field" }, month), field)), small);
+}
+
+/** Shows `elements` only while `when()`. */
+function only(when, ...elements) {
+  const box = h("div", {}, ...elements);
+  box.style.padding = 0;
+  for (const e of elements) e.style.padding = "8px 0";
+  updaters.push(() => { box.hidden = !when(); });
+  return box;
+}
+
+const section = (title, ...rows) => h("section", {}, h("h2", {}, title), h("div", { class: "card" }, ...rows));
+
+// --- The plan ------------------------------------------------------------------
+
+function buildChoices() {
+  const upTo = (from, end) => [...m.range(from, end, 0.5).filter((x) => x < end), end];
+  const age = (key, text, from) => slider(text, {
+    options: () => upTo(from(), inputs.aow_age), value: () => inputs[key], format: m.number, change: (x) => set(key, x) });
+  const room = () => result?.lijfrente_room ?? 13_000; // until the first result
+  $("#choices").append(
+    age("stop_age", "Stop working at", () => Math.floor(m.age(inputs)) + 1),
+    age("abp_start", "ABP from", () => 60),
+    simple("leverage", "Leverage", m.range(20, 33).map((x) => x / 20), (x) => `${m.number(x)}x`),
+    simple("savings_per_month", "Savings per month", m.range(0, 5000, 100), m.exact),
+    simple("equity_shift", "Future stock returns", m.range(-8, 4).map((x) => x / 200),
+      (x) => (x === 0 ? "as in the past" : `${m.number(Math.abs(x) * 100)}%/yr ${x > 0 ? "higher" : "lower"}`)),
+    slider("Lijfrente per year", {
+      options: () => [...m.range(0, 35_000, 1000).filter((x) => x < room()), m.LIJFRENTE_MAX],
+      value: () => (inputs.lijfrente_per_year >= room() ? m.LIJFRENTE_MAX : inputs.lijfrente_per_year),
+      format: (x) => (x < m.LIJFRENTE_MAX ? m.exact(x) : result ? `max, ${m.exact(Math.floor(room()))}` : "max"),
+      change: (x) => set("lijfrente_per_year", x),
+    }),
+  );
+}
+
+const draw = chart($("#chart"), {
+  pick: (index) => { selected = index; updateResults(); },
+  view: (next) => { view = next; updateResults(); },
+});
+
+function updateResults() {
+  $("#busy").classList.toggle("on", exactShown < wanted);
+  $("#example").hidden = Object.keys(m.changesFrom(inputs)).length > 0;
+  if (!result) return;
+  const per = monthly ? 12 : 1, money = monthly ? m.euros : m.k;
+  const rows = result.spending.map((r) => (
+    { age: r.age, p5: r.p5 / per, p25: r.p25 / per, p50: r.p50 / per, p75: r.p75 / per, p95: r.p95 / per }));
+  if (selected !== null) selected = Math.min(selected, rows.length - 1);
+  const row = rows[selected ?? 0], floor = inputs.floor / per;
+  $("#when").textContent = `Spending at ${m.shortAge(row.age)}`;
+  $("#amount").textContent = money(row.p50);
+  $("#likely span").textContent = `90% chance of ${money(row.p5)} to ${money(row.p95)}`;
+  $("#floorkey").textContent = `- - ${money(floor)}`;
+  $("#floorkey").hidden = isZoomed(view); // makes room for the button
+  $("#whole").hidden = !isZoomed(view);
+  $("#below").textContent = `Ever under ${money(floor)}: ${m.percent(result.below_floor)} chance`;
+  $("#savings").textContent = `Savings when stopping: ${m.k(result.savings_at_stop)}`;
+  $("#outcome").textContent = `${money(rows[0].p50)}${monthly ? "/mo" : "/yr"} at ${m.shortAge(rows[0].age)}`;
+  draw({ rows, floor, selected, view });
+}
+
+// --- Settings --------------------------------------------------------------------
+
+/** How the savings are divided, now and when stopping. */
+function split() {
+  if (!result) return [];
+  const line = (when, share) => {
+    if (share == null) return [];
+    const etfs = Math.round(share * 100);
+    return [`${when}: ${etfs}% stock ETFs, ${100 - etfs}% safe`];
+  };
+  return [...line("Savings now", result.etf_share_now),
+          ...line(`At ${m.shortAge(result.spending[0].age)}, typically`, result.etf_share_at_stop)];
+}
+
+function buildSettings() {
+  const ends = h("div", { id: "end" },
+    h("small", {}, "Amounts are in today's euros. Your figures stay in this browser: they are not sent anywhere."),
+    confirmed("Copy a link with my figures", "The link contains your figures. Keep it to yourself.", "Copy", copyLink),
+    confirmed("Reset everything", "Back to the example figures?", "Reset", () => setInputs(m.withDefaults())),
+    h("small", {}, "An estimate, not advice. Based on MSCI and Ken French returns, Eurostat inflation and the Jordà-Schularick-Taylor " +
+      "Macrohistory Database."));
+  $("#sections").append(
+    h("p", { class: "error", role: "alert", hidden: true }),
+    section("You",
+      monthField("born", "Born", -90, -18),
+      amount("salary", "Gross salary a year", "With holiday allowance and end-of-year bonus."),
+      amount("portfolio", "Investments", "Your ETF portfolio today, with cash waiting to be invested.")),
+    section("Pensions, gross a year",
+      simple("aow_age", "AOW starts at", m.range(268, 280).map((x) => x / 4), m.yearsAndMonths),
+      amount("aow", "AOW", "Your expected AOW, with holiday allowance. See mijnpensioenoverzicht.nl."),
+      amount("abp_built_up", "ABP so far", "If you stop building up now. See mijnpensioenoverzicht.nl."),
+      amount("abp_to_reach", "ABP if you keep working", "If you work until the AOW age. See mijnpensioenoverzicht.nl."),
+      amount("factor_a", "Factor A", "See your yearly pension statement (UPO)."),
+      amount("lijfrente_balance", "Lijfrente balance", "What is in your lijfrente account today.")),
+    section("Home",
+      switcher("I own my home", () => inputs.own_home, (x) => set("own_home", x)),
+      only(() => inputs.own_home,
+        amount("home_woz", "WOZ value", "For the whole home. See wozwaardeloket.nl."),
+        amount("home_payment", "Mortgage payment a month", "Interest and repayment, for the whole household. 0 if there is no mortgage.")),
+      only(() => inputs.own_home && inputs.home_payment > 0,
+        amount("mortgage_rate", "Interest rate", "The rate you pay now. The plan keeps it until the end.",
+          { format: (x) => `${m.number(x * 100)}%`, factor: 100, max: 20 }),
+        monthField("mortgage_end", "Paid off in", 0, 40)),
+      only(() => inputs.own_home,
+        simple("home_share", "My share", m.range(1, 20).map((x) => x / 20), m.percent, () => "The part of the home and the mortgage that is yours."))),
+    section("Partner and tax",
+      switcher("I have a fiscal partner", () => inputs.fiscal_partner, (x) => set("fiscal_partner", x)),
+      only(() => inputs.fiscal_partner,
+        amount("partner_box3", "Partner's savings and investments", "Outside pensions and the home.")),
+      switcher("Box 3 on realised gains from 2029", () => inputs.box3_regime === "law", (x) => set("box3_regime", x ? "law" : "deemed"))),
+    section("What matters to you",
+      simple("floor", "Least I can live on", m.range(10_000, 60_000, 1000), (x) => `${m.exact(x)} a year`,
+        () => `${m.euros(inputs.floor / 12)} a month after tax.`),
+      simple("risk_aversion", "Caution", [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8], m.number,
+        () => [...split(), `To you, an even chance of €40k or €80k a year is worth ${m.k(m.worth(inputs.risk_aversion))} for certain.`].join("\n"))),
+    ends);
+}
+
+/** A button that asks once more, in place. */
+function confirmed(text, question, yes, action) {
+  const ask = h("div", { hidden: true }, h("small", {}, question),
+    h("div", { class: "row" },
+      h("button", { class: "text", type: "button", onclick: async () => { const said = await action(); close(said); } }, yes),
+      h("button", { class: "text", type: "button", onclick: () => close() }, "Cancel")));
+  ask.querySelector(".row").style.justifyContent = "flex-start";
+  const button = h("button", { class: "text", type: "button", onclick: () => { [button.hidden, ask.hidden] = [true, false]; ask.scrollIntoView({ block: "nearest" }); } }, text);
+  const close = (said) => {
+    [button.hidden, ask.hidden] = [false, true];
+    button.textContent = said ?? text;
+    if (said) setTimeout(() => { button.textContent = text; }, 3000);
+  };
+  return h("div", {}, button, ask);
+}
+
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(`${location.origin}${location.pathname}#s=${m.toLink(inputs)}`);
+    return "Copied";
+  } catch {
+    return "Copying was not allowed";
+  }
+}
+
+/** Settings from a link; the figures are taken out of the address right away. */
+function takeLink() {
+  const text = location.hash.match(/^#s=(.+)$/)?.[1];
+  if (!text) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  const linked = m.fromLink(text);
+  if (!linked) return alert("This link has no figures that Fajrant can read.");
+  const mine = Object.keys(m.changesFrom(inputs)).length > 0;
+  if (!mine || confirm("Replace the figures in this browser with those from the link?")) {
+    inputs = linked;
+    store.set("changes", m.changesFrom(inputs));
+  }
+}
+
+// --- Screens, in the browser's history so that Back works ---------------------------
+
+const go = (change) => { history.pushState({ ...history.state, ...change }, ""); render(); };
+let scrolled = 0;
+
+function render() {
+  const { settings = false, help = null } = history.state ?? {};
+  if ($("#settings").hidden === settings) {
+    $("#settings").hidden = !settings;
+    $("#plan").hidden = settings;
+    scrollTo(0, settings ? scrolled : 0);
+  }
+  const topic = HELP[help] ? help : null;
+  $("#shade").hidden = !topic;
+  $("#app").inert = Boolean(topic);
+  if (topic) {
+    $("#topic").textContent = topic;
+    $("#text").replaceChildren(...HELP[topic].map((p) => h("p", {}, p)));
+    $("#help").scrollTop = 0;
+    $("#help button").focus({ preventScroll: true });
+  }
+  updateResults();
+}
+
+addEventListener("popstate", render);
+addEventListener("scroll", () => { if (!$("#settings").hidden) scrolled = scrollY; }, { passive: true });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#shade").hidden) history.back(); });
+addEventListener("hashchange", () => { takeLink(); calculate(); update(); });
+
+takeLink();
+buildChoices();
+buildSettings();
+updaters.push(updateResults);
+$("#likely").append(aboutButton("Spending"));
+$("#back").append(icon("back"));
+$("#gear").append(icon("gear"));
+$("#gear").onclick = $("#example").onclick = () => go({ settings: true });
+$("#back").onclick = () => history.back();
+$("#shade").onclick = (e) => { if (e.target === $("#shade") || e.target.closest("button")) history.back(); };
+$("#whole").onclick = () => { view = WHOLE; updateResults(); };
+for (const radio of document.querySelectorAll("#period input")) {
+  radio.checked = (radio.value === "month") === monthly;
+  radio.onchange = () => { monthly = radio.value === "month"; store.set("monthly", monthly); updateResults(); };
+}
+calculate();
+update();
+render();
+
+// Works offline, and shows a new version right away if it arrives while the page is opening.
+if ("serviceWorker" in navigator) {
+  const opened = Date.now(), updating = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (updating && Date.now() - opened < 10_000 && !history.state) location.reload();
+  });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => { /* only offline use is lost */ });
+}

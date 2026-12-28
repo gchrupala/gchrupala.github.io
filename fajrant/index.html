@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fajrant: when can you stop working?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<!-- Nothing but this site can be reached, so the figures can't leave the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A planner for stopping work early in the Netherlands: spending after tax by age, with AOW, ABP, lijfrente and box 3.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171e26" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="app">
+  <main id="plan">
+    <section id="results">
+      <div id="busy" class="busy" aria-hidden="true"></div>
+      <button id="example" hidden>These are example figures. <b>Enter yours</b></button>
+      <p class="error" role="alert" hidden></p>
+      <header>
+        <div>
+          <h1 id="when">Fajrant</h1>
+          <p id="amount">…</p>
+        </div>
+        <fieldset id="period">
+          <legend class="hidden">Show amounts per</legend>
+          <label><input type="radio" name="period" value="year"><span>Year</span></label>
+          <label><input type="radio" name="period" value="month"><span>Month</span></label>
+        </fieldset>
+      </header>
+      <p id="likely" class="quiet"><span></span></p>
+      <svg id="chart" tabindex="0" role="img" aria-label="Spending by age; the selected age is written above"></svg>
+      <div id="legend">
+        <span><i class="key median"></i>median</span>
+        <span><i class="key inner"></i>middle 50%</span>
+        <span><i class="key outer"></i>middle 90%</span>
+        <span id="floorkey"></span>
+        <button id="whole" class="text" hidden>Zoom out</button>
+      </div>
+      <footer>
+        <div>
+          <p id="below"></p>
+          <p id="savings"></p>
+        </div>
+        <button id="gear" class="icon" aria-label="Settings"></button>
+      </footer>
+    </section>
+    <section id="choices"></section>
+  </main>
+  <main id="settings" hidden>
+    <header>
+      <button id="back" class="icon" aria-label="Back"></button>
+      <h1>Settings</h1>
+      <output id="outcome"></output>
+    </header>
+    <div id="sections"></div>
+  </main>
+</div>
+<div id="shade" hidden>
+  <div id="help" role="dialog" aria-modal="true" aria-labelledby="topic">
+    <h2 id="topic"></h2>
+    <div id="text"></div>
+    <button class="text">Got it</button>
+  </div>
+</div>
+<noscript>Fajrant needs JavaScript.</noscript>
+</body>
+</html>
