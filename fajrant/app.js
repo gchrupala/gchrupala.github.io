@@ -56,7 +56,7 @@ const updaters = [];
 
 function setInputs(next) {
   inputs = next;
-  store.set("changes", m.changesFrom(inputs));
+  store.set("changes", m.settingsOf(inputs));
   calculate();
   update();
 }
@@ -241,7 +241,7 @@ const draw = chart($("#chart"), {
 
 function updateResults() {
   $("#busy").classList.toggle("on", exactShown < wanted);
-  $("#example").hidden = Object.keys(m.changesFrom(inputs)).length > 0;
+  $("#example").hidden = !m.isExample(inputs);
   if (!result) return;
   const per = monthly ? 12 : 1, money = monthly ? m.euros : m.k;
   const rows = result.spending.map((r) => (
@@ -350,10 +350,10 @@ function takeLink() {
   history.replaceState(null, "", location.pathname + location.search);
   const linked = m.fromLink(text);
   if (!linked) return alert("This link has no figures that Fajrant can read.");
-  const mine = Object.keys(m.changesFrom(inputs)).length > 0;
+  const mine = !m.isExample(inputs);
   if (!mine || confirm("Replace the figures in this browser with those from the link?")) {
     inputs = linked;
-    store.set("changes", m.changesFrom(inputs));
+    store.set("changes", m.settingsOf(inputs));
   }
 }
 

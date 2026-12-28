@@ -11,7 +11,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export function withDefaults(changes) {
   const inputs = structuredClone(DEFAULTS);
   for (const [key, value] of Object.entries(changes ?? {})) {
-    if (!Object.hasOwn(DEFAULTS, key) || typeof value !== typeof DEFAULTS[key] || Array.isArray(DEFAULTS[key])) continue;
+    if (!Object.hasOwn(DEFAULTS, key) || OURS.includes(key) || typeof value !== typeof DEFAULTS[key]) continue;
     if (["born", "mortgage_end"].includes(key) && !/^\d{4}-(0[1-9]|1[0-2])$/.test(value)) continue;
     if (key === "box3_regime" && !["law", "deemed"].includes(value)) continue;
     if (typeof value === "number" && !Number.isFinite(value)) continue;
@@ -20,9 +20,17 @@ export function withDefaults(changes) {
   return inputs;
 }
 
-/** Only what differs, so new defaults still reach untouched settings. */
-export const changesFrom = (inputs) =>
-  Object.fromEntries(Object.entries(inputs).filter(([key, value]) => !same(value, DEFAULTS[key])));
+/** Assumptions of the app rather than settings: they are not saved, so updates to them arrive. */
+const OURS = ["abp_equity_beta", "lijfrente_fee", "spending_tilt", "safe_rate", "market_caps", "n_paths", "seed"];
+
+export const isExample = (inputs) => same(inputs, DEFAULTS);
+
+/**
+ * Everything the user can set, to save or to put in a link. Also what equals the example, or it would
+ * change along when the example does. Nothing if it is all the example.
+ */
+export const settingsOf = (inputs) =>
+  isExample(inputs) ? {} : Object.fromEntries(Object.entries(inputs).filter(([key]) => !OURS.includes(key)));
 
 /** One setting changed. Choices tied to the AOW age stay possible when it moves. */
 export function withSetting(inputs, key, value) {
@@ -59,7 +67,7 @@ export function toEngine(inputs, now = thisMonth()) {
 
 /** Text for a link that carries the settings; it stays behind the #, which browsers don't send. */
 export const toLink = (inputs) =>
-  btoa(JSON.stringify(changesFrom(inputs))).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+  btoa(JSON.stringify(settingsOf(inputs))).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 
 export function fromLink(text) {
   try {
