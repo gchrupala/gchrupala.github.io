@@ -3,6 +3,7 @@
 import { chart, isZoomed, WHOLE } from "./chart.js";
 import HELP from "./help.js";
 import * as m from "./model.js";
+import * as sync from "./sync.js";
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -43,22 +44,33 @@ const store = {
     try { return JSON.parse(localStorage.getItem(`fajrant.${key}`)); } catch { return null; }
   },
   set(key, value) {
-    try { localStorage.setItem(`fajrant.${key}`, JSON.stringify(value)); } catch { /* private mode */ }
+    try {
+      if (value === null) localStorage.removeItem(`fajrant.${key}`);
+      else localStorage.setItem(`fajrant.${key}`, JSON.stringify(value));
+    } catch { /* private mode */ }
   },
 };
 
 let inputs = m.withDefaults(store.get("changes"));
+/** When each setting was changed, for the sync. */
+let times = store.get("times") ?? (m.isExample(inputs) ? {} : m.stamped({}, inputs, inputs, 1));
 let monthly = store.get("monthly") === true;
 let result = null; // the last summary shown
 let selected = null; // a picked age, as an index
 let view = WHOLE;
 const updaters = [];
 
-function setInputs(next) {
-  inputs = next;
+function keep(next, nextTimes) {
+  [inputs, times] = [next, nextTimes];
   store.set("changes", m.settingsOf(inputs));
+  store.set("times", times);
+}
+/** A change made here. `all` marks every setting as changed: a reset, or figures from a link. */
+function setInputs(next, all = false) {
+  keep(next, m.stamped(times, inputs, next, Date.now(), all));
   calculate();
   update();
+  syncSoon();
 }
 const set = (key, value) => setInputs(m.withSetting(inputs, key, value));
 const update = () => updaters.forEach((f) => f());
@@ -89,7 +101,7 @@ function show(id, summary) {
   shown = id;
   if (summary.error) $("#results .error").textContent = summary.error;
   else result = summary;
-  document.querySelectorAll(".error").forEach((e) => { e.hidden = !summary.error; e.textContent = summary.error ?? ""; });
+  document.querySelectorAll("p.error").forEach((e) => { e.hidden = !summary.error; e.textContent = summary.error ?? ""; });
   update();
 }
 const rough = runner(250, 0, ({ id, summary }) => { if (id > shown) show(id, summary); });
@@ -275,10 +287,16 @@ function split() {
 }
 
 function buildSettings() {
+  const where = h("small");
+  updaters.push(() => {
+    where.textContent = "Amounts are in today's euros. " + (connection
+      ? `Your figures are in this browser and in ${place()} on GitHub.`
+      : "Your figures stay in this browser: they are not sent anywhere.");
+  });
   const ends = h("div", { id: "end" },
-    h("small", {}, "Amounts are in today's euros. Your figures stay in this browser: they are not sent anywhere."),
+    where,
     confirmed("Copy a link with my figures", "The link contains your figures. Keep it to yourself.", "Copy", copyLink),
-    confirmed("Reset everything", "Back to the example figures?", "Reset", () => setInputs(m.withDefaults())),
+    confirmed("Reset everything", () => `Back to the example figures${connection ? ", also on your other devices" : ""}?`, "Reset", () => setInputs(m.withDefaults(), true)),
     h("small", {}, "An estimate, not advice. Based on MSCI and Ken French returns, Eurostat inflation and the Jordà-Schularick-Taylor " +
       "Macrohistory Database."));
   $("#sections").append(
@@ -315,17 +333,19 @@ function buildSettings() {
         () => `${m.euros(inputs.floor / 12)} a month after tax.`),
       simple("risk_aversion", "Caution", [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8], m.number,
         () => [...split(), `To you, an even chance of €40k or €80k a year is worth ${m.k(m.worth(inputs.risk_aversion))} for certain.`].join("\n"))),
+    section("Sync between devices", syncCard()),
     ends);
 }
 
 /** A button that asks once more, in place. */
 function confirmed(text, question, yes, action) {
-  const ask = h("div", { hidden: true }, h("small", {}, question),
+  const small = h("small");
+  const ask = h("div", { hidden: true }, small,
     h("div", { class: "row" },
       h("button", { class: "text", type: "button", onclick: async () => { const said = await action(); close(said); } }, yes),
       h("button", { class: "text", type: "button", onclick: () => close() }, "Cancel")));
   ask.querySelector(".row").style.justifyContent = "flex-start";
-  const button = h("button", { class: "text", type: "button", onclick: () => { [button.hidden, ask.hidden] = [true, false]; ask.scrollIntoView({ block: "nearest" }); } }, text);
+  const button = h("button", { class: "text", type: "button", onclick: () => { small.textContent = typeof question === "string" ? question : question(); [button.hidden, ask.hidden] = [true, false]; ask.scrollIntoView({ block: "nearest" }); } }, text);
   const close = (said) => {
     [button.hidden, ask.hidden] = [false, true];
     button.textContent = said ?? text;
@@ -352,9 +372,124 @@ function takeLink() {
   if (!linked) return alert("This link has no figures that Fajrant can read.");
   const mine = !m.isExample(inputs);
   if (!mine || confirm("Replace the figures in this browser with those from the link?")) {
-    inputs = linked;
-    store.set("changes", m.settingsOf(inputs));
+    keep(linked, m.stamped(times, inputs, linked, Date.now(), true));
   }
+}
+
+// --- Sync with GitHub ------------------------------------------------------------------
+
+const SYNC_DELAY = 30_000; // after a change, for more to come
+const PROBLEMS = {
+  repo: "Write the repository as owner/name.",
+  person: "Fill in a name.",
+  token: "Paste a token.",
+  auth: "GitHub refused the token. It may have expired: make a new one and connect again.",
+  forbidden: "The token may not write to this repository. It needs Contents: Read and write.",
+  notFound: "There is no such repository, or the token has no access to it.",
+  public: "This repository is public. Your figures only go to a private one.",
+  conflict: "The file was changed at the same moment. The next sync tries again.",
+  badFile: "The file in the repository is not one of Fajrant. It was left alone.",
+  network: "GitHub can't be reached. The next sync tries again.",
+  bad: "The sync failed. The next one tries again.",
+};
+
+/** { repo, person, token, at, error }: on this device only, never in a link or in the file. */
+let connection = store.get("sync");
+if (!(connection?.repo && connection.person && connection.token)) connection = null;
+let syncing = false, syncAgain = false, waiting = false, syncTimer;
+const place = () => `${connection.repo}/${sync.pathFor(connection.person)}`;
+
+function syncSoon() {
+  clearTimeout(syncTimer);
+  waiting = Boolean(connection);
+  if (waiting) syncTimer = setTimeout(syncNow, SYNC_DELAY);
+}
+
+async function syncNow() {
+  clearTimeout(syncTimer);
+  waiting = false;
+  const current = connection;
+  if (!current) return;
+  if (syncing) { syncAgain = true; return; }
+  syncing = true;
+  update();
+  let outcome;
+  try {
+    await sync.syncOnce({
+      remote: sync.gitHubRemote(current),
+      getLocal: () => m.toShare(inputs, times),
+      apply: (merged) => { if (connection === current) { keep(m.withDefaults(merged.settings), merged.times); calculate(); } },
+    });
+    outcome = { at: Date.now(), error: null };
+  } catch (e) {
+    outcome = { error: e.kind ?? "bad" };
+  }
+  syncing = false;
+  if (connection === current) store.set("sync", connection = { ...current, ...outcome });
+  update();
+  if (syncAgain) { syncAgain = false; syncSoon(); }
+}
+
+function syncCard() {
+  // Another app's connection in this browser saves making a token.
+  const [app, other] = Object.entries(sync.OTHER_APPS).map(([key, name]) => {
+    try { return [name, JSON.parse(localStorage.getItem(key))]; } catch { return [name, null]; }
+  }).find(([, c]) => c?.repo && c.token) ?? [];
+  const field = (text, value, attributes = {}) => {
+    const id = `c${ids++}`;
+    const input = h("input", { id, value, autocomplete: "off", autocapitalize: "off", spellcheck: "false", ...attributes });
+    return [input, h("div", { class: "wide" }, label(text, id), h("div", { class: "field" }, input))];
+  };
+  const [repo, repoRow] = field("Repository", other?.repo ?? sync.DEFAULT_REPO);
+  const [person, personRow] = field("Name", other?.person ?? "", { placeholder: "your folder in the repository" });
+  const [token, tokenRow] = field("Token", other?.token ?? "", { type: "password", placeholder: "github_pat_…" });
+  const problem = h("small", { class: "error", role: "status" });
+  const connect = h("button", { class: "main" }, "Connect");
+  const form = h("form", {
+    novalidate: true,
+    onsubmit: async (e) => {
+      e.preventDefault();
+      const wanted = { repo: sync.parseRepo(repo.value), person: sync.parsePerson(person.value), token: token.value.trim() };
+      const missing = ["repo", "person", "token"].find((key) => !wanted[key]);
+      problem.textContent = missing ? PROBLEMS[missing] : "";
+      if (missing) return;
+      connect.disabled = true;
+      try {
+        await sync.gitHubRemote(wanted).check();
+        store.set("sync", connection = { ...wanted, at: null, error: null });
+        syncNow();
+      } catch (error) {
+        problem.textContent = PROBLEMS[error.kind] ?? PROBLEMS.bad;
+      }
+      connect.disabled = false;
+    },
+  },
+    h("small", {}, "Keeps your figures the same on all your devices, through a private GitHub repository. " +
+      "Everyone with access to that repository can read them."),
+    other
+      ? h("small", {}, `The connection of ${app} on this device is filled in: just tap Connect.`)
+      : h("small", {}, "You need a ", h("a", { target: "_blank", rel: "noopener", href: "https://github.com/settings/personal-access-tokens/new?" +
+          "name=Fajrant&description=Fajrant+sync&expires_in=366&contents=write" }, "token"), " for that repository only, with Contents: Read and write."),
+    repoRow, personRow, tokenRow, h("div", { class: "actions" }, connect), problem);
+
+  const state = h("small", { role: "status" });
+  const now = h("button", { class: "text", type: "button", onclick: syncNow }, "Sync now");
+  const connected = h("div", {}, state, h("div", { class: "actions" }, now),
+    confirmed("Disconnect", "This device stops syncing. The figures stay here and in the repository.", "Disconnect", () => {
+      store.set("sync", connection = null);
+      update();
+    }));
+  form.style.display = connected.style.display = "grid";
+  form.style.gap = "10px";
+  updaters.push(() => {
+    [form.hidden, connected.hidden] = [Boolean(connection), !connection];
+    if (!connection) return;
+    now.disabled = syncing;
+    state.classList.toggle("error", Boolean(connection.error) && !syncing);
+    state.textContent = `${place()}\n` + (syncing ? "Syncing…" : connection.error ? PROBLEMS[connection.error] ?? PROBLEMS.bad
+      : connection.at ? `Last sync: ${new Date(connection.at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}` : "");
+  });
+  return h("div", {}, form, connected);
 }
 
 // --- Screens, in the browser's history so that Back works ---------------------------
@@ -384,7 +519,7 @@ function render() {
 addEventListener("popstate", render);
 addEventListener("scroll", () => { if (!$("#settings").hidden) scrolled = scrollY; }, { passive: true });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#shade").hidden) history.back(); });
-addEventListener("hashchange", () => { takeLink(); calculate(); update(); });
+addEventListener("hashchange", () => { takeLink(); calculate(); update(); syncSoon(); });
 
 takeLink();
 buildChoices();
@@ -404,6 +539,14 @@ for (const radio of document.querySelectorAll("#period input")) {
 calculate();
 update();
 render();
+syncNow();
+addEventListener("online", syncNow);
+// Leaving with a change that waits: send it. Coming back: something may have changed elsewhere.
+let left = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) left = Date.now();
+  if (document.hidden ? waiting : Date.now() - left > SYNC_DELAY) syncNow();
+});
 
 // Works offline, and shows a new version right away if it arrives while the page is opening.
 if ("serviceWorker" in navigator) {

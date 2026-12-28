@@ -23,6 +23,9 @@ export function withDefaults(changes) {
 /** Assumptions of the app rather than settings: they are not saved, so updates to them arrive. */
 const OURS = ["abp_equity_beta", "lijfrente_fee", "spending_tilt", "safe_rate", "market_caps", "n_paths", "seed"];
 
+/** What the user can set. */
+export const SETTINGS = Object.keys(DEFAULTS).filter((key) => !OURS.includes(key));
+
 export const isExample = (inputs) => same(inputs, DEFAULTS);
 
 /**
@@ -30,7 +33,19 @@ export const isExample = (inputs) => same(inputs, DEFAULTS);
  * change along when the example does. Nothing if it is all the example.
  */
 export const settingsOf = (inputs) =>
-  isExample(inputs) ? {} : Object.fromEntries(Object.entries(inputs).filter(([key]) => !OURS.includes(key)));
+  isExample(inputs) ? {} : pick(inputs, SETTINGS);
+
+const pick = (o, keys) => Object.fromEntries(keys.map((key) => [key, o[key]]));
+
+/** When each setting was changed: `now` for those that differ (or `all`). 1: kept from before, or never touched. */
+export const stamped = (times, before, after, now, all = false) =>
+  Object.fromEntries(SETTINGS.map((key) => [key, all || !same(before[key], after[key]) ? now : (times[key] ?? 1)]));
+
+/** For sync.js. Without times nothing was ever changed here, and there is nothing to share. */
+export const toShare = (inputs, times) => {
+  const keys = SETTINGS.filter((key) => key in times);
+  return { settings: pick(inputs, keys), times: pick(times, keys) };
+};
 
 /** One setting changed. Choices tied to the AOW age stay possible when it moves. */
 export function withSetting(inputs, key, value) {
@@ -57,6 +72,7 @@ export function toEngine(inputs, now = thisMonth()) {
   const left = Math.max(yearsBetween(now, parseMonth(inputs.mortgage_end)), 0);
   return {
     ...inputs,
+    stop_age: Math.min(inputs.stop_age, inputs.aow_age), // changed on two devices, they can clash
     start_year: Math.floor((months(now) + 6) / 12), // the year most of the first 12 months fall in
     age: age(inputs, now),
     woz: share * inputs.home_woz,

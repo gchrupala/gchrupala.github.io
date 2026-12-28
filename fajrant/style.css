@@ -102,6 +102,12 @@ input.switch { appearance: none; -webkit-appearance: none; flex: none; position:
 input.switch::before { content: ""; position: absolute; left: 5px; top: 5px; width: 20px; height: 20px; border-radius: 50%; background: var(--edge); transition: transform .15s; }
 input.switch:checked { background: var(--blue); }
 input.switch:checked::before { background: var(--on-blue); transform: translateX(20px); }
+.wide .field input { width: 100%; text-align: left; }
+.wide .field { margin-top: 4px; }
+.actions { display: flex; gap: 20px; align-items: center; }
+.main { background: var(--blue); color: var(--on-blue); border-radius: 20px; padding: 0 20px; min-height: 40px; font-weight: 500; }
+button:disabled { opacity: .5; cursor: default; }
+.card a, small a { color: var(--blue); }
 #end { padding: 0 16px; }
 #end button { display: block; min-height: 40px; }
 
