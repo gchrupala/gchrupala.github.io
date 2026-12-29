@@ -5,6 +5,11 @@ export default {
     "It comes from 2,000 possible futures based on past markets. The big number is the median: half of the futures are better, half worse. In 90% of them you land in the light band.",
     "Tap or drag over the chart to see another age. Pinch to zoom, or use the scroll wheel.",
   ],
+  "Average over retirement": [
+    "What you could spend on average from the day you stop working until 100, after tax and mortgage payments. It is worked out for each of the 2,000 futures, and this is the middle one. It stays the same whichever age you pick on the chart.",
+    "Later years count for less, by the chance that you are still alive then: about 3 in 4 people of 65 reach 80, and 1 in 3 reach 90. That is for men and women together, at the death rates of 2025 (CBS). People will probably live longer than that.",
+    "Use it to compare plans that differ in timing, such as an earlier ABP. An average hides bad years, so look at the band and the chance of falling below your minimum too.",
+  ],
   "Stop working at": [
     "From this age you no longer earn or save, and live on your savings and pensions.",
     "Later means more savings, a higher ABP and fewer years to pay for, so more to spend a year.",

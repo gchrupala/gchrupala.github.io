@@ -303,6 +303,7 @@ function updateResults() {
   $("#when").textContent = `Spending at ${m.shortAge(row.age)}`;
   $("#amount").textContent = money(row.p50);
   $("#likely span").textContent = `90% chance of ${money(row.p5)} to ${money(row.p95)}`;
+  $("#average span").textContent = `Average over retirement: ${money(result.average_spending / per)}`;
   $("#floorkey").textContent = `- - ${money(floor)}`;
   $("#floorkey").hidden = isZoomed(view); // makes room for the button
   $("#whole").hidden = !isZoomed(view);
@@ -569,6 +570,7 @@ buildChoices();
 buildSettings();
 updaters.push(updateResults);
 $("#likely").append(aboutButton("Spending"));
+$("#average").append(aboutButton("Average over retirement"));
 $("#back").append(icon("back"));
 $("#gear").append(icon("gear"));
 for (const button of document.querySelectorAll(".lock")) {

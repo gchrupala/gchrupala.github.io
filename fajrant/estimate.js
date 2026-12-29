@@ -22,6 +22,7 @@ export function estimate(rough, known) {
   return {
     ...rough,
     spending,
+    average_spending: rough.average_spending * ratio(known.full.average_spending, known.rough.average_spending),
     savings_at_stop: rough.savings_at_stop * ratio(known.full.savings_at_stop, known.rough.savings_at_stop),
     below_floor: shifted("below_floor"),
     etf_share_now: shifted("etf_share_now"),

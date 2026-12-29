@@ -36,7 +36,7 @@ small { display: block; font-size: .8rem; white-space: pre-line; }
 #results { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0;
   background: var(--surface); border-bottom: 1px solid var(--line); padding: 8px 16px 4px; padding-top: max(8px, env(safe-area-inset-top)); }
 #results header, #results footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-#when, #below, #savings, #likely { font-size: .875rem; }
+#when, #below, #savings, #likely, #average { font-size: .875rem; }
 #when { color: var(--quiet); }
 #amount { font-size: 2.1rem; line-height: 1.15; transition: color .15s; }
 .estimate #amount { color: var(--quiet); transition-delay: .15s; } /* the exact amount is on its way */
