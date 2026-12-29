@@ -223,11 +223,12 @@ function amount(key, text, hint, { format = m.exact, factor = 1, max = 1e8 } = {
 }
 
 /** One of a few `options`: [value, text]. */
-function choice(key, text, options) {
+function choice(key, text, options, hint) {
   const id = `c${ids++}`;
   const select = h("select", { id, onchange: () => set(key, select.value) }, ...options.map(([value, name]) => h("option", { value }, name)));
-  updaters.push(() => { select.value = inputs[key]; });
-  return h("div", { class: "row" }, label(text, id), h("div", { class: "field" }, lockable(select)));
+  const small = h("small");
+  updaters.push(() => { select.value = inputs[key]; small.textContent = hint(); });
+  return h("div", {}, h("div", { class: "row" }, label(text, id), h("div", { class: "field" }, lockable(select))), small);
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -355,7 +356,8 @@ function buildSettings() {
     h("p", { class: "error", role: "alert", hidden: true }),
     section("You",
       monthField("born", "Born", -90, -18),
-      choice("sex", "Sex", [["unset", "Not set"], ["man", "Man"], ["woman", "Woman"]]),
+      choice("sex", "Sex", [["unset", "Not set"], ["man", "Man"], ["woman", "Woman"]],
+        () => (result ? `Your savings last until you are ${m.number(result.plan_until)}.` : "")),
       amount("salary", "Gross salary a year", "With holiday allowance and end-of-year bonus."),
       amount("portfolio", "Investments", "Your ETF portfolio today, with cash waiting to be invested.")),
     section("Pensions, gross a year",

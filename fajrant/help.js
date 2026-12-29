@@ -1,17 +1,18 @@
 /** What the options mean and do, by label. Must agree with the engine (engine/src/app.rs, planner.rs). */
 export default {
   "Spending": [
-    "What you could spend after tax and mortgage payments, pensions included, in today's euros. The plan aims to use up your savings by age 100.",
+    "What you could spend after tax and mortgage payments, pensions included, in today's euros. The plan makes your savings last until an age that only 1 in 20 people like you outlive, usually 96 to 98. The chart ends there. If you live longer, your pensions go on.",
     "It comes from 2,000 possible futures based on past markets. The big number is the median: half of the futures are better, half worse. In 90% of them you land in the light band.",
     "Tap or drag over the chart to see another age. Pinch to zoom, or use the scroll wheel.",
   ],
   "Average over retirement": [
-    "What you could spend on average from the day you stop working until 100, after tax and mortgage payments. It is worked out for each of the 2,000 futures, and this is the middle one. It stays the same whichever age you pick on the chart.",
+    "What you could spend on average from the day you stop working until the end of the plan, after tax and mortgage payments. It is worked out for each of the 2,000 futures, and this is the middle one. It stays the same whichever age you pick on the chart.",
     "Later years count for less, by the chance that you are still alive then: of people who are 65, about 71% of men and 78% of women reach 80, and 28% and 38% reach 90. Those are the death rates of 2025 (CBS) for the sex in the settings, or for both together. People will probably live longer than that.",
     "Use it to compare plans that differ in timing, such as an earlier ABP. An average hides bad years, so look at the band and the chance of falling below your minimum too.",
   ],
   "Sex": [
-    "Women live longer on average, so their later years count for more in the average over retirement. That is all it is used for: the plan itself and the chart stay the same.",
+    "Women live longer on average, so their savings have to last longer, and their later years count for more in the average over retirement.",
+    "Your savings last until the age that 1 in 20 people of your age and sex outlive. Planning only for your life expectancy would leave about half of people without savings at the end.",
     "Not set: the average of men and women together.",
   ],
   "Stop working at": [
