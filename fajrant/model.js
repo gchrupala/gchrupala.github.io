@@ -8,6 +8,9 @@ export const LIJFRENTE_MAX = 1e6;
 /** Stop working, or start ABP, at the AOW age, whatever that is: above any age. */
 export const AT_AOW = 999;
 
+/** Already stopped working, or already getting ABP: below any age. */
+export const ALREADY = 0;
+
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 /** `changes` that are settings of the right type, on top of the defaults. */
@@ -61,6 +64,11 @@ export const thisMonth = (date = new Date()) => ({ year: date.getFullYear(), mon
 export const yearsBetween = (from, to) => (months(to) - months(from)) / 12;
 export const age = (inputs, now = thisMonth()) => yearsBetween(parseMonth(inputs.born), now);
 
+/** Past the AOW age there is no more work, and every pension is paid. */
+export const pastAow = (inputs, now) => age(inputs, now) >= inputs.aow_age;
+export const stopped = (inputs, now) => pastAow(inputs, now) || inputs.stop_age <= age(inputs, now);
+export const getsAbp = (inputs, now) => pastAow(inputs, now) || inputs.abp_start === ALREADY;
+
 /** The engine's inputs (engine/src/app.rs) for a plan that starts `now`. */
 export function toEngine(inputs, now = thisMonth()) {
   const share = inputs.own_home ? inputs.home_share : 0;
@@ -69,7 +77,8 @@ export function toEngine(inputs, now = thisMonth()) {
     ...inputs,
     // Choices don't change when the AOW age moves, so moving it back restores everything.
     stop_age: Math.min(inputs.stop_age, inputs.aow_age),
-    abp_start: Math.min(inputs.abp_start, inputs.aow_age),
+    abp_start: Math.max(Math.min(inputs.abp_start, inputs.aow_age), 60),
+    abp_received: getsAbp(inputs, now),
     start_year: Math.floor((months(now) + 6) / 12), // the year most of the first 12 months fall in
     age: age(inputs, now),
     woz: share * inputs.home_woz,

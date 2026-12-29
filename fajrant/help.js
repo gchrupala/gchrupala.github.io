@@ -1,7 +1,7 @@
 /** What the options mean and do, by label. Must agree with the engine (engine/src/app.rs, planner.rs). */
 export default {
   "Spending": [
-    "What you could spend after tax and mortgage payments, pensions included, in today's euros. The plan makes your savings last until an age that only 1 in 20 people like you outlive, usually 96 to 98. The chart ends there. If you live longer, your pensions go on.",
+    "What you could spend after tax and mortgage payments, pensions included, in today's euros. The plan makes your savings last until an age that only 1 in 20 people like you outlive, for most people 96 to 98. The chart ends there. If you live longer, your pensions go on.",
     "It comes from 2,000 possible futures based on past markets. The big number is the median: half of the futures are better, half worse. In 90% of them you land in the light band.",
     "Tap or drag over the chart to see another age. Pinch to zoom, or use the scroll wheel.",
   ],
@@ -16,11 +16,11 @@ export default {
     "Not set: the average of men and women together.",
   ],
   "Stop working at": [
-    "From this age you no longer earn or save, and live on your savings and pensions.",
+    "From this age you no longer earn or save, and live on your savings and pensions. Choose \"now\" if you have stopped already. Past the AOW age the plan takes that for granted.",
     "Later means more savings, a higher ABP and fewer years to pay for, so more to spend a year.",
   ],
   "ABP from": [
-    "The age your ABP pension starts. It can be before or after you stop working.",
+    "The age your ABP pension starts. It can be before or after you stop working. If you get it already, choose \"already paid\" and fill in what you get in the settings.",
     "Each year before the AOW age lowers it by about 7%, for life. Starting early leaves more of your savings invested; starting late gives more income that lasts as long as you live.",
   ],
   "Leverage": [

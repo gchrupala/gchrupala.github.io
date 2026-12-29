@@ -154,24 +154,24 @@ const label = (text, id) =>
 
 let ids = 0;
 
-/** A control that the padlock turns off. */
-function lockable(control) {
+/** A control that the padlock turns off, or `unused`, when it makes no difference. */
+function lockable(control, unused = () => false) {
   const box = h("span", { class: "lockable" }, control);
   // Trying to change it then: show why nothing happens.
   box.addEventListener("click", () => {
     if (locked) document.querySelectorAll(".lock").forEach((b) => b.classList.toggle("nudge", b.checkVisibility()));
   });
-  updaters.push(() => { control.disabled = locked; });
+  updaters.push(() => { control.disabled = locked || unused(); });
   return box;
 }
 
 /** A slider over fixed values. A stored value in between is shown as it is until the slider moves. */
-function slider(text, { options, value, format, change, hint }) {
+function slider(text, { options, value, format, change, hint, unused = () => false }) {
   const id = `c${ids++}`;
   const output = h("output", { for: id });
   const small = hint && h("small");
   const input = h("input", { type: "range", id, min: 0, step: 1, oninput: () => change(options()[input.valueAsNumber]) });
-  const element = h("div", {}, h("div", { class: "row" }, label(text, id), output), lockable(input), small);
+  const element = h("div", {}, h("div", { class: "row" }, label(text, id), output), lockable(input, unused), small);
   updaters.push(() => {
     const all = options(), now = value();
     element.hidden = all.length < 2;
@@ -187,8 +187,8 @@ function slider(text, { options, value, format, change, hint }) {
   return element;
 }
 
-const simple = (key, text, options, format, hint) =>
-  slider(text, { options: () => options, value: () => inputs[key], format, change: (x) => set(key, x), hint });
+const simple = (key, text, options, format, hint, unused) =>
+  slider(text, { unused, options: () => (typeof options === "function" ? options() : options), value: () => inputs[key], format, change: (x) => set(key, x), hint });
 
 function switcher(text, get, change) {
   const id = `c${ids++}`;
@@ -272,20 +272,26 @@ const section = (title, ...rows) => h("section", {}, h("h2", {}, title), h("div"
 // --- The plan ------------------------------------------------------------------
 
 function buildChoices() {
-  const age = (key, text, from) => slider(text, {
-    options: () => [...m.range(from(), inputs.aow_age, 0.5).filter((x) => x < inputs.aow_age), m.AT_AOW],
-    value: () => (inputs[key] >= inputs.aow_age ? m.AT_AOW : inputs[key]),
-    format: (x) => m.number(Math.min(x, inputs.aow_age)), change: (x) => set(key, x) });
+  // Ages still to come, after "already" if that can be; nothing to choose past the AOW age.
+  const age = (key, text, from, already, value) => slider(text, {
+    options: () => (m.pastAow(inputs) ? [] : [
+      ...(m.age(inputs) >= from ? [m.ALREADY] : []),
+      ...m.range(Math.max(from, Math.floor(m.age(inputs)) + 1), inputs.aow_age, 0.5).filter((x) => x < inputs.aow_age), m.AT_AOW]),
+    value: () => (inputs[key] >= inputs.aow_age ? m.AT_AOW : value()),
+    format: (x) => (x === m.ALREADY ? already : m.number(Math.min(x, inputs.aow_age))), change: (x) => set(key, x) });
+  const working = (values) => () => (m.pastAow(inputs) ? [] : values());
+  const unused = () => m.stopped(inputs);
   const room = () => result?.lijfrente_room ?? 13_000; // until the first result
   $("#choices").append(
-    age("stop_age", "Stop working at", () => Math.floor(m.age(inputs)) + 1),
-    age("abp_start", "ABP from", () => 60),
+    age("stop_age", "Stop working at", 0, "now", () => (m.stopped(inputs) ? m.ALREADY : inputs.stop_age)),
+    age("abp_start", "ABP from", 60, "already paid", () => inputs.abp_start),
     simple("leverage", "Leverage", m.range(20, 33).map((x) => x / 20), (x) => `${m.number(x)}x`),
-    simple("savings_per_month", "Savings per month", m.range(0, 5000, 100), m.exact),
+    simple("savings_per_month", "Savings per month", working(() => m.range(0, 5000, 100)), m.exact, null, unused),
     simple("equity_shift", "Future stock returns", m.range(-8, 4).map((x) => x / 200),
       (x) => (x === 0 ? "as in the past" : `${m.number(Math.abs(x) * 100)}%/yr ${x > 0 ? "higher" : "lower"}`)),
     slider("Lijfrente per year", {
-      options: () => [...m.range(0, 35_000, 1000).filter((x) => x < room()), m.LIJFRENTE_MAX],
+      unused,
+      options: working(() => [...m.range(0, 35_000, 1000).filter((x) => x < room()), m.LIJFRENTE_MAX]),
       value: () => (inputs.lijfrente_per_year >= room() ? m.LIJFRENTE_MAX : inputs.lijfrente_per_year),
       format: (x) => (x < m.LIJFRENTE_MAX ? m.exact(x) : result ? `max, ${m.exact(Math.floor(room()))}` : "max"),
       change: (x) => set("lijfrente_per_year", x),
@@ -298,6 +304,11 @@ const draw = chart($("#chart"), {
   view: (next) => { view = next; updateResults(); },
 });
 
+/** Whether the spending shown starts today, without a time of work before it. */
+const startsNow = () => result.spending[0].age === result.savings[0].age;
+/** "at 60" for a row of the spending. Someone of 75 years and 4 months now is "now", then "at 76". */
+const when = (i) => (!startsNow() ? `at ${m.shortAge(result.spending[i].age)}` : i === 0 ? "now" : `at ${Math.floor(result.spending[i].age + 1e-6)}`);
+
 function updateResults() {
   const waiting = shown < wanted || !exact;
   $("#busy").classList.toggle("on", waiting);
@@ -309,7 +320,7 @@ function updateResults() {
     { age: r.age, p5: r.p5 / per, p25: r.p25 / per, p50: r.p50 / per, p75: r.p75 / per, p95: r.p95 / per }));
   if (selected !== null) selected = Math.min(selected, rows.length - 1);
   const row = rows[selected ?? 0], floor = inputs.floor / per;
-  $("#when").textContent = `Spending at ${m.shortAge(row.age)}`;
+  $("#when").textContent = `Spending ${when(selected ?? 0)}`;
   $("#amount").textContent = money(row.p50);
   $("#likely span").textContent = `90% chance of ${money(row.p5)} to ${money(row.p95)}`;
   $("#average span").textContent = `Average over retirement: ${money(result.average_spending / per)}`;
@@ -317,8 +328,8 @@ function updateResults() {
   $("#floorkey").hidden = isZoomed(view); // makes room for the button
   $("#whole").hidden = !isZoomed(view);
   $("#below").textContent = `Ever under ${money(floor)}: ${m.percent(result.below_floor)} chance`;
-  $("#savings").textContent = `Savings when stopping: ${m.k(result.savings_at_stop)}`;
-  $("#outcome").textContent = `${money(rows[0].p50)}${monthly ? "/mo" : "/yr"} at ${m.shortAge(rows[0].age)}`;
+  $("#savings").textContent = `Savings ${startsNow() ? "now" : "when stopping"}: ${m.k(result.savings_at_stop)}`;
+  $("#outcome").textContent = `${money(rows[0].p50)}${monthly ? "/mo" : "/yr"} ${when(0)}`;
   draw({ rows, floor, selected, view });
 }
 
@@ -333,7 +344,7 @@ function split() {
     return [`${when}: ${etfs}% stock ETFs, ${100 - etfs}% safe`];
   };
   return [...line("Savings now", result.etf_share_now),
-          ...line(`At ${m.shortAge(result.spending[0].age)}, typically`, result.etf_share_at_stop)];
+          ...(startsNow() ? [] : line(`At ${m.shortAge(result.spending[0].age)}, typically`, result.etf_share_at_stop))];
 }
 
 function buildSettings() {
@@ -355,18 +366,20 @@ function buildSettings() {
   $("#sections").append(
     h("p", { class: "error", role: "alert", hidden: true }),
     section("You",
-      monthField("born", "Born", -90, -18),
+      monthField("born", "Born", -105, -18),
       choice("sex", "Sex", [["unset", "Not set"], ["man", "Man"], ["woman", "Woman"]],
         () => (result ? `Your savings last until you are ${m.number(result.plan_until)}.` : "")),
-      amount("salary", "Gross salary a year", "With holiday allowance and end-of-year bonus."),
+      only(() => !m.stopped(inputs), amount("salary", "Gross salary a year", "With holiday allowance and end-of-year bonus.")),
       amount("portfolio", "Investments", "Your ETF portfolio today, with cash waiting to be invested.")),
     section("Pensions, gross a year",
-      simple("aow_age", "AOW starts at", m.range(268, 280).map((x) => x / 4), m.yearsAndMonths),
-      amount("aow", "AOW", "Your expected AOW, with holiday allowance. See mijnpensioenoverzicht.nl."),
-      amount("abp_built_up", "ABP so far", "If you stop building up now. See mijnpensioenoverzicht.nl."),
-      amount("abp_to_reach", "ABP if you keep working", "If you work until the AOW age. See mijnpensioenoverzicht.nl."),
-      amount("factor_a", "Factor A", "See your yearly pension statement (UPO)."),
-      amount("lijfrente_balance", "Lijfrente balance", "What is in your lijfrente account today.")),
+      simple("aow_age", "AOW starts at", () => (m.age(inputs) < 70 ? m.range(268, 280).map((x) => x / 4) : []), m.yearsAndMonths),
+      amount("aow", "AOW", "What you expect, or get now, with holiday allowance. See mijnpensioenoverzicht.nl."),
+      only(() => m.getsAbp(inputs), amount("abp_built_up", "ABP paid now", "What you get, before tax.")),
+      only(() => !m.getsAbp(inputs), amount("abp_built_up", "ABP so far", "If you stop building up now. See mijnpensioenoverzicht.nl.")),
+      only(() => !m.getsAbp(inputs) && !m.stopped(inputs),
+        amount("abp_to_reach", "ABP if you keep working", "If you work until the AOW age. See mijnpensioenoverzicht.nl.")),
+      only(() => !m.stopped(inputs), amount("factor_a", "Factor A", "See your yearly pension statement (UPO).")),
+      amount("lijfrente_balance", "Lijfrente balance", "What is in your lijfrente account today. The plan pays it out over 20 years from the AOW age.")),
     section("Home",
       switcher("I own my home", () => inputs.own_home, (x) => set("own_home", x)),
       only(() => inputs.own_home,

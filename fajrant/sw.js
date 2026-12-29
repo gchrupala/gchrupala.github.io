@@ -1,6 +1,6 @@
 /** Keeps one complete version for offline use, so files of two versions never mix. web/build.sh fills in the version. */
 
-const CACHE = "fajrant-db235ef6d542";
+const CACHE = "fajrant-cec2a522a894";
 const FILES = ["./", "style.css", "app.js", "chart.js", "estimate.js", "defaults.js", "help.js", "model.js", "sync.js", "worker.js", "engine.wasm",
                "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 

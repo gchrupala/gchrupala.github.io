@@ -86,7 +86,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; bord
 .lockable { display: block; }
 .lock[aria-pressed=true] { color: var(--blue); }
 .locked :disabled { pointer-events: none; }
-.locked input:disabled, .locked select:disabled { --blue: var(--edge); opacity: 1; }
+input:disabled, select:disabled { --blue: var(--edge); opacity: 1; }
 .locked .field :disabled { --blue: var(--quiet); }
 .nudge svg { animation: nudge .4s; }
 @keyframes nudge { 25%, 75% { transform: rotate(-14deg) scale(1.25); } 50% { transform: rotate(14deg) scale(1.25); } }
