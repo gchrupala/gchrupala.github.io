@@ -38,7 +38,8 @@ small { display: block; font-size: .8rem; white-space: pre-line; }
 #results header, #results footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 #when, #below, #savings, #likely { font-size: .875rem; }
 #when { color: var(--quiet); }
-#amount { font-size: 2.1rem; line-height: 1.15; }
+#amount { font-size: 2.1rem; line-height: 1.15; transition: color .15s; }
+.estimate #amount { color: var(--quiet); transition-delay: .15s; } /* the exact amount is on its way */
 #period { display: flex; border: 1px solid var(--edge); border-radius: 20px; padding: 0; overflow: hidden; flex: none; }
 #period label { cursor: pointer; }
 #period label + label { border-left: 1px solid var(--edge); }

@@ -1,6 +1,7 @@
 /** The screens. The state is `inputs`; every control registers an updater, run after each change. */
 
 import { chart, isZoomed, WHOLE } from "./chart.js";
+import { estimate, Results } from "./estimate.js";
 import HELP from "./help.js";
 import * as m from "./model.js";
 import * as sync from "./sync.js";
@@ -72,50 +73,72 @@ function setInputs(next, all = false) {
   update();
   syncSoon();
 }
-const set = (key, value) => setInputs(m.withSetting(inputs, key, value));
+const set = (key, value) => setInputs({ ...inputs, [key]: value });
 const update = () => updaters.forEach((f) => f());
 
-// --- The engine: a rough result at once, the full one when it is ready -------
+// --- The engine: an estimate at once, the full result when it is ready -------
 
-let wanted = 0, shown = 0, exactShown = 0;
+let wanted = 0, shown = 0, exact = false;
+/** Results by settings: going back to earlier settings shows what was there, at once. */
+const roughs = new Results(200), fulls = new Results(200);
+let wantedKey, known = null; // the last settings with both results, to correct estimates by
 
-function runner(paths, wait, done) {
+function runner(paths, wait, results, done) {
   const worker = new Worker(new URL("worker.js", import.meta.url), { type: "module" });
-  let busy = false, next = null, timer;
+  let running = null, next = null, timer;
   const go = () => {
-    if (busy || !next) return;
-    [busy, worker.job] = [true, next];
-    worker.postMessage(next);
-    next = null;
+    if (running || !next) return;
+    [running, next] = [next, null];
+    worker.postMessage({ id: running.id, inputs: { ...running.inputs, n_paths: paths } });
   };
-  worker.onmessage = ({ data }) => { busy = false; done(data); go(); };
-  worker.onerror = () => { busy = false; done({ id: wanted, summary: { error: "The engine could not start. Try reloading the page." } }); };
-  return (id, engineInputs) => {
-    next = { id, inputs: { ...engineInputs, n_paths: paths } };
+  const finish = (summary) => {
+    const { id, key } = running;
+    running = null;
+    if (!summary.error) results.set(key, summary);
+    done(id, key, summary);
+    go();
+  };
+  worker.onmessage = ({ data }) => finish(data.summary);
+  worker.onerror = () => running && finish({ error: "The engine could not start. Try reloading the page." });
+  /** Without a job: forget the one that waits. */
+  return (job) => {
+    next = job;
     clearTimeout(timer);
-    timer = setTimeout(go, wait);
+    if (job) timer = setTimeout(go, wait);
   };
 }
 
-function show(id, summary) {
-  shown = id;
-  if (summary.error) $("#results .error").textContent = summary.error;
-  else result = summary;
+function learn(key) {
+  if (roughs.has(key) && fulls.has(key)) known = { rough: roughs.get(key), full: fulls.get(key) };
+}
+
+function show(id, summary, isExact) {
+  [shown, exact] = [id, isExact];
+  if (!summary.error) result = summary;
   document.querySelectorAll("p.error").forEach((e) => { e.hidden = !summary.error; e.textContent = summary.error ?? ""; });
   update();
 }
-const rough = runner(250, 0, ({ id, summary }) => { if (id > shown) show(id, summary); });
-const full = runner(inputs.n_paths, 120, ({ id, summary }) => {
-  if (id < shown) return; // a newer rough result is on the screen
-  exactShown = id;
-  show(id, summary);
+const rough = runner(250, 0, roughs, (id, key, summary) => {
+  if (id > shown) show(id, estimate(summary, known), false);
+  learn(key);
+});
+const full = runner(inputs.n_paths, 120, fulls, (id, key, summary) => {
+  learn(key);
+  if (id === wanted) show(id, summary, true);
 });
 
 function calculate() {
-  const engineInputs = m.toEngine(inputs);
-  wanted++;
-  rough(wanted, engineInputs);
-  full(wanted, engineInputs);
+  const engineInputs = m.toEngine(inputs), key = JSON.stringify(engineInputs);
+  if (key === wantedKey) return;
+  wantedKey = key;
+  const job = { id: ++wanted, key, inputs: engineInputs };
+  const before = fulls.get(key);
+  rough(before ? null : job);
+  full(before ? null : job);
+  if (before) {
+    learn(key);
+    show(wanted, before, true);
+  }
 }
 
 // --- Controls ----------------------------------------------------------------
@@ -226,9 +249,10 @@ const section = (title, ...rows) => h("section", {}, h("h2", {}, title), h("div"
 // --- The plan ------------------------------------------------------------------
 
 function buildChoices() {
-  const upTo = (from, end) => [...m.range(from, end, 0.5).filter((x) => x < end), end];
   const age = (key, text, from) => slider(text, {
-    options: () => upTo(from(), inputs.aow_age), value: () => inputs[key], format: m.number, change: (x) => set(key, x) });
+    options: () => [...m.range(from(), inputs.aow_age, 0.5).filter((x) => x < inputs.aow_age), m.AT_AOW],
+    value: () => (inputs[key] >= inputs.aow_age ? m.AT_AOW : inputs[key]),
+    format: (x) => m.number(Math.min(x, inputs.aow_age)), change: (x) => set(key, x) });
   const room = () => result?.lijfrente_room ?? 13_000; // until the first result
   $("#choices").append(
     age("stop_age", "Stop working at", () => Math.floor(m.age(inputs)) + 1),
@@ -252,7 +276,9 @@ const draw = chart($("#chart"), {
 });
 
 function updateResults() {
-  $("#busy").classList.toggle("on", exactShown < wanted);
+  const waiting = shown < wanted || !exact;
+  $("#busy").classList.toggle("on", waiting);
+  $("#results").classList.toggle("estimate", waiting);
   $("#example").hidden = !m.isExample(inputs);
   if (!result) return;
   const per = monthly ? 12 : 1, money = monthly ? m.euros : m.k;

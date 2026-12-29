@@ -5,6 +5,9 @@ import DEFAULTS from "./defaults.js";
 /** Pays in as much as allowed, also when the limit changes: above any limit. */
 export const LIJFRENTE_MAX = 1e6;
 
+/** Stop working, or start ABP, at the AOW age, whatever that is: above any age. */
+export const AT_AOW = 999;
+
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 /** `changes` that are settings of the right type, on top of the defaults. */
@@ -17,6 +20,8 @@ export function withDefaults(changes) {
     if (typeof value === "number" && !Number.isFinite(value)) continue;
     inputs[key] = value;
   }
+  // Before AT_AOW, the AOW age itself was saved. Other ages are whole or half.
+  for (const key of ["stop_age", "abp_start"]) if (inputs[key] % 0.5 !== 0) inputs[key] = AT_AOW;
   return inputs;
 }
 
@@ -47,17 +52,6 @@ export const toShare = (inputs, times) => {
   return { settings: pick(inputs, keys), times: pick(times, keys) };
 };
 
-/** One setting changed. Choices tied to the AOW age stay possible when it moves. */
-export function withSetting(inputs, key, value) {
-  const changed = { ...inputs, [key]: value };
-  if (key === "aow_age") {
-    for (const choice of ["stop_age", "abp_start"]) {
-      if (inputs[choice] >= Math.min(inputs.aow_age, value)) changed[choice] = value;
-    }
-  }
-  return changed;
-}
-
 /** Months since year 0; `month` counts from 1. */
 const months = ({ year, month }) => year * 12 + month - 1;
 export const parseMonth = (text) => ({ year: Number(text.slice(0, 4)), month: Number(text.slice(5, 7)) });
@@ -72,7 +66,9 @@ export function toEngine(inputs, now = thisMonth()) {
   const left = Math.max(yearsBetween(now, parseMonth(inputs.mortgage_end)), 0);
   return {
     ...inputs,
-    stop_age: Math.min(inputs.stop_age, inputs.aow_age), // changed on two devices, they can clash
+    // Choices don't change when the AOW age moves, so moving it back restores everything.
+    stop_age: Math.min(inputs.stop_age, inputs.aow_age),
+    abp_start: Math.min(inputs.abp_start, inputs.aow_age),
     start_year: Math.floor((months(now) + 6) / 12), // the year most of the first 12 months fall in
     age: age(inputs, now),
     woz: share * inputs.home_woz,
