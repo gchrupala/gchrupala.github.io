@@ -222,6 +222,14 @@ function amount(key, text, hint, { format = m.exact, factor = 1, max = 1e8 } = {
   return h("div", {}, h("div", { class: "row" }, label(text, id), field), small);
 }
 
+/** One of a few `options`: [value, text]. */
+function choice(key, text, options) {
+  const id = `c${ids++}`;
+  const select = h("select", { id, onchange: () => set(key, select.value) }, ...options.map(([value, name]) => h("option", { value }, name)));
+  updaters.push(() => { select.value = inputs[key]; });
+  return h("div", { class: "row" }, label(text, id), h("div", { class: "field" }, lockable(select)));
+}
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** A month and a year; `from` and `to` are years from now. */
@@ -347,6 +355,7 @@ function buildSettings() {
     h("p", { class: "error", role: "alert", hidden: true }),
     section("You",
       monthField("born", "Born", -90, -18),
+      choice("sex", "Sex", [["unset", "Not set"], ["man", "Man"], ["woman", "Woman"]]),
       amount("salary", "Gross salary a year", "With holiday allowance and end-of-year bonus."),
       amount("portfolio", "Investments", "Your ETF portfolio today, with cash waiting to be invested.")),
     section("Pensions, gross a year",

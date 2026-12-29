@@ -1,6 +1,7 @@
 /** Example values, nobody's own. This file is public: never put real figures here. */
 export default {
   "born": "1980-01",
+  "sex": "unset",
   "own_home": true,
   "home_woz": 350000,
   "home_payment": 1200,

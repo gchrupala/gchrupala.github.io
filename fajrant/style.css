@@ -106,8 +106,8 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; bord
 .field input { width: 6.2em; height: 40px; border: 0; outline: 0; background: none; text-align: right; font-weight: 500; color: var(--blue); }
 .month { display: flex; gap: 6px; }
 .month input { width: 3.2em; }
-.month select { height: 42px; border: 0; outline: 0; background: none; font-weight: 500; color: var(--blue); }
-.month option { background: var(--surface); color: var(--ink); }
+.field select { height: 42px; border: 0; outline: 0; background: none; font-weight: 500; color: var(--blue); }
+.field option { background: var(--surface); color: var(--ink); }
 input.switch { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 50px; height: 30px; border-radius: 15px; background: var(--track); cursor: pointer; transition: background .15s; }
 input.switch::before { content: ""; position: absolute; left: 5px; top: 5px; width: 20px; height: 20px; border-radius: 50%; background: var(--edge); transition: transform .15s; }
 input.switch:checked { background: var(--blue); }

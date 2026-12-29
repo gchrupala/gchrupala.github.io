@@ -7,8 +7,12 @@ export default {
   ],
   "Average over retirement": [
     "What you could spend on average from the day you stop working until 100, after tax and mortgage payments. It is worked out for each of the 2,000 futures, and this is the middle one. It stays the same whichever age you pick on the chart.",
-    "Later years count for less, by the chance that you are still alive then: about 3 in 4 people of 65 reach 80, and 1 in 3 reach 90. That is for men and women together, at the death rates of 2025 (CBS). People will probably live longer than that.",
+    "Later years count for less, by the chance that you are still alive then: of people who are 65, about 71% of men and 78% of women reach 80, and 28% and 38% reach 90. Those are the death rates of 2025 (CBS) for the sex in the settings, or for both together. People will probably live longer than that.",
     "Use it to compare plans that differ in timing, such as an earlier ABP. An average hides bad years, so look at the band and the chance of falling below your minimum too.",
+  ],
+  "Sex": [
+    "Women live longer on average, so their later years count for more in the average over retirement. That is all it is used for: the plan itself and the chart stay the same.",
+    "Not set: the average of men and women together.",
   ],
   "Stop working at": [
     "From this age you no longer earn or save, and live on your savings and pensions.",

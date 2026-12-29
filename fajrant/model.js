@@ -16,6 +16,7 @@ export function withDefaults(changes) {
   for (const [key, value] of Object.entries(changes ?? {})) {
     if (!Object.hasOwn(DEFAULTS, key) || OURS.includes(key) || typeof value !== typeof DEFAULTS[key]) continue;
     if (["born", "mortgage_end"].includes(key) && !/^\d{4}-(0[1-9]|1[0-2])$/.test(value)) continue;
+    if (key === "sex" && !["man", "woman", "unset"].includes(value)) continue;
     if (key === "box3_regime" && !["law", "deemed"].includes(value)) continue;
     if (typeof value === "number" && !Number.isFinite(value)) continue;
     inputs[key] = value;
