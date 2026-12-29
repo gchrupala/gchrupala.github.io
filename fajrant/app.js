@@ -22,6 +22,8 @@ function h(tag, attributes = {}, ...children) {
 const ICONS = {
   about: ["0 -960 960 960", "M478,-240q21,0 35.5,-14.500q14.500,-14.500 14.500,-35.500q0,-21 -14.500,-35.500q-14.500,-14.500 -35.500,-14.500q-21,0 -35.500,14.500q-14.500,14.500 -14.500,35.500q0,21 14.500,35.500q14.500,14.500 35.500,14.500zM442,-394h74q0,-33 7.500,-52q7.500,-19 42.500,-52q26,-26 41,-49.500q15,-23.500 15,-56.500q0,-56 -41,-86q-41,-30 -97,-30q-57,0 -92.500,30q-35.500,30 -49.500,72l66,26q5,-18 22.500,-39q17.500,-21 53.500,-21q32,0 48,17.500q16,17.500 16,38.500q0,20 -12,37.500q-12,17.500 -30,32.500q-44,39 -54,59q-10,20 -10,73zM480,-80q-83,0 -156,-31.500q-73,-31.500 -127,-85.500q-54,-54 -85.500,-127q-31.500,-73 -31.500,-156q0,-83 31.500,-156q31.500,-73 85.500,-127q54,-54 127,-85.500q73,-31.500 156,-31.500q83,0 156,31.500q73,31.500 127,85.500q54,54 85.500,127q31.500,73 31.500,156q0,83 -31.500,156q-31.500,73 -85.500,127q-54,54 -127,85.500q-73,31.500 -156,31.500zM480,-160q134,0 227,-93q93,-93 93,-227q0,-134 -93,-227q-93,-93 -227,-93q-134,0 -227,93q-93,93 -93,227q0,134 93,227q93,93 227,93z"],
   back: ["0 0 24 24", "M20,11H7.83l5.59,-5.59L12,4l-8,8l8,8l1.41,-1.41L7.83,13H20V11z"],
+  locked: ["0 0 24 24", "M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10C20,8.9 19.1,8 18,8zM12,17c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2s2,0.9 2,2S13.1,17 12,17zM15.1,8H8.9V6c0,-1.71 1.39,-3.1 3.1,-3.1s3.1,1.39 3.1,3.1V8z"],
+  unlocked: ["0 0 24 24", "M12,17c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2s-2,0.9 -2,2S10.9,17 12,17zM18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6h1.9c0,-1.71 1.39,-3.1 3.1,-3.1s3.1,1.39 3.1,3.1v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10C20,8.9 19.1,8 18,8zM18,20H6V10h12V20z"],
   gear: ["0 0 24 24", "M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z"],
 };
 
@@ -55,6 +57,7 @@ const store = {
 let inputs = m.withDefaults(store.get("changes"));
 /** When each setting was changed, for the sync. */
 let times = store.get("times") ?? (m.isExample(inputs) ? {} : m.stamped({}, inputs, inputs, 1));
+let locked = store.get("locked") === true; // of this device: not synced
 let monthly = store.get("monthly") === true;
 let result = null; // the last summary shown
 let selected = null; // a picked age, as an index
@@ -151,13 +154,24 @@ const label = (text, id) =>
 
 let ids = 0;
 
+/** A control that the padlock turns off. */
+function lockable(control) {
+  const box = h("span", { class: "lockable" }, control);
+  // Trying to change it then: show why nothing happens.
+  box.addEventListener("click", () => {
+    if (locked) document.querySelectorAll(".lock").forEach((b) => b.classList.toggle("nudge", b.checkVisibility()));
+  });
+  updaters.push(() => { control.disabled = locked; });
+  return box;
+}
+
 /** A slider over fixed values. A stored value in between is shown as it is until the slider moves. */
 function slider(text, { options, value, format, change, hint }) {
   const id = `c${ids++}`;
   const output = h("output", { for: id });
   const small = hint && h("small");
   const input = h("input", { type: "range", id, min: 0, step: 1, oninput: () => change(options()[input.valueAsNumber]) });
-  const element = h("div", {}, h("div", { class: "row" }, label(text, id), output), input, small);
+  const element = h("div", {}, h("div", { class: "row" }, label(text, id), output), lockable(input), small);
   updaters.push(() => {
     const all = options(), now = value();
     element.hidden = all.length < 2;
@@ -180,7 +194,7 @@ function switcher(text, get, change) {
   const id = `c${ids++}`;
   const input = h("input", { type: "checkbox", role: "switch", class: "switch", id, onchange: () => change(input.checked) });
   updaters.push(() => { input.checked = get(); });
-  return h("div", { class: "row" }, label(text, id), input);
+  return h("div", { class: "row" }, label(text, id), lockable(input));
 }
 
 /** A number to type. `factor` turns the stored value into the one typed (100 for percentages). */
@@ -203,7 +217,7 @@ function amount(key, text, hint, { format = m.exact, factor = 1, max = 1e8 } = {
     onblur: () => { field.classList.remove("bad"); input.removeAttribute("aria-invalid"); small.textContent = hint; input.value = format(inputs[key]); },
     onkeydown: (e) => { if (e.key === "Enter") input.blur(); },
   });
-  field.append(input);
+  field.append(lockable(input));
   updaters.push(() => { if (document.activeElement !== input) input.value = format(inputs[key]); });
   return h("div", {}, h("div", { class: "row" }, label(text, id), field), small);
 }
@@ -217,7 +231,7 @@ function monthField(key, text, from, to) {
   const year = h("input", { type: "text", inputmode: "numeric", maxlength: 4, autocomplete: "off", enterkeyhint: "done", "aria-label": `${text}, year`,
     onfocus: () => year.select(), oninput: () => read(), onblur: () => { bad(false); fill(); },
     onkeydown: (e) => { if (e.key === "Enter") year.blur(); } });
-  const field = h("div", { class: "field" }, year);
+  const field = h("div", { class: "field" }, lockable(year));
   const small = h("small", { hidden: true });
   const show = (d) => `${MONTHS[d.month - 1]} ${d.year}`;
   const now = m.thisMonth();
@@ -232,7 +246,7 @@ function monthField(key, text, from, to) {
     if (valid) set(key, m.formatMonth(d));
   }
   updaters.push(() => { if (![month, year].includes(document.activeElement)) fill(); });
-  return h("div", {}, h("div", { class: "row" }, label(text, id), h("div", { class: "month" }, h("div", { class: "field" }, month), field)), small);
+  return h("div", {}, h("div", { class: "row" }, label(text, id), h("div", { class: "month" }, h("div", { class: "field" }, lockable(month)), field)), small);
 }
 
 /** Shows `elements` only while `when()`. */
@@ -319,10 +333,13 @@ function buildSettings() {
       ? `Your figures are in this browser and in ${place()} on GitHub.`
       : "Your figures stay in this browser: they are not sent anywhere.");
   });
+  const reset = confirmed("Reset everything", () => `Back to the example figures${connection ? ", also on your other devices" : ""}?`, "Reset",
+    () => setInputs(m.withDefaults(), true));
+  updaters.push(() => reset.querySelectorAll("button").forEach((b) => { b.disabled = locked; }));
   const ends = h("div", { id: "end" },
     where,
     confirmed("Copy a link with my figures", "The link contains your figures. Keep it to yourself.", "Copy", copyLink),
-    confirmed("Reset everything", () => `Back to the example figures${connection ? ", also on your other devices" : ""}?`, "Reset", () => setInputs(m.withDefaults(), true)),
+    reset,
     h("small", {}, "An estimate, not advice. Based on MSCI and Ken French returns, Eurostat inflation and the Jordà-Schularick-Taylor " +
       "Macrohistory Database."));
   $("#sections").append(
@@ -554,6 +571,15 @@ updaters.push(updateResults);
 $("#likely").append(aboutButton("Spending"));
 $("#back").append(icon("back"));
 $("#gear").append(icon("gear"));
+for (const button of document.querySelectorAll(".lock")) {
+  button.onclick = () => { store.set("locked", locked = !locked); update(); };
+  button.onanimationend = () => button.classList.remove("nudge");
+  updaters.push(() => {
+    button.setAttribute("aria-pressed", locked);
+    button.replaceChildren(icon(locked ? "locked" : "unlocked"));
+  });
+}
+updaters.push(() => $("#app").classList.toggle("locked", locked));
 $("#gear").onclick = $("#example").onclick = () => go({ settings: true });
 $("#back").onclick = () => history.back();
 $("#shade").onclick = (e) => { if (e.target === $("#shade") || e.target.closest("button")) history.back(); };

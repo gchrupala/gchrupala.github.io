@@ -82,7 +82,16 @@ input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; backgroun
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--blue); }
 input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--blue); }
 
-#settings > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 4px; padding: 4px 16px 4px 4px;
+/* Locked: grey, and a tap goes to the box around the control, which points at the padlock. */
+.lockable { display: block; }
+.lock[aria-pressed=true] { color: var(--blue); }
+.locked :disabled { pointer-events: none; }
+.locked input:disabled, .locked select:disabled { --blue: var(--edge); opacity: 1; }
+.locked .field :disabled { --blue: var(--quiet); }
+.nudge svg { animation: nudge .4s; }
+@keyframes nudge { 25%, 75% { transform: rotate(-14deg) scale(1.25); } 50% { transform: rotate(14deg) scale(1.25); } }
+
+#settings > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 4px; padding: 4px;
   padding-top: max(4px, env(safe-area-inset-top)); background: var(--surface); border-bottom: 1px solid var(--line); }
 #settings h1 { flex: 1; font-size: 1.35rem; }
 #outcome { color: var(--blue); font-weight: 500; }
